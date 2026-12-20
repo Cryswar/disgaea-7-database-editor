@@ -1,0 +1,10 @@
+[package]
+name = "makaikit-databases-serde"
+version = "0.1.0-alpha.0"
+license = "GPL-3.0-or-later"
+edition = "2021"
+
+[dependencies]
+byteorder = "1"
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }

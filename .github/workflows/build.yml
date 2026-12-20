@@ -1,0 +1,37 @@
+name: Build editor ZIPs
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-22.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python -m pip install uv==0.12.16
+      - run: python tools_src/make_dist.py
+      - name: Test extracted release
+        shell: bash
+        run: |
+          python -m zipfile -e dist/*.zip test
+          cd "test/D7 Editor"
+          if [ "$RUNNER_OS" = Windows ]; then
+            tools/uv.exe run --frozen --python 3.14 python tools_src/smoke.py
+          else
+            chmod +x tools/uv tools/d7db-tool
+            tools/uv run --frozen --python 3.14 python tools_src/smoke.py
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: dist/*.zip
+          if-no-files-found: error

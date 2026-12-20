@@ -1,0 +1,6 @@
+# Mirrors the dependencies in pyproject.toml (used by the uv launchers) for plain pip users: keep in sync.
+PySide6-Essentials>=6.6
+PyYAML>=6.0
+numpy>=1.26
+Pillow>=10.0
+lz4>=4.0  # optional: faster texture decoding (a slower built-in fallback is used without it)

@@ -1,0 +1,184 @@
+use serde::{Deserialize, Serialize};
+
+pub mod act;
+pub mod acteffect;
+pub mod actfeature;
+pub mod actlearn;
+pub mod actmap;
+pub mod ai;
+pub mod aiparts;
+pub mod anime;
+pub mod animebank;
+pub mod archive;
+pub mod area;
+pub mod battleflag;
+pub mod bgm;
+pub mod bu;
+pub mod calc;
+pub mod characlass;
+pub mod character;
+pub mod charafeature;
+pub mod charahelp;
+pub mod charazukan;
+pub mod cheatsetting;
+pub mod demo;
+pub mod dlc_contents;
+pub mod dlc_delivery;
+pub mod dlc_deliveryhelp;
+pub mod dlc_shop;
+pub mod doping;
+pub mod drink;
+pub mod dungeon;
+pub mod enemycreatetable;
+pub mod evility;
+pub mod evility_capacity;
+pub mod gamedefine;
+pub mod gameeffect;
+pub mod gameeffect_condition;
+pub mod gameeffect_effect;
+pub mod gameflag;
+pub mod geoeffect;
+pub mod geopanel;
+pub mod group;
+pub mod hospitalgacha;
+pub mod icon;
+pub mod innocent;
+pub mod innocentaffinity;
+pub mod item;
+pub mod itemcustom;
+pub mod itemeffect;
+pub mod itemfeature;
+pub mod itemshoplineup;
+pub mod itemstrengthen;
+pub mod itemtype;
+pub mod job;
+pub mod makaijingi;
+pub mod map;
+pub mod model;
+pub mod modelinfo;
+pub mod modelsequence;
+pub mod modelsequencelist_record;
+pub mod modelsequencetype;
+pub mod personality;
+pub mod placement_battle;
+pub mod placement_character;
+pub mod placement_town;
+pub mod quest;
+pub mod randomname;
+pub mod scripttype;
+pub mod se;
+pub mod senator;
+pub mod shoprank;
+pub mod sounddefine;
+pub mod stage;
+pub mod stagemission;
+pub mod stagemissionlist;
+pub mod stagemissionreward;
+pub mod string;
+pub mod talk;
+pub mod texture;
+pub mod voice;
+pub mod voicetype;
+pub mod wish;
+
+pub use self::act::ActData;
+pub use self::acteffect::ActEffectData;
+pub use self::actfeature::ActFeatureData;
+pub use self::actlearn::ActLearnData;
+pub use self::actmap::ActMapData;
+pub use self::ai::AiData;
+pub use self::aiparts::AiPartsData;
+pub use self::anime::AnimeData;
+pub use self::animebank::AnimeBankData;
+pub use self::archive::ArchiveData;
+pub use self::area::AreaData;
+pub use self::battleflag::BattleFlagData;
+pub use self::bgm::BgmData;
+pub use self::bu::BuData;
+pub use self::calc::CalcData;
+pub use self::characlass::CharaClassData;
+pub use self::character::CharaData;
+pub use self::charafeature::CharaFeatureData;
+pub use self::charahelp::CharaHelpData;
+pub use self::charazukan::CharaZukanData;
+pub use self::cheatsetting::CheatSettingData;
+pub use self::demo::DemoData;
+pub use self::dlc_contents::DLCContentsData;
+pub use self::dlc_delivery::DLCDeliveryData;
+pub use self::dlc_deliveryhelp::DLCDeliveryHelpData;
+pub use self::dlc_shop::DLCShopData;
+pub use self::doping::DopingData;
+pub use self::drink::DrinkData;
+pub use self::dungeon::DungeonData;
+pub use self::enemycreatetable::EnemyCreateTableData;
+pub use self::evility::EvilityData;
+pub use self::evility_capacity::EvilityCapacityData;
+pub use self::gamedefine::GameDefineData;
+pub use self::gameeffect::GameEffectData;
+pub use self::gameeffect_condition::GameEffectConditionData;
+pub use self::gameeffect_effect::GameEffectEffectData;
+pub use self::gameflag::GameFlagData;
+pub use self::geoeffect::GeoEffectData;
+pub use self::geopanel::GeoPanelData;
+pub use self::group::GroupData;
+pub use self::hospitalgacha::HospitalGachaData;
+pub use self::icon::IconData;
+pub use self::innocent::InnocentData;
+pub use self::innocentaffinity::InnocentAffinityData;
+pub use self::item::ItemData;
+pub use self::itemcustom::ItemCustomData;
+pub use self::itemeffect::ItemEffectData;
+pub use self::itemfeature::ItemFeatureData;
+pub use self::itemshoplineup::ItemShopLineupData;
+pub use self::itemstrengthen::ItemStrengthenData;
+pub use self::itemtype::ItemTypeData;
+pub use self::job::JobData;
+pub use self::makaijingi::MakaiJingiData;
+pub use self::map::MapData;
+pub use self::model::ModelData;
+pub use self::modelinfo::ModelInfoData;
+pub use self::modelsequence::ModelSeqData;
+pub use self::modelsequencelist_record::ModelSeqListRecordData;
+pub use self::modelsequencetype::ModelSeqTypeData;
+pub use self::personality::PersonalityData;
+pub use self::placement_battle::PlacementBattle;
+pub use self::placement_character::PlacementCharacter;
+pub use self::placement_town::PlacementTown;
+pub use self::quest::QuestData;
+pub use self::randomname::RandomNameData;
+pub use self::se::SeData;
+pub use self::scripttype::ScriptTypeData;
+pub use self::senator::SenatorData;
+pub use self::shoprank::ShopRankData;
+pub use self::sounddefine::SoundDefineData;
+pub use self::stage::StageData;
+pub use self::stagemission::StageMissionData;
+pub use self::stagemissionlist::StageMissionListData;
+pub use self::stagemissionreward::StageMissionRewardData;
+pub use self::string::StringData;
+pub use self::talk::TalkData;
+pub use self::texture::TextureData;
+pub use self::voice::VoiceData;
+pub use self::voicetype::VoiceTypeData;
+pub use self::wish::WishData;
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CmlString {
+    pub jp: String,
+    pub en: String,
+    pub fr: String,
+    pub zh_cn: String,
+    pub zh_cht: String,
+    pub kr: String,
+    /// Spanish (LANGUAGE_ES), added in Disgaea 7 Complete (Dec 2026).
+    #[serde(default)] // absent from mod JSON written before the update
+    pub es: String,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PairData {
+    pub key: i32,
+    pub value: i32,
+}

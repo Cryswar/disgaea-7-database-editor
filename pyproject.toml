@@ -1,0 +1,21 @@
+# What the editor needs to run. `uv run` (used by the launchers) reads this, downloads a
+# matching Python if needed and installs the packages into .venv/ in this folder.
+# requirements.txt mirrors the dependencies for people using plain pip: keep the two in sync.
+
+[project]
+name = "d7-database-editor"
+version = "0.2.0"
+license = "GPL-3.0-or-later"
+description = "Human-readable editor for Disgaea 7 database records"
+requires-python = ">=3.14"
+dependencies = [
+    "PySide6-Essentials>=6.6",  # Core, Gui, Widgets, OpenGL, Svg; full PySide6 adds ~400 MB the editor never uses
+    "PyYAML>=6.0",
+    "numpy>=1.26",
+    "Pillow>=10.0",
+    "lz4>=4.0",
+]
+
+[tool.uv]
+# An app, not a library: install the dependencies only, never the editor itself.
+package = false

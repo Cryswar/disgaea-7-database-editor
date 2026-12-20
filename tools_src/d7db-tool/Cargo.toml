@@ -1,0 +1,18 @@
+[package]
+name = "d7db-tool"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Dump and validate Disgaea 7 database tables with the Makai Modloader record structs"
+
+[dependencies]
+makaikit-databases-d7 = { path = "../makaikit/databases-d7-complete" }
+makaikit-databases-serde = { path = "../makaikit/databases-serde" }
+makaikit-fafullfs = { path = "../makaikit/fafullfs" }
+serde = "1"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+
+[workspace]

@@ -1,0 +1,170 @@
+# Enumerations and label lists used by tables.yaml / effects.yaml.
+# A list maps index -> label; a mapping maps value -> label.
+# A trailing "(?)" marks a label that is a guess from the data and not yet
+# confirmed in Disgaea7.exe or in game. Remove the "(?)" once verified.
+
+# Stat order from the innocent / doping tables: HP SP ATK DEF INT RES HIT SPD
+stats8: [HP, SP, ATK, DEF, INT, RES, HIT, SPD]
+stats6: [ATK, DEF, INT, RES, HIT, SPD]
+
+# Weapon kinds = itemtype IDs 1..9
+weapons9: [Fist, Sword, Spear, Bow, Gun, Axe, Staff, ATK Monster Weapon, INT Monster Weapon]
+
+# Short item-type names (itemtype IDs; the table itself only has Japanese names)
+item_type_short:
+  0: Consumable
+  1: Fist
+  2: Sword
+  3: Spear
+  4: Bow
+  5: Gun
+  6: Axe
+  7: Staff
+  8: Monster Weapon (ATK)
+  9: Monster Weapon (INT)
+  10: Armor
+  11: Belt
+  12: Shoes
+  13: Orb
+  14: Glasses
+  15: Muscle
+  16: Emblem
+  17: Scroll
+  18: Attack Item
+  19: Thief Hand
+  20: Escape Item
+  21: Assembly Item
+  22: Stat Growth
+  23: Recovery (%)
+  24: Status Cure
+  25: System
+
+sex:
+  0: Male
+  1: Female
+  2: None (?)
+
+looks:
+  0: Human-type (?)
+  1: Monster-type (?)
+  2: Other (?)
+
+move_type:
+  0: Normal (?)
+  1: Flying (?)
+  2: Special (?)
+
+weapon_hand_type:
+  0: None (?)
+  1: One-handed (?)
+  2: Two-handed (?)
+
+# Effect sub-type label lists (game string table ids from GameEffect::getActiveEffect)
+elements: [Fire, Wind, Ice, Star]
+weapon_resist8: [Fists, Swords, Spears, Bows, Guns, Axes, Staves, Monster Weapons]
+weapon_mastery10: [Fists, Swords, Spears, Bows, Guns, Axes, Staves, ATK Monster Weapons, INT Monster Weapons, Armor]
+directions: [Front, Side, Back]
+
+# STR_ID_EVILITY_CATEGORY_* (checked against vanilla evilities)
+evility_category: [All / None, Attack, Defense, Accuracy, Evasion, Stats, HP, SP, Critical, Heal, Support, Move, Status, Item, Obtain, Other]
+
+logic:
+  0: AND
+  1: OR
+  2: AND NOT
+  3: OR NOT
+
+# act (skill) fields — named from vanilla skills in each group
+act_type:            # act.type, condition 57
+  0: Normal attack
+  1: Special
+  2: Magic
+  3: Item
+  4: Fixed / dummy damage
+  5: Weapon skill
+  6: Gigasaster attack
+act_attack_type:     # act.attackType, condition 56
+  0: Attack
+  1: Heal
+  2: Support
+  3: Debuff / ailment
+act_depend:          # act.depend (power stat); same list as STR_ID_PARAM_DEPEND_*
+  0: Weapon
+  1: HP
+  2: SP
+  3: ATK
+  4: DEF
+  5: INT
+  6: RES
+  7: HIT
+  8: SPD
+  9: ATK & HIT
+  10: ATK & SPD
+  11: HIT & SPD
+  12: RES & HIT
+element_or_none:
+  -2: None
+  0: Fire
+  1: Wind
+  2: Ice
+  3: Star
+act_target_type:
+  0: Normal
+  1: Throw / object (?)
+
+# -- stages & placements (stage editor) --------------------------------------
+stage_victory:      # stage.victoryList.condition.key
+  0: Defeat all enemies
+  2: Defeat a specific character (value = character ID)
+stage_defeat:       # stage.defeatList.condition.key
+  0: All allies defeated
+  5: A specific character is defeated (?) (value = character ID)
+stage_type:
+  1: Town / event (?)
+  2: Battle
+  3: Special (?)
+map_type:
+  0: Fixed map (.ced)
+  1: Random / Item World map
+sortie_direction:   # facing of the base panel's deployed units (?)
+  0: Default (?)
+  1: Direction 1 (?)
+  2: Direction 2 (?)
+  3: Direction 3 (?)
+npc_type:           # placement_character.npcType
+  0: Ally / guest (?)
+  1: Enemy
+  2: Object / neutral (geo symbols, treasure, town NPCs)
+  3: Neutral unit (?)
+  4: Special (?)
+boss_flag:
+  0: Normal
+  1: Boss
+  2: Boss (variant 2) (?)
+  3: Boss (variant 3) (?)
+  4: Boss (variant 4) (?)
+geo_color:          # placement_character.geoColor (geo symbol colour) — assumed = geo_panel_color - 1
+  -1: None / clear (?)
+  0: Red (?)
+  1: Green (?)
+  2: Blue (?)
+  3: Yellow (?)
+  4: Magenta (?)
+  5: Cyan (?)
+geo_panel_color:    # geopanel.mask cell value; order of ICON_ID_GEO_COLOR_* icons 1108-1114
+  0: None
+  1: Red (?)
+  2: Green (?)
+  3: Blue (?)
+  4: Yellow (?)
+  5: Magenta (?)
+  6: Cyan (?)
+rotation:           # placement rotY (degrees)
+  0: "0°"
+  90: "90°"
+  180: "180°"
+  270: "270°"
+
+# Short notes shown next to character features in pickers ([detail] after the name).
+charafeature_notes:
+  98: "Carnage: base HP & stats ×10"

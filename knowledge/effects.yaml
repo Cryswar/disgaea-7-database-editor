@@ -1,0 +1,285 @@
+# Semantics of the effect block shared by evility, gameeffect and itemeffect:
+#   effect: {type, typeArg, value: {type, arg[], max}, target: {type, arg}, cond: [{type, arg[], logic}]}
+#
+# Sources: Disgaea 7 Complete exe (Dec 2026 update, TimeDateStamp 0x6B0E6FA8), see
+# re/complete/docs/EFFECTS_COMPLETE.md. Pre-update knowledge (old exe, value types 15-70 numbered
+# one lower): re/docs/editor_effects_pre_update.yaml and re/docs/MECHANICS_exe.md.
+#   GameEffect::getValue<T>            0x14002a6d0  (Complete; old 0x140043340)
+#   GameEffect::calcEntryValue<int>    0x14002b670  value.type switch (0..0x4c)   (old 0x1400444a0, 0..0x46)
+#   GameEffect::checkEntryTargetFilter 0x140390a90  target.type switch (0..0x10) (old 0x14036afa0)
+#   GameEffect condition evaluator     0x14038b850  cond.type chain (0..0x85)    (old 0x140366220, 0..0x7e)
+#   GameEffect::getActiveEffect        0x140388e20                                (old 0x140363b80)
+#
+# Words used below: "owner" = the unit that has the evility / item / status;
+# "affected unit" = the unit the effect is being applied to (same as the owner
+# for target type 0); "attacker"/"target" = the two sides of the current action.
+# confidence: exe = read from the decompiled code; data = inferred from vanilla
+# records and their help text; name = only the internal enum name supports it.
+
+effects:
+  0: {help: "No effect."}
+
+# effect.type -> gameeffect_effect row; its argType says what typeArg selects.
+arg_types:
+  0: {name: Unused, confidence: exe, help: "typeArg is ignored (keep 0)."}
+  1: {name: Stat, labels: stats8, confidence: exe, help: "0 HP, 1 SP, 2 ATK, 3 DEF, 4 INT, 5 RES, 6 HIT, 7 SPD."}
+  2: {name: Element, labels: elements, confidence: exe, help: "0 Fire, 1 Wind, 2 Ice, 3 Star."}
+  3: {name: Status effect, ref: gameeffect, confidence: exe, help: "A gameeffect ID (ailments are 2000+, e.g. 2000 Poison, 2001 Sleep)."}
+  4: {name: Item type, ref: itemtype, confidence: exe}
+  5: {name: Weapon mastery, labels: weapon_mastery10, confidence: exe}
+  6: {name: Weapon resistance, labels: weapon_resist8, confidence: exe}
+
+# gameeffect_effect.calcType = how all active entries of one effect type combine.
+calc_types:
+  0: {name: Sum, confidence: exe, help: "Entries add up. Entries of the same record are summed first and clamped by value.max (max > 0 caps, max < 0 floors, 0 = no clamp)."}
+  1: {name: Multiply %, confidence: exe, help: "Starts at 100 and multiplies: total = total × value / 100 (100 = no change)."}
+  2: {name: Stacked reduction, confidence: exe, help: "Starts at 100; each entry: total = total × (100 − value) / 100, value clamped by value.max. Used for damage-taken reductions."}
+  3: {name: Last wins, confidence: exe, help: "Only the most recently collected entry counts."}
+  4: {name: Highest, confidence: exe, help: "The largest value (never below 0)."}
+  5: {name: On / off, confidence: exe, help: "Active if any matching entry has a non-zero value; the number itself does not matter."}
+
+# cond.logic combines each condition with the result of the ones before it,
+# left to right, starting from true.
+logic:
+  0: {name: AND, confidence: exe}
+  1: {name: OR, confidence: exe}
+  2: {name: AND NOT, confidence: exe}
+  3: {name: OR NOT, confidence: exe}
+
+# target.type (target.arg is a panel range where noted; 99 = whole map)
+target_types:
+  0: {name: Self, confidence: exe, help: "Only the owner."}
+  1: {name: Player side, confidence: exe, help: "Applies while the owner is on the player's side (used by stage effects for 'ally units')."}
+  2: {name: Enemy side, confidence: exe, help: "Applies while the owner is not on the player's side."}
+  3: {name: Others in range, confidence: exe, arg: Range, help: "Every other unit (any side) within target.arg panels."}
+  4: {name: Allies in range, confidence: exe, arg: Range, help: "Other allies within target.arg panels (not the owner)."}
+  5: {name: Enemies in range, confidence: exe, arg: Range, help: "Enemies within target.arg panels."}
+  6: {name: Self + everyone in range, confidence: exe, arg: Range}
+  7: {name: Self + allies in range, confidence: exe, arg: Range}
+  8: {name: Self + enemies in range, confidence: exe, arg: Range}
+  9: {name: All units, confidence: exe, help: "Every unit while the owner is a battle unit (vanilla: 'all units' evilities)."}
+  10: {name: Allies on map, confidence: exe, help: "Every ally on the map, owner included."}
+  11: {name: Enemies on map, confidence: exe}
+  12: {name: Self while acting, confidence: exe, help: "The owner, only while it is the acting unit."}
+  13: {name: Owner's attacks, confidence: exe, help: "While the owner is attacking: applies to the attack (e.g. 'when attacking, ignore DEF')."}
+  14: {name: Allies in range (alt), confidence: exe, arg: Range, help: "Same check as 4."}
+  15: {name: Same squad, confidence: exe, help: "Other units in the owner's squad."}
+  16: {name: Owner's attacker, confidence: exe, help: "When the owner is attacked: applies to the attacker / the incoming attack."}
+
+# value.type: how value.arg turns into the number the effect uses.
+# args = meaning of value.arg[0], [1], ...; summary = short text with {0}, {1}... = args.
+value_types:
+  0: {name: Zero, confidence: exe, help: "Always 0 (used by entries whose number is irrelevant)."}
+  1: {name: Fixed, confidence: exe, args: [Value], summary: "{0}"}
+  2: {name: Stored value, confidence: exe, help: "The source's own stored number (a status's strength set when it was applied). No args."}
+  3: {name: Per unit in range, confidence: exe, args: [Range, Per unit], summary: "{1} per unit within {0}"}
+  4: {name: Per ally in range, confidence: exe, args: [Range, Per ally], summary: "{1} per ally within {0}"}
+  5: {name: Per enemy in range, confidence: exe, args: [Range, Per enemy], summary: "{1} per enemy within {0}"}
+  6: {name: Per unit on map, confidence: exe, args: [Per unit], summary: "{0} per unit on map"}
+  7: {name: Per ally on map, confidence: exe, args: [Per ally], summary: "{0} per ally on map"}
+  8: {name: Per enemy on map, confidence: exe, args: [Per enemy], summary: "{0} per enemy on map"}
+  9: {name: Per unit in range with features, confidence: exe, args: [Range, Per unit], rest: {name: Feature, ref: charafeature}, help: "Counts units (owner included) within Range having ALL listed features."}
+  10: {name: Per ally in range with features, confidence: exe, args: [Range, Per ally], rest: {name: Feature, ref: charafeature}}
+  11: {name: Per enemy in range with features, confidence: exe, args: [Range, Per enemy], rest: {name: Feature, ref: charafeature}}
+  12: {name: Per unit on map with features, confidence: exe, args: [Per unit], rest: {name: Feature, ref: charafeature}, help: "Units having ALL listed features."}
+  13: {name: Per unit on map with any feature, confidence: exe, args: [Per unit], rest: {name: Feature, ref: charafeature}, help: "Units having ANY of the listed features."}
+  14: {name: Per ally on map with features, confidence: exe, args: [Per ally], rest: {name: Feature, ref: charafeature}}
+  15: {name: Per ally on map with any feature, confidence: exe, args: [Per ally], rest: {name: Feature, ref: charafeature}, help: "Allies of the owner (same camp, owner included, whole map) having ANY of the listed features. NEW in Complete."}
+  16: {name: Per enemy on map with features, confidence: exe, args: [Per enemy], rest: {name: Feature, ref: charafeature}}
+  17: {name: Per elapsed turn, confidence: exe, args: [Per turn], summary: "{0} × (turn − 1)"}
+  18: {name: Per stage clear, confidence: exe, args: [Per clear], summary: "{0} per clear of this stage", help: "Complete: only when the owner is on the player side (0 for enemies)."}
+  19: {name: Per remaining Evility cost, confidence: data, args: [Per point], summary: "{0} per unused Evility cost"}
+  20: {name: Per reincarnation, confidence: data, args: [Per reincarnation], summary: "{0} per reincarnation"}
+  21: {name: "% of own stat", confidence: exe, args: [{name: Stat, labels: stats8}, Percent], summary: "{1}% of own stat {0}"}
+  22: {name: "% of affected unit's stat", confidence: exe, args: [{name: Stat, labels: stats8}, Percent], summary: "{1}% of affected unit's stat {0}"}
+  23: {name: "% of opponent's stat", confidence: exe, args: [{name: Stat, labels: stats8}, Percent], summary: "{1}% of opponent's stat {0}"}
+  24: {name: "% of own base stat", confidence: exe, args: [{name: Stat, labels: stats8}, Percent], summary: "{1}% of own base stat {0}"}
+  25: {name: Per digit of HL, confidence: exe, args: [Per digit], summary: "{0} per digit of held HL"}
+  26: {name: "% of held HL", confidence: exe, args: [Percent], summary: "{0}% of held HL"}
+  27: {name: Per digit of a field counter, confidence: exe, args: [Per digit], help: "Digits of a battle-field counter (meaning unknown)."}
+  28: {name: Per HP lost step, confidence: exe, args: [Step %, Per step], summary: "{1} per {0}% HP lost"}
+  29: {name: Per SP lost step, confidence: exe, args: [Step %, Per step], summary: "{1} per {0}% SP lost"}
+  30: {name: Per squad level, confidence: name, args: [Per level], help: "(squad rank − 1) × arg; the squad table lookup is not fully confirmed."}
+  31: {name: Per panel moved, confidence: data, args: [Per panel], summary: "{0} per panel moved this turn"}
+  32: {name: Per higher-level unit, confidence: exe, args: [Per unit], summary: "{0} per unit with higher level"}
+  33: {name: Per unit defeated, confidence: data, args: [Per kill], summary: "{0} per unit defeated"}
+  34: {name: Per attack received, confidence: data, args: [Per hit], summary: "{0} per attack received"}
+  35: {name: Per revival, confidence: data, args: [Per revival], summary: "{0} per revival"}
+  36: {name: Per ally healed, confidence: data, args: [Per heal], summary: "{0} per ally healed"}
+  37: {name: Per counter-attack this turn, confidence: data, args: [Per counter], summary: "{0} per counter-attack this turn"}
+  38: {name: Element resistance of attack element, confidence: data, args: [Multiplier], help: "Own resistance value for the attack's element × arg (negative → 0)."}
+  39: {name: Index of highest element resistance, confidence: exe, help: "Returns 0-3: which element the owner resists most."}
+  40: {name: Per unit targeted, confidence: data, args: [Per target], summary: "{0} per unit targeted"}
+  41: {name: Unknown (0x28), confidence: name, help: "Not decoded yet; unused by vanilla data."}
+  42: {name: "% of damage taken", confidence: data, args: [Percent], summary: "{0}% of damage taken"}
+  43: {name: Per unit defeated by this attack, confidence: data, args: [Per kill]}
+  44: {name: Per unit defeated (side total), confidence: data, args: [Per kill], summary: "{0} per unit defeated on the field"}
+  45: {name: Per own status ailment, confidence: exe, args: [Per ailment], help: "Counts the owner's active statuses of one kind (approximate decode)."}
+  46: {name: Per ailment on opponent, confidence: data, args: [Per ailment], summary: "{0} per ailment on the target"}
+  47: {name: Battle statistic, confidence: exe, args: [Multiplier], help: "Per-unit battle counter (vanilla: 'defeat an enemy with full HP')."}
+  48: {name: Owner unit id, confidence: exe, help: "The owner's unit id (used by cover/protect effects). Args ignored."}
+  49: {name: Per attack made, confidence: data, args: [Per attack], summary: "{0} per attack made"}
+  50: {name: Per attack made or received, confidence: exe, args: [Per attack], summary: "{0} per attack made or received"}
+  51: {name: Per team attack participant, confidence: data, args: [Per ally], summary: "{0} per ally joining the team attack"}
+  52: {name: Distance falloff, confidence: exe, args: [Range, Per panel], help: "(Range − (distance + 1)) × Per panel, clamped by value.max; 0 beyond Range."}
+  53: {name: Index of opponent's lowest element resistance, confidence: exe, help: "Returns 0-3."}
+  54: {name: Opponent present, confidence: exe, help: "8 if there is an opponent in context, else 0."}
+  55: {name: Per unit on side (counter), confidence: exe, args: [Multiplier]}
+  56: {name: Nearest unit with feature falloff, confidence: exe, args: [Range, Per panel, Feature]}
+  57: {name: Sum over units with feature, confidence: exe, args: [Multiplier, Feature]}
+  58: {name: Per back attack, confidence: data, args: [Per attack], summary: "{0} per attack from behind"}
+  59: {name: Per panel of distance, confidence: data, args: [Per panel], summary: "{0} per panel from the target"}
+  60: {name: Per combo, confidence: data, args: [Per combo], summary: "{0} per combo"}
+  61: {name: Per ally with same weapon, confidence: data, args: [Per ally], summary: "{0} per ally with the same weapon type"}
+  62: {name: Per ally with different weapon, confidence: data, args: [Per ally], summary: "{0} per ally with a different weapon type"}
+  63: {name: Per successful steal, confidence: data, args: [Per steal], summary: "{0} per successful steal"}
+  64: {name: Per attack evaded, confidence: data, args: [Per evade], summary: "{0} per attack evaded"}
+  65: {name: Per ally sharing a trait, confidence: data, args: [Per ally], summary: "{0} per ally of the same class"}
+  66: {name: Per ally death, confidence: data, args: [Per death], summary: "{0} per ally death"}
+  67: {name: Per empty panel in range, confidence: data, args: [Per panel], summary: "{0} per empty panel in attack range"}
+  68: {name: "% of nearby units' base stat", confidence: exe, args: [Range, {name: Stat, labels: stats8}, Percent], summary: "{2}% of base stat {1} of units within {0}"}
+  69: {name: Chance + value, confidence: exe, args: [Base / chance, Value], summary: "{1} (base {0})", help: "Value = arg[1]; arg[0] is kept as a base operand (used as the % chance by status-inflicting effects)."}
+  70: {name: Per own level, confidence: exe, args: [Per level], summary: "{0} × level"}
+  71: {name: Per Cheat Shop enemy level, confidence: data, args: [Per level], summary: "{0} per Cheat Shop enemy strength level"}
+  72: {name: Per gun special used, confidence: exe, args: [Per use], summary: "{0} per gun special used", help: "arg × a per-unit battle counter (owner's battle record +0x3b0); vanilla help: 'per gun special used'. NEW in Complete."}
+  73: {name: Per main character on map, confidence: exe, args: [Per unit], summary: "{0} per main character on the map", help: "arg × number of units on the map (any side, owner included) with charafeature 153 CHARA_FEATURE_HERO (hard-coded). NEW in Complete."}
+  74: {name: Per main-character death (side), confidence: exe, args: [Per death], summary: "{0} per allied main character death", help: "arg × a per-side battle counter indexed by the owner's side (battle info +0x950); vanilla help: 'every time an ally main character dies'. NEW in Complete."}
+  75: {name: Per distinct ally class type, confidence: exe, args: [Per type], summary: "{0} per different ally class type on the map", help: "arg × number of distinct class types among living units on the owner's side (owner included). NEW in Complete."}
+  76: {name: Per turn deployed, confidence: exe, args: [Per turn], summary: "{0} × (turns deployed − 1)", help: "arg × (owner's sortie-turn counter − 1); vanilla help: 'per number of turns'. Counter semantics: see conditions 128/133. NEW in Complete."}
+
+# cond.type. args = meaning of cond.arg[0], [1], ...; rest = meaning of every further arg.
+conditions:
+  0: {confidence: exe, help: "Always true."}
+  1: {confidence: exe, help: "Affected unit's HP% ≤ arg.", args: [HP %]}
+  2: {confidence: exe, help: "Affected unit's HP% ≥ arg.", args: [HP %]}
+  3: {confidence: exe, help: "Affected unit's SP% ≤ arg.", args: [SP %]}
+  4: {confidence: exe, help: "Affected unit's SP% ≥ arg.", args: [SP %]}
+  5: {confidence: exe, help: "Owner has ALL listed features.", rest: {name: Feature, ref: charafeature}}
+  6: {confidence: exe, help: "Affected unit has ALL listed features.", rest: {name: Feature, ref: charafeature}}
+  7: {confidence: exe, help: "Affected unit has ANY listed feature.", rest: {name: Feature, ref: charafeature}}
+  8: {confidence: exe, help: "In combat: the target has ALL listed features.", rest: {name: Feature, ref: charafeature}}
+  9: {confidence: exe, help: "In combat: the attacker has ALL listed features.", rest: {name: Feature, ref: charafeature}}
+  10: {confidence: exe, help: "Units within Range of the base point ≤ Count.", args: [Range, Count]}
+  11: {confidence: exe, help: "Other units within Range ≤ Count.", args: [Range, Count]}
+  12: {confidence: exe, help: "Other units within Range ≥ Count.", args: [Range, Count]}
+  13: {confidence: exe, help: "Allies within Range ≥ Count.", args: [Range, Count]}
+  14: {confidence: name, help: "Allies within Range ≤ Count.", args: [Range, Count]}
+  15: {confidence: exe, help: "Enemies within Range ≥ Count.", args: [Range, Count]}
+  16: {confidence: name, help: "Enemies within Range ≤ Count.", args: [Range, Count]}
+  17: {confidence: exe, help: "Units within Range having ALL features ≤ Count.", args: [Range, Count], rest: {name: Feature, ref: charafeature}}
+  18: {confidence: exe, help: "Units within Range having ALL features ≥ Count.", args: [Range, Count], rest: {name: Feature, ref: charafeature}}
+  19: {confidence: exe, help: "Allies within Range having ALL features ≥ Count.", args: [Range, Count], rest: {name: Feature, ref: charafeature}}
+  20: {confidence: exe, help: "Allies within Range with a higher level than the owner ≥ Count (Complete: allies only; before the update any unit).", args: [Range, Count]}
+  21: {confidence: exe, help: "Units on the map having ALL features ≥ Count.", args: [Count], rest: {name: Feature, ref: charafeature}}
+  22: {confidence: exe, help: "Units on the map having ALL features ≤ Count.", args: [Count], rest: {name: Feature, ref: charafeature}}
+  23: {confidence: exe, help: "Allies on the map having ALL features ≥ Count.", args: [Count], rest: {name: Feature, ref: charafeature}}
+  24: {confidence: exe, help: "Allies on the map having ALL features ≤ Count.", args: [Count], rest: {name: Feature, ref: charafeature}}
+  25: {confidence: exe, help: "Affected unit's level ≤ arg.", args: [Level]}
+  26: {confidence: exe, help: "Affected unit's level ≥ arg.", args: [Level]}
+  27: {confidence: exe, help: "In combat: attacker's level ≤ owner's level."}
+  28: {confidence: exe, help: "In combat: attacker's level ≥ owner's level."}
+  29: {confidence: exe, help: "In combat: target's level ≤ owner's level."}
+  30: {confidence: exe, help: "In combat: target's level ≥ owner's level."}
+  31: {confidence: exe, help: "Affected unit's level ends in this digit (level % 10 == arg). Complete only; before the update always true.", args: [Digit]}
+  32: {confidence: exe, help: "Attacker and target are on the same side."}
+  33: {confidence: exe, help: "Turn number is odd."}
+  34: {confidence: exe, help: "Turn number is even."}
+  35: {confidence: exe, help: "Turn number is a multiple of arg.", args: [Every N turns]}
+  36: {confidence: exe, help: "Turn number equals arg.", args: [Turn]}
+  37: {confidence: exe, help: "The attack on the affected unit is a critical hit."}
+  38: {confidence: name, help: "Affected unit is on a Base Panel (a fixed status check)."}
+  39: {confidence: exe, help: "Remaining deployable units ≤ arg; always true when the affected unit is not on the player side (Complete).", args: [Count]}
+  40: {confidence: exe, help: "Standing on a red Geo Panel."}
+  41: {confidence: exe, help: "Standing on a green Geo Panel."}
+  42: {confidence: exe, help: "Standing on a blue Geo Panel."}
+  43: {confidence: exe, help: "Standing on a yellow Geo Panel."}
+  44: {confidence: exe, help: "Standing on a magenta Geo Panel."}
+  45: {confidence: exe, help: "Standing on a cyan Geo Panel."}
+  46: {confidence: exe, help: "In combat: attacker's level ≥ target's level."}
+  47: {confidence: exe, help: "In combat: attacker's level ≤ target's level (vanilla: 'defeating higher-level units')."}
+  48: {confidence: name, help: "The action opened a treasure box (action flag)."}
+  49: {confidence: exe, help: "The current action is an attack-type skill."}
+  50: {confidence: exe, help: "Owner has an item of this type equipped.", args: [{name: Item type, ref: itemtype}]}
+  51: {confidence: exe, help: "Target has equipment of this type (-1 = the attacker's weapon type).", args: [{name: Item type, ref: itemtype}]}
+  52: {confidence: exe, help: "Affected unit has nothing equipped in slots 2-4."}
+  53: {confidence: exe, help: "The action is a counter-attack."}
+  54: {confidence: exe, help: "The attack has this element.", args: [{name: Element, labels: elements}]}
+  55: {confidence: exe, help: "The skill's base element equals arg (-2 = none).", args: [{name: Element, enum: element_or_none}]}
+  56: {confidence: exe, help: "The skill's attack type (act.attackType) is any of the args.", rest: {name: Attack type, enum: act_attack_type}}
+  57: {confidence: exe, help: "The skill's type (act.type) is any of the args.", rest: {name: Skill type, enum: act_type}}
+  58: {confidence: exe, help: "The skill's weapon type is any of the args.", rest: {name: Item type, ref: itemtype}}
+  59: {confidence: exe, help: "The skill is a magic attack."}
+  60: {confidence: exe, help: "The skill knocks back."}
+  61: {confidence: exe, help: "Same skill as used last turn."}
+  62: {confidence: exe, help: "Number of targets ≤ arg.", args: [Count]}
+  63: {confidence: exe, help: "Number of targets ≥ arg.", args: [Count]}
+  64: {confidence: exe, help: "Allies on the map ≤ arg.", args: [Count]}
+  65: {confidence: exe, help: "Allies on the map ≥ arg.", args: [Count]}
+  66: {confidence: exe, help: "Enemies on the map ≤ arg.", args: [Count]}
+  67: {confidence: exe, help: "Enemies on the map ≥ arg.", args: [Count]}
+  68: {confidence: exe, help: "Attacker's HP% ≤ arg.", args: [HP %]}
+  69: {confidence: exe, help: "Target's HP% ≤ arg.", args: [HP %]}
+  70: {confidence: exe, help: "Target's HP% ≥ arg.", args: [HP %]}
+  71: {confidence: exe, help: "Owner's battle count ≤ arg.", args: [Count]}
+  72: {confidence: exe, help: "Owner's revival count < arg.", args: [Count]}
+  73: {confidence: exe, help: "Owner's base revival count < arg.", args: [Count]}
+  74: {confidence: exe, help: "Random: arg% chance (never during damage previews).", args: [Chance %]}
+  75: {confidence: exe, help: "The action is a support attack."}
+  76: {confidence: exe, help: "Combo count ≥ arg.", args: [Combo]}
+  77: {confidence: exe, help: "Distance between attacker and target ≤ arg.", args: [Panels]}
+  78: {confidence: exe, help: "Distance between attacker and target ≥ arg.", args: [Panels]}
+  79: {confidence: exe, help: "Attack direction: 0 front, 1 side, 2 back.", args: [{name: Direction, labels: directions}]}
+  80: {confidence: exe, help: "Affected unit's position relative to the owner's facing: 0 front, 1 side, 2 back.", args: [{name: Direction, labels: directions}]}
+  81: {confidence: exe, help: "Affected unit is defending."}
+  82: {confidence: exe, help: "Owner has ANY of these statuses.", rest: {name: Status, ref: gameeffect}}
+  83: {confidence: exe, help: "Affected unit has ANY of these statuses.", rest: {name: Status, ref: gameeffect}}
+  84: {confidence: exe, help: "Attacker has ANY of these statuses.", rest: {name: Status, ref: gameeffect}}
+  85: {confidence: exe, help: "Target has ANY of these statuses.", rest: {name: Status, ref: gameeffect}}
+  86: {confidence: name, help: "The skill is an ailment ('jammer') skill."}
+  87: {confidence: exe, help: "The owner has not moved this turn."}
+  88: {confidence: exe, help: "The owner did not move last turn."}
+  89: {confidence: exe, help: "The incoming damage would kill the affected unit."}
+  90: {confidence: exe, help: "The incoming damage is below the affected unit's max HP."}
+  91: {confidence: exe, help: "The heal fully restores the target's HP."}
+  92: {confidence: exe, help: "The damage is below arg% of max HP.", args: [Percent]}
+  93: {confidence: exe, help: "The target was defeated."}
+  94: {confidence: exe, help: "An enemy was defeated (not an object)."}
+  95: {confidence: exe, help: "The skill is not INT-based."}
+  96: {confidence: exe, help: "Attacker and target are on different sides."}
+  97: {confidence: exe, help: "Auto-battle is active."}
+  98: {confidence: exe, help: "The action is a team attack."}
+  99: {confidence: exe, help: "The owner takes part in the team attack."}
+  100: {confidence: exe, help: "Owner is the leader of one of the listed squads.", rest: {name: Squad}}
+  101: {confidence: exe, help: "Owner and affected unit share a squad and the affected unit is its leader."}
+  102: {confidence: exe, help: "A team-attack participant has this feature.", args: [{name: Feature, ref: charafeature}]}
+  103: {confidence: exe, help: "Item used: arg 0 = mode (0 = the rest are item IDs, 1 = the rest are item features).", args: [Mode], rest: {name: Item / feature}}
+  104: {confidence: exe, help: "Times damaged ≤ arg.", args: [Count]}
+  105: {confidence: exe, help: "Owner's HP% ≤ arg.", args: [HP %]}
+  106: {confidence: exe, help: "Units on the map having ANY listed feature ≥ Count.", args: [Count], rest: {name: Feature, ref: charafeature}}
+  107: {confidence: exe, help: "In combat: the target has ANY listed feature.", rest: {name: Feature, ref: charafeature}}
+  108: {confidence: exe, help: "In combat: the attacker has ANY listed feature.", rest: {name: Feature, ref: charafeature}}
+  109: {confidence: exe, help: "The owner is the target of the attack."}
+  110: {confidence: exe, help: "Attacker and target have different genders."}
+  111: {confidence: exe, help: "Attacker and target have the same gender."}
+  112: {confidence: exe, help: "Owner is male."}
+  113: {confidence: exe, help: "Owner is female."}
+  114: {confidence: exe, help: "Attacker stands higher than the target."}
+  115: {confidence: exe, help: "Attacker stands lower than the target."}
+  116: {confidence: exe, help: "Owner is Jumbified (giant)."}
+  117: {confidence: exe, help: "Owner has a Makai Jingi active."}
+  118: {confidence: exe, help: "Base Panel battle."}
+  119: {confidence: exe, help: "Owner has not acted this turn."}
+  120: {confidence: exe, help: "Owner was already hit by this skill."}
+  121: {confidence: exe, help: "The context unit is dead."}
+  122: {confidence: exe, help: "The owner is dead."}
+  123: {confidence: exe, help: "The target is being protected."}
+  124: {confidence: exe, help: "The action uses a healing item."}
+  125: {confidence: exe, help: "This element is the owner's highest resistance.", args: [{name: Element, labels: elements}]}
+  126: {confidence: exe, help: "Throw count < arg.", args: [Count]}
+  127: {confidence: exe, help: "The skill is not a Giant attack (its act.actFeature has no 6 ACT_FEATURE_GIANT_ATTACK); false without a skill."}
+  128: {confidence: exe, help: "The owner's sortie-turn counter is greater than arg (vanilla: 'Jumbify after 3 turns', arg 3).", args: [Turns]}
+  129: {confidence: exe, help: "The affected unit is not the owner (use with an ally-range target to exclude self)."}
+  130: {confidence: exe, help: "Owner has a Makai Jingi active and its remaining turns ≤ arg (status 1004).", args: [Turns]}
+  131: {confidence: exe, help: "All units on the owner's side (owner included) have different class types."}
+  132: {confidence: exe, help: "Enemies on the map having ALL listed features ≥ Count.", args: [Count], rest: {name: Feature, ref: charafeature}}
+  133: {confidence: exe, help: "The owner's sortie-turn counter is less than arg (strict; vanilla: 'first 3 turns of being deployed', arg 3).", args: [Turns]}

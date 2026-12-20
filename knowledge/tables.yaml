@@ -1,0 +1,406 @@
+# Table layouts, labels and cross-table references.
+# Field keys are paths without list indices ("evility.ID" = the ID inside each
+# entry of the `evility` list). See editor/knowledge.py for every spec key.
+# Anything not listed still shows up in the editor with an automatic label.
+
+groups:
+  - name: Favorites
+    tables: [character, evility, item]
+  - name: Units
+    tables: [character, characlass, job, charahelp, charafeature, charazukan, personality, randomname, senator, voice, voicetype, group]
+  - name: Evilities & Effects
+    tables: [evility, evility_capacity, gameeffect, gameeffect_effect, gameeffect_condition, geoeffect]
+  - name: Items
+    tables: [item, itemtype, itemeffect, itemfeature, itemcustom, itemstrengthen, itemshoplineup, innocent, innocentaffinity, doping, drink, shoprank, hospitalgacha]
+  - name: Skills & AI
+    tables: [act, actmap, acteffect, actfeature, actlearn, makaijingi, bu, ai, aiparts]
+  - name: World & Stages
+    tables: [area, dungeon, stage, geopanel, stagemission, stagemissionlist, stagemissionreward, map, placement_battle, placement_character, placement_town, quest, enemycreatetable, wish, battleflag, gameflag, cheatsetting, gamedefine]
+  - name: Presentation
+    tables: [model, modelinfo, modelsequence, modelsequencelist_record, modelsequencetype, texture, icon, anime, animebank, archive, demo, talk, string, scripttype, bgm, se, sounddefine]
+  - name: DLC
+    tables: [dlc_contents, dlc_delivery, dlc_deliveryhelp, dlc_shop]
+
+# Struct-level specs apply wherever that struct is used.
+structs:
+  evility::EffectInfo: &effectinfo
+    widget: effect
+    fields:
+      type: {ref: gameeffect_effect, label: Effect}
+      typeArg: {label: Type Arg}
+  gameeffect::EffectInfo: *effectinfo
+  itemeffect::EffectInfo: *effectinfo
+  evility::CondInfo: &condinfo
+    fields:
+      type: {ref: gameeffect_condition, label: Condition}
+      logic: {enum: logic}
+  gameeffect::CondInfo: *condinfo
+  itemeffect::CondInfo: *condinfo
+  evility::ValueInfo:
+    fields:
+      max: {widget: f32bits, label: Max, help: "Stored as the bit pattern of a 32-bit float (100.0 = 1120403456). Shown here as the float the game reads (used by <maxValue N> in help text)."}
+  gameeffect::ValueInfo:
+    fields:
+      max: {widget: f32bits, label: Max, help: "Stored as the bit pattern of a 32-bit float."}
+  lib::PairData:
+    fields:
+      key: {label: Key}
+      value: {label: Value}
+
+tables:
+  character:
+    title: Characters
+    columns: [classID, jobID, uniqueEvilityID]
+    sections:
+      - title: Identity
+        fields: [enumName, name, tribalName, refID, classID, jobID, jobRank, charaRank, sex, looks, feature, featureAdd, personal, helpID, helpIndex]
+      - title: Base Stats
+        fields: [baseHP, baseSP, baseParam, equipRateParam]
+      - title: Combat
+        fields: [moveRange, moveType, jump, attackRange, counter, throwRange, critical, attributeRate, weaponResist, weaponMastarly, goodWeapon, weaponHandType]
+      - title: Evilities & Skills
+        fields: [uniqueEvilityID, evility, normalAttack, normalAttack_Giant, attack_Giant, act, actAdd, giantEffectID, makaiJingiID]
+      - title: Growth & Rewards
+        fields: [levelUpNeedExpCorrect, expCoefficient, moneyCoefficient, manaCoefficient, jobCoefficient, togatherRate]
+      - title: Appearance
+        fields: [modelID, colorID, partsColorID, exColorID, scale2D, windowFaceID, cutInID, width, height, cellSize, cellType, hitRadius, activateRadius, isPileUp]
+      - title: Voice & Scripts
+        fields: [voiceID, talkID, deadEffectScriptModule, deadEffectScriptEntry]
+    fields:
+      refID: {ref: character, label: Reference Character, help: "Base record this character derives from (generic classes point at their rank-1 row)."}
+      classID: {ref: characlass, label: Class}
+      jobID: {ref: job, label: Job}
+      jobRank: {label: Job Rank}
+      charaRank: {label: Character Rank}
+      sex: {enum: sex}
+      looks: {enum: looks}
+      feature: {label: Features, item: {ref: charafeature}}
+      featureAdd: {label: Extra Features, item: {ref: charafeature}}
+      personal: {label: Personalities, item: {ref: personality}}
+      helpID: {label: Help ID, help: "Together with Help Index selects the charahelp row whose charaId/index match."}
+      helpIndex: {label: Help Index}
+      baseHP: {label: Base HP}
+      baseSP: {label: Base SP}
+      baseParam: {label: Base Stats, labels: stats6}
+      equipRateParam: {label: Aptitudes, labels: stats8, unit: "%"}
+      moveRange: {label: Movement}
+      moveType: {enum: move_type, label: Movement Type}
+      jump: {label: Jump}
+      attackRange: {label: Attack Range}
+      counter: {label: Counter-Attacks}
+      throwRange: {label: Throw Range}
+      critical: {label: Critical Rate, unit: "%"}
+      attributeRate: {label: Element Resistance, labels: elements, unit: "%", help: "Order Fire, Wind, Ice, Star — the game's element order (same index the effect system uses)."}
+      weaponResist: {label: Weapon Resistance, unit: "%", labels: weapon_resist8, help: "Order of the game's weapon-resistance list (Fists … Monster Weapons)."}
+      weaponMastarly: {label: Weapon Mastery Rates, labels: weapon_mastery10, help: "Order of the game's weapon-mastery list (Fists … INT Monster Weapons, Armor)."}
+      goodWeapon: {label: Preferred Weapons, item: {ref: itemtype}}
+      weaponHandType: {enum: weapon_hand_type, label: Weapon Hand Type}
+      uniqueEvilityID: {ref: evility, label: Unique Evility}
+      evility: {label: Learned Evilities}
+      evility.ID: {ref: evility, label: Evility}
+      evility.learnLv: {label: Learn Level}
+      normalAttack: {ref: act, label: Normal Attack}
+      normalAttack_Giant: {ref: act, label: Normal Attack (Giant)}
+      attack_Giant: {ref: act, label: Attack (Giant)}
+      act: {label: Skills}
+      act.ID: {ref: act, label: Skill}
+      act.learnLv: {label: Learn Level}
+      actAdd: {label: Extra Skills}
+      actAdd.ID: {ref: act, label: Skill}
+      actAdd.learnLv: {label: Learn Level}
+      giantEffectID: {ref: gameeffect, label: Giant Effect}
+      makaiJingiID: {ref: makaijingi, label: Makai Jingi}
+      levelUpNeedExpCorrect: {label: EXP Curve}
+      togatherRate: {label: Together Rate}
+      modelID: {ref: model, label: Model}
+      voiceID: {label: Voice Set, help: "Matches voice.voiceId (one voice set spans many voice rows)."}
+      isPileUp: {flag: true}
+
+  evility:
+    title: Evilities
+    columns: [cost, isUnique]
+    sections:
+      - title: Evility
+        fields: [enumName, icon, sortID, cost, mana, type]
+      - title: Flags
+        fields: [isUnique, isShop, isEnemyOnly, isNotExport, notRankBattle, condOnFlag, condOffFlag]
+      - title: Effects
+        fields: [effect]
+      - title: Name & Description
+        fields: [name, help]
+        collapsed: true
+    fields:
+      help: {widget: multiline, label: Description}
+      icon: {ref: icon}
+      sortID: {label: Sort Order}
+      cost: {label: Slot Cost}
+      mana: {label: Mana Cost}
+      type: {label: Categories, item: {enum: evility_category}, help: "Evility list categories (STR_ID_EVILITY_CATEGORY_*)."}
+      isUnique: {flag: true, label: Unique}
+      isShop: {flag: true, label: Sold in Shop}
+      isEnemyOnly: {flag: true, label: Enemy Only}
+      isNotExport: {flag: true, label: Not Exportable}
+      notRankBattle: {flag: true, label: Disabled in Rank Battle}
+      condOnFlag: {label: Requires Flags ON, item: {ref: gameflag}}
+      condOffFlag: {label: Requires Flags OFF, item: {ref: gameflag}}
+      effect: {label: Effects}
+
+  gameeffect:
+    title: Game Effects (statuses, auras)
+    sections:
+      - title: Effect
+        fields: [enumName, iniName, name, help, icon, feature, recordType, recordRefId, isView, category, termType, termValue]
+      - title: Effects
+        fields: [effect]
+    fields:
+      help: {widget: multiline}
+      icon: {ref: icon}
+      isView: {flag: true}
+
+  itemeffect:
+    title: Item Effects
+    sections:
+      - title: Item Effect
+        fields: [enumName, iniName, name, help, icon, feature, type, isRare, isUseTown, isUseBattle, isView, termType, termValue]
+      - title: Effects
+        fields: [effect]
+    fields:
+      help: {widget: multiline}
+      icon: {ref: icon}
+      isRare: {flag: true}
+      isUseTown: {flag: true, label: Usable in Town}
+      isUseBattle: {flag: true, label: Usable in Battle}
+      isView: {flag: true}
+
+  item:
+    title: Items
+    columns: [type, rank, price]
+    sections:
+      - title: Item
+        fields: [enumName, iniName, name, help, refID, type, recordType, rank, price, iconID, feature]
+      - title: Stats
+        fields: [baseHP, baseSP, baseParam, attributeRate]
+      - title: Combat
+        fields: [moveRange, moveType, jump, attackRange, counter, throwRange, critical]
+      - title: Use & Appearance
+        fields: [actID, useItemActID, modelID, colorID, forceWeaponHandType]
+    fields:
+      help: {widget: multiline, label: Description}
+      refID: {ref: item, label: Reference Item}
+      type: {ref: itemtype, label: Item Type}
+      iconID: {ref: icon, label: Icon}
+      feature: {label: Features, item: {ref: itemfeature}}
+      baseHP: {label: HP}
+      baseSP: {label: SP}
+      baseParam: {label: Stats, labels: stats6}
+      attributeRate: {label: Element Resistance, labels: elements, unit: "%"}
+      moveRange: {label: Movement}
+      moveType: {enum: move_type, label: Movement Type}
+      critical: {unit: "%"}
+      price: {label: Price (HL)}
+      actID: {ref: act, label: Granted Skill}
+      useItemActID: {ref: act, label: Use Skill}
+      modelID: {ref: model, label: Model}
+      forceWeaponHandType: {enum: weapon_hand_type, label: Force Hand Type}
+
+  characlass:
+    title: Classes
+    label: ["@charaId"]
+    fields:
+      refId: {ref: characlass, label: Reference Class}
+      charaId: {ref: character, label: Character}
+      evility.ID: {ref: evility, label: Evility}
+      extraColorFlag: {ref: gameflag}
+
+  job:
+    title: Jobs
+    fields:
+      masterOnFlag: {ref: gameflag}
+      openFlag: {ref: gameflag}
+      exColorFlags: {item: {ref: gameflag}}
+      rankInfo.characterID: {ref: character}
+      rankInfo.learnEvilityID: {ref: evility}
+      rankInfo.openFlag: {ref: gameflag}
+
+  charahelp:
+    fields:
+      description: {widget: multiline}
+
+  act:
+    title: Skills
+    fields:
+      type: {enum: act_type, label: Skill Type}
+      attackType: {enum: act_attack_type, label: Attack Type}
+      depend: {enum: act_depend, label: Power Stat}
+      attribute: {enum: element_or_none, label: Element}
+      weaponType: {ref: itemtype, label: Weapon Type}
+      targetType: {enum: act_target_type}
+      refID: {ref: act}
+      actMap: {ref: actmap, label: Area Map}
+      iconID: {ref: icon}
+      helpText: {widget: multiline}
+      requiredFlag: {item: {ref: gameflag}}
+      validFeature: {item: {ref: charafeature}}
+      invalidFeature: {item: {ref: charafeature}}
+      effect.type: {ref: acteffect}
+
+  actmap:
+    title: Skill Area Maps
+    fields:
+      line: {widget: actmap, label: Area}
+
+  gameeffect_effect:
+    title: Effect Types
+    fields:
+      effectIconId: {ref: icon, label: Icon}
+    label: [effectText, effectNameText]
+    label_suffix: enum
+
+  gameeffect_condition:
+    title: Effect Conditions
+
+  itemcustom:
+    title: Item Presets
+    fields:
+      refID: {ref: itemcustom}
+      itemID: {ref: item, label: Item}
+      effectIDList: {label: Item Effects, item: {ref: itemeffect}}
+      innocent.ID: {ref: innocent, label: Innocent}
+
+  icon:
+    fields:
+      textureId: {ref: texture}
+
+  stage:
+    title: Stages
+    columns: [areaID, mapID, placementBattleID]
+    sections:
+      - title: Stage
+        fields: [enumName, name, refID, type, areaID, difficulty, bonusRank, stageMission]
+      - title: Map
+        fields: [mapID, mapType, texID, bgmNo, metaScript, startPos, goalPos, sortieDirection, sortieStock, geoPanelID]
+      - title: Units
+        fields: [placementBattleID, placementEnemyBasePanelID, placementTownID]
+      - title: Rules
+        fields: [victoryList, defeatList, conditionText]
+      - title: Events & Flags
+        fields: [startDemoNo, endEventNo, loseEventNo, condOnFlag, condOffFlag, clearOnFlag, clearOffFlag]
+    fields:
+      refID: {ref: stage, label: Copied From, help: "The stage row this one was made from (vanilla: first clear and Carnage point at the _00 template, repeat points at first clear). The game does not read it; the editor uses it to group a stage's variants."}
+      type: {enum: stage_type}
+      mapID: {ref: map, label: Map}
+      mapType: {enum: map_type, label: Map Type}
+      areaID: {ref: area, label: Area / Episode}
+      stageMission: {ref: stagemissionlist, label: Stage Missions}
+      bgmNo: {ref: bgm, label: BGM}
+      texID: {ref: texture, label: Preview Still, help: "1920x1080 picture shown when choosing the stage (TEX_STAGE_SAMPLE_*)."}
+      conditionText: {ref: string, label: Condition Text}
+      startDemoNo: {ref: demo, label: Opening Demo}
+      endEventNo: {label: Clear Event}
+      loseEventNo: {label: Lose Event}
+      startPos: {label: Base Panel (x, z)}
+      goalPos: {label: Goal (x, z)}
+      sortieDirection: {enum: sortie_direction}
+      sortieStock: {label: Max Deployed Units}
+      placementBattleID: {ref: placement_battle, label: Enemy Group, help: "A placement_battle GROUP row; its groupList holds the placed unit rows."}
+      placementEnemyBasePanelID: {label: Enemy Base Panels, item: {ref: placement_battle}, help: "Each is a group: first row = the panel, the rest = the units it spawns, in order."}
+      placementTownID: {ref: placement_town, label: Town Placement}
+      geoPanelID: {ref: geopanel, label: Geo Panel Layout, help: "geopanel row: 32x32 grid of panel colours (mask[z].data[x]). Mods can only override it with a modloader that repacks geopanel.dat."}
+      condOnFlag: {item: {ref: gameflag}, label: Needs Flags On}
+      condOffFlag: {item: {ref: gameflag}, label: Needs Flags Off}
+      clearOnFlag: {item: {ref: gameflag}, label: Clear Sets Flags On}
+      clearOffFlag: {item: {ref: gameflag}, label: Clear Sets Flags Off}
+      victoryList.condition.key: {enum: stage_victory, label: Victory}
+      victoryList.logic: {enum: logic}
+      defeatList.condition.key: {enum: stage_defeat, label: Defeat}
+      defeatList.logic: {enum: logic}
+
+  placement_battle:
+    title: Battle Placements
+    label: ["@characterId", enumName]
+    columns: [posX, posZ, characterId]
+    fields:
+      refId: {ref: placement_battle}
+      groupList: {label: Group Members, item: {ref: placement_battle}, help: "[0] for a placed unit; for a GROUP row the list of unit rows."}
+      posX: {label: X}
+      posZ: {label: Z}
+      rotY: {enum: rotation, label: Facing}
+      characterId: {ref: placement_character, label: Unit Loadout}
+      isGiant: {flag: true}
+      condOnFlag: {item: {ref: gameflag}}
+      condOffFlag: {item: {ref: gameflag}}
+
+  placement_character:
+    title: Placed Unit Loadouts
+    label: [name, "@characterId"]
+    columns: [characterId, level, aiType]
+    sections:
+      - title: Unit
+        fields: [enumName, comment, refId, characterId, level, isLevelChange, npcType, bossFlag, aiType, personalityId, colour, magicAttribute, name, tribalName]
+      - title: Equipment & Skills
+        fields: [equipId, equipCustomId, evilityList, actList, feature]
+      - title: Stat Corrections
+        fields: [hpCorrection, spCorrection, paramCorrection]
+      - title: Geo Symbol
+        fields: [geoColor, geoEffect]
+    fields:
+      refId: {ref: placement_character}
+      characterId: {ref: character, label: Character / Class}
+      npcType: {enum: npc_type, label: Side}
+      bossFlag: {enum: boss_flag, label: Boss}
+      aiType: {ref: ai, label: AI}
+      equipId: {label: Equipment, labels: [Weapon, Armor 1, Armor 2, Armor 3], item: {ref: item}}
+      equipCustomId: {label: Equipment Presets, labels: [Weapon, Armor 1, Armor 2, Armor 3], item: {ref: itemcustom}}
+      evilityList: {label: Evilities, item: {ref: evility}}
+      actList: {label: Skills, item: {ref: act}}
+      feature: {label: Features, item: {ref: charafeature}}
+      hpCorrection: {label: HP Bonus, unit: "%"}
+      spCorrection: {label: SP Bonus, unit: "%"}
+      paramCorrection: {label: Stat Bonus, labels: stats6, unit: "%"}
+      geoColor: {enum: geo_color, label: Geo Colour}
+      geoEffect: {ref: geoeffect, label: Geo Effect}
+      isLevelChange: {flag: true}
+
+  map:
+    title: Maps
+    columns: [mapFileName]
+    fields:
+      refId: {ref: map}
+      mapFileName: {label: Map File (.ced)}
+      baseHeight: {label: Floor Height}
+
+  area:
+    title: Areas / Episodes
+    fields:
+      texID: {ref: texture}
+      stageID: {ref: stage}
+      stageID_Shura: {ref: stage, label: Stage (Shura)}
+      useFlag: {ref: gameflag}
+      description: {widget: multiline}
+
+  dungeon:
+    title: Dungeons
+    fields:
+      areaID: {ref: area, label: Area / Episode, help: "Must match the areaID of every stage listed below: the game finds a stage's dungeon through the stage's area, so a mismatch means clears are never counted."}
+      difficulty: {label: Difficulty, help: "0 = Normal, 1 = Carnage. Each stage has one dungeon per difficulty."}
+      condOnFlag: {item: {ref: gameflag}, label: Unlock needs flags on}
+      condOffFlag: {item: {ref: gameflag}, label: Unlock needs flags off}
+      stage: {label: Stage variants, help: "The game plays the FIRST entry whose conditions pass (CStageData::getCurrentStage). Vanilla: [first clear: clearCount 0, first-time 1], [repeat: clearCount -1]. One entry with clearCount -1 and first-time 1 = the same stage on every clear."}
+      stage.ID: {ref: stage, label: Stage}
+      stage.clearCount: {label: Play while clears ≤, help: "The entry applies while the dungeon has been cleared at most this many times. 0 = until the first clear; -1 = always. Keep -1 on the last entry or the stage vanishes after enough clears."}
+      stage.isFirstTimeConfiguration: {label: First-time layout, flag: true, help: "Only read by the Cheat Shop's 'Back to Square One' option, which plays the first entry with this set. If no entry has it, the stage vanishes while that option is on."}
+      stage.condOnFlag: {item: {ref: gameflag}, label: Needs flags on}
+      stage.condOffFlag: {item: {ref: gameflag}, label: Needs flags off}
+
+  geopanel:
+    title: Geo Panel Layouts
+    fields:
+      mask: {widget: hidden, help: "32 rows (z = 0..31) of 32 cells (x = 0..31); cell value = panel colour (0 none, 1-6 see geo_panel_color). Paint it in the stage editor's map view, or edit the JSON tab."}
+
+  # model-keyed tables share the model's ID: name them after it
+  modelinfo:
+    title: Model Info
+    label: [charaName, "@id:model"]
+  modelsequence:
+    title: Model Sequences
+    label: ["@id:modelinfo", "@id:model"]

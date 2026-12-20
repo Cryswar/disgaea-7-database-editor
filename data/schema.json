@@ -1,0 +1,11635 @@
+{
+ "tables": {
+  "act": {
+   "struct": "act::ActData"
+  },
+  "acteffect": {
+   "struct": "acteffect::ActEffectData"
+  },
+  "actfeature": {
+   "struct": "actfeature::ActFeatureData"
+  },
+  "actlearn": {
+   "struct": "actlearn::ActLearnData"
+  },
+  "actmap": {
+   "struct": "actmap::ActMapData"
+  },
+  "ai": {
+   "struct": "ai::AiData"
+  },
+  "aiparts": {
+   "struct": "aiparts::AiPartsData"
+  },
+  "anime": {
+   "struct": "anime::AnimeData"
+  },
+  "animebank": {
+   "struct": "animebank::AnimeBankData"
+  },
+  "archive": {
+   "struct": "archive::ArchiveData"
+  },
+  "area": {
+   "struct": "area::AreaData"
+  },
+  "battleflag": {
+   "struct": "battleflag::BattleFlagData"
+  },
+  "bgm": {
+   "struct": "bgm::BgmData"
+  },
+  "bu": {
+   "struct": "bu::BuData"
+  },
+  "characlass": {
+   "struct": "characlass::CharaClassData"
+  },
+  "character": {
+   "struct": "character::CharaData"
+  },
+  "charafeature": {
+   "struct": "charafeature::CharaFeatureData"
+  },
+  "charahelp": {
+   "struct": "charahelp::CharaHelpData"
+  },
+  "charazukan": {
+   "struct": "charazukan::CharaZukanData"
+  },
+  "cheatsetting": {
+   "struct": "cheatsetting::CheatSettingData"
+  },
+  "demo": {
+   "struct": "demo::DemoData"
+  },
+  "dlc_contents": {
+   "struct": "dlc_contents::DLCContentsData"
+  },
+  "dlc_delivery": {
+   "struct": "dlc_delivery::DLCDeliveryData"
+  },
+  "dlc_deliveryhelp": {
+   "struct": "dlc_deliveryhelp::DLCDeliveryHelpData"
+  },
+  "dlc_shop": {
+   "struct": "dlc_shop::DLCShopData"
+  },
+  "doping": {
+   "struct": "doping::DopingData"
+  },
+  "drink": {
+   "struct": "drink::DrinkData"
+  },
+  "dungeon": {
+   "struct": "dungeon::DungeonData"
+  },
+  "enemycreatetable": {
+   "struct": "enemycreatetable::EnemyCreateTableData"
+  },
+  "evility": {
+   "struct": "evility::EvilityData"
+  },
+  "evility_capacity": {
+   "struct": "evility_capacity::EvilityCapacityData"
+  },
+  "gamedefine": {
+   "struct": "gamedefine::GameDefineData"
+  },
+  "gameeffect": {
+   "struct": "gameeffect::GameEffectData"
+  },
+  "gameeffect_condition": {
+   "struct": "gameeffect_condition::GameEffectConditionData"
+  },
+  "gameeffect_effect": {
+   "struct": "gameeffect_effect::GameEffectEffectData"
+  },
+  "gameflag": {
+   "struct": "gameflag::GameFlagData"
+  },
+  "geoeffect": {
+   "struct": "geoeffect::GeoEffectData"
+  },
+  "geopanel": {
+   "struct": "geopanel::GeoPanelData"
+  },
+  "group": {
+   "struct": "group::GroupData"
+  },
+  "hospitalgacha": {
+   "struct": "hospitalgacha::HospitalGachaData"
+  },
+  "icon": {
+   "struct": "icon::IconData"
+  },
+  "innocentaffinity": {
+   "struct": "innocentaffinity::InnocentAffinityData"
+  },
+  "innocent": {
+   "struct": "innocent::InnocentData"
+  },
+  "item": {
+   "struct": "item::ItemData"
+  },
+  "itemcustom": {
+   "struct": "itemcustom::ItemCustomData"
+  },
+  "itemeffect": {
+   "struct": "itemeffect::ItemEffectData"
+  },
+  "itemfeature": {
+   "struct": "itemfeature::ItemFeatureData"
+  },
+  "itemshoplineup": {
+   "struct": "itemshoplineup::ItemShopLineupData"
+  },
+  "itemstrengthen": {
+   "struct": "itemstrengthen::ItemStrengthenData"
+  },
+  "itemtype": {
+   "struct": "itemtype::ItemTypeData"
+  },
+  "job": {
+   "struct": "job::JobData"
+  },
+  "makaijingi": {
+   "struct": "makaijingi::MakaiJingiData"
+  },
+  "map": {
+   "struct": "map::MapData"
+  },
+  "model": {
+   "struct": "model::ModelData"
+  },
+  "modelinfo": {
+   "struct": "modelinfo::ModelInfoData"
+  },
+  "modelsequence": {
+   "struct": "modelsequence::ModelSeqData"
+  },
+  "modelsequencelist_record": {
+   "struct": "modelsequencelist_record::ModelSeqListRecordData"
+  },
+  "modelsequencetype": {
+   "struct": "modelsequencetype::ModelSeqTypeData"
+  },
+  "personality": {
+   "struct": "personality::PersonalityData"
+  },
+  "placement_battle": {
+   "struct": "placement_battle::PlacementBattle"
+  },
+  "placement_character": {
+   "struct": "placement_character::PlacementCharacter"
+  },
+  "placement_town": {
+   "struct": "placement_town::PlacementTown"
+  },
+  "quest": {
+   "struct": "quest::QuestData"
+  },
+  "randomname": {
+   "struct": "randomname::RandomNameData"
+  },
+  "se": {
+   "struct": "se::SeData"
+  },
+  "scripttype": {
+   "struct": "scripttype::ScriptTypeData"
+  },
+  "senator": {
+   "struct": "senator::SenatorData"
+  },
+  "shoprank": {
+   "struct": "shoprank::ShopRankData"
+  },
+  "sounddefine": {
+   "struct": "sounddefine::SoundDefineData"
+  },
+  "stage": {
+   "struct": "stage::StageData"
+  },
+  "stagemission": {
+   "struct": "stagemission::StageMissionData"
+  },
+  "stagemissionlist": {
+   "struct": "stagemissionlist::StageMissionListData"
+  },
+  "stagemissionreward": {
+   "struct": "stagemissionreward::StageMissionRewardData"
+  },
+  "string": {
+   "struct": "string::StringData"
+  },
+  "talk": {
+   "struct": "talk::TalkData"
+  },
+  "texture": {
+   "struct": "texture::TextureData"
+  },
+  "voice": {
+   "struct": "voice::VoiceData"
+  },
+  "voicetype": {
+   "struct": "voicetype::VoiceTypeData"
+  },
+  "wish": {
+   "struct": "wish::WishData"
+  }
+ },
+ "structs": {
+  "act::Effect": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    }
+   ]
+  },
+  "act::ActData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refID",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "iconID",
+     "rust": "icon_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isUse",
+     "rust": "is_use",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "recordType",
+     "rust": "record_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "weaponType",
+     "rust": "weapon_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "attackType",
+     "rust": "attack_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "targetType",
+     "rust": "target_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "attribute",
+     "rust": "attribute",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "depend",
+     "rust": "depend",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "range",
+     "rust": "range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rangeType",
+     "rust": "range_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "actMap",
+     "rust": "act_map",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "validTarget",
+     "rust": "valid_target",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "validFeature",
+     "rust": "valid_feature",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "invalidFeature",
+     "rust": "invalid_feature",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "upperRange",
+     "rust": "upper_range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "lowerRange",
+     "rust": "lower_range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isSelfTarget",
+     "rust": "is_self_target",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "actFeature",
+     "rust": "act_feature",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "consumeSP",
+     "rust": "consume_sp",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isEnhance",
+     "rust": "is_enhance",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "mana",
+     "rust": "mana",
+     "type": {
+      "kind": "array",
+      "len": 9,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "power",
+     "rust": "power",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "powerCoefficient",
+     "rust": "power_coefficient",
+     "type": {
+      "kind": "array",
+      "len": 9,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "effect",
+     "rust": "effect",
+     "type": {
+      "kind": "array",
+      "len": 5,
+      "item": {
+       "kind": "struct",
+       "ref": "act::Effect"
+      }
+     }
+    },
+    {
+     "name": "isEnemyDisabled",
+     "rust": "is_enemy_disabled",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isExclusive",
+     "rust": "is_exclusive",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "scriptFileName",
+     "rust": "script_file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "scriptFuncName",
+     "rust": "script_func_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "scriptFileName_omit",
+     "rust": "script_file_name_omit",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "scriptFuncName_omit",
+     "rust": "script_func_name_omit",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "scriptFileName_veryomit",
+     "rust": "script_file_name_veryomit",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "scriptFuncName_veryomit",
+     "rust": "script_func_name_veryomit",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "requiredFlag",
+     "rust": "required_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "acteffect::ActEffectData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "actfeature::ActFeatureData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "actlearn::ActLearnData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "actID",
+     "rust": "act_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "weaponType",
+     "rust": "weapon_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "needWMLv",
+     "rust": "need_wm_lv",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "actmap::MapLine": {
+   "fields": [
+    {
+     "name": "check",
+     "rust": "check",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "column",
+     "rust": "column",
+     "type": {
+      "kind": "array",
+      "len": 21,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    }
+   ]
+  },
+  "actmap::ActMapData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "rangeType",
+     "rust": "range_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rotType",
+     "rust": "rot_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "line",
+     "rust": "line",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "actmap::MapLine"
+      }
+     }
+    }
+   ]
+  },
+  "ai::AiData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refID",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "scriptName",
+     "rust": "script_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "requireFlag",
+     "rust": "require_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "aiparts::Arg": {
+   "fields": [
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "max",
+     "rust": "max",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "min",
+     "rust": "min",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "list",
+     "rust": "list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    }
+   ]
+  },
+  "aiparts::AiPartsData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "partsType",
+     "rust": "parts_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "listOrder",
+     "rust": "list_order",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "scriptFuncName",
+     "rust": "script_func_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iconNo",
+     "rust": "icon_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "Arg1",
+     "rust": "arg_1",
+     "type": {
+      "kind": "struct",
+      "ref": "aiparts::Arg"
+     }
+    },
+    {
+     "name": "Arg2",
+     "rust": "arg_2",
+     "type": {
+      "kind": "struct",
+      "ref": "aiparts::Arg"
+     }
+    },
+    {
+     "name": "isEndAction",
+     "rust": "is_end_action",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "openFlag",
+     "rust": "open_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "anime::AnimeData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "bank",
+     "rust": "bank",
+     "type": {
+      "kind": "array",
+      "len": 7,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "animebank::AnimeBankData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "isResident",
+     "rust": "is_resident",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isResidentTex",
+     "rust": "is_resident_tex",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isResidentEffectTex",
+     "rust": "is_resident_effect_tex",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "archive::ArchiveData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "area::AreaData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "description",
+     "rust": "description",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "iconSeq",
+     "rust": "icon_seq",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "bgSeq",
+     "rust": "bg_seq",
+     "type": {
+      "kind": "array",
+      "len": 3,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "itemWorldMaterial",
+     "rust": "item_world_material",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "texID",
+     "rust": "tex_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sortID",
+     "rust": "sort_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "isExtraMap",
+     "rust": "is_extra_map",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "stageID",
+     "rust": "stage_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "stageID_Shura",
+     "rust": "stage_id_shura",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "useFlag",
+     "rust": "use_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "stageType",
+     "rust": "stage_type",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "battleflag::BattleFlagData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "flagOn",
+     "rust": "flag_on",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "bgm::BgmData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "folderName",
+     "rust": "folder_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "volume",
+     "rust": "volume",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "loopStart",
+     "rust": "loop_start",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "loopEnd",
+     "rust": "loop_end",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sampleRate",
+     "rust": "sample_rate",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    }
+   ]
+  },
+  "bu::BuData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "scriptName",
+     "rust": "script_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "animeID",
+     "rust": "anime_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "seqNo",
+     "rust": "seq_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "calc::CalcData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "funcType",
+     "rust": "func_type",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "funcName",
+     "rust": "func_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "funcText",
+     "rust": "func_text",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "funcArg",
+     "rust": "func_arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "string"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "characlass::EvilityInfo": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "learnLv",
+     "rust": "learn_lv",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "characlass::CharaClassData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refId",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "charaId",
+     "rust": "chara_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "equipId",
+     "rust": "equip_id",
+     "type": {
+      "kind": "array",
+      "len": 4,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "extraColorFlag",
+     "rust": "extra_color_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "itemWorldDefaultAIType",
+     "rust": "item_world_default_ai_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "evility",
+     "rust": "evility",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "characlass::EvilityInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "character::EvilityInfo": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "learnLv",
+     "rust": "learn_lv",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "character::ActInfo": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "learnLv",
+     "rust": "learn_lv",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "character::CharaData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "tribalName",
+     "rust": "tribal_name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "refID",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "classID",
+     "rust": "class_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "jobID",
+     "rust": "job_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "jobRank",
+     "rust": "job_rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sex",
+     "rust": "sex",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "looks",
+     "rust": "looks",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "width",
+     "rust": "width",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "height",
+     "rust": "height",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "cellSize",
+     "rust": "cell_size",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "cellType",
+     "rust": "cell_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "hitRadius",
+     "rust": "hit_radius",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "activateRadius",
+     "rust": "activate_radius",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "charaRank",
+     "rust": "chara_rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isPileUp",
+     "rust": "is_pile_up",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "baseHP",
+     "rust": "base_hp",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "baseSP",
+     "rust": "base_sp",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "baseParam",
+     "rust": "base_param",
+     "type": {
+      "kind": "array",
+      "len": 6,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "equipRateParam",
+     "rust": "equip_rate_param",
+     "type": {
+      "kind": "array",
+      "len": 8,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "attributeRate",
+     "rust": "attribute_rate",
+     "type": {
+      "kind": "array",
+      "len": 4,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "weaponResist",
+     "rust": "weapon_resist",
+     "type": {
+      "kind": "array",
+      "len": 8,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "weaponMastarly",
+     "rust": "weapon_mastarly",
+     "type": {
+      "kind": "array",
+      "len": 10,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "moveRange",
+     "rust": "move_range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "moveType",
+     "rust": "move_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "jump",
+     "rust": "jump",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "attackRange",
+     "rust": "attack_range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "counter",
+     "rust": "counter",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "throwRange",
+     "rust": "throw_range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "critical",
+     "rust": "critical",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "levelUpNeedExpCorrect",
+     "rust": "level_up_need_exp_correct",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "expCoefficient",
+     "rust": "exp_coefficient",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "moneyCoefficient",
+     "rust": "money_coefficient",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "manaCoefficient",
+     "rust": "mana_coefficient",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "jobCoefficient",
+     "rust": "job_coefficient",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "goodWeapon",
+     "rust": "good_weapon",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "modelID",
+     "rust": "model_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "weaponHandType",
+     "rust": "weapon_hand_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "colorID",
+     "rust": "color_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "partsColorID",
+     "rust": "parts_color_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "exColorID",
+     "rust": "ex_color_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "scale2D",
+     "rust": "scale_2d",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "windowFaceID",
+     "rust": "window_face_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "cutInID",
+     "rust": "cut_in_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "feature",
+     "rust": "feature",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "featureAdd",
+     "rust": "feature_add",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "helpID",
+     "rust": "help_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "helpIndex",
+     "rust": "help_index",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "voiceID",
+     "rust": "voice_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "talkID",
+     "rust": "talk_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "uniqueEvilityID",
+     "rust": "unique_evility_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "evility",
+     "rust": "evility",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "character::EvilityInfo"
+      }
+     }
+    },
+    {
+     "name": "normalAttack",
+     "rust": "normal_attack",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "normalAttack_Giant",
+     "rust": "normal_attack_giant",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "attack_Giant",
+     "rust": "attack_giant",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "act",
+     "rust": "act",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "character::ActInfo"
+      }
+     }
+    },
+    {
+     "name": "actAdd",
+     "rust": "act_add",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "character::ActInfo"
+      }
+     }
+    },
+    {
+     "name": "giantEffectID",
+     "rust": "giant_effect_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "makaiJingiID",
+     "rust": "makai_jingi_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "personal",
+     "rust": "personal",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "togatherRate",
+     "rust": "togather_rate",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::PairData"
+      }
+     }
+    },
+    {
+     "name": "deadEffectScriptModule",
+     "rust": "dead_effect_script_module",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "deadEffectScriptEntry",
+     "rust": "dead_effect_script_entry",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "charafeature::CharaFeatureData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "mlName",
+     "rust": "ml_name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "charahelp::CharaHelpData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "charaId",
+     "rust": "chara_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "index",
+     "rust": "index",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "tribalName",
+     "rust": "tribal_name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "description",
+     "rust": "description",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "charazukan::CharaZukanData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "charaID",
+     "rust": "chara_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "useOnFlag",
+     "rust": "use_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "useOffFlag",
+     "rust": "use_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isModel",
+     "rust": "is_model",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "description",
+     "rust": "description",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "cheatsetting::CheatSettingData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "page",
+     "rust": "page",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "captionText",
+     "rust": "caption_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "intVal",
+     "rust": "int_val",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "itemName",
+     "rust": "item_name",
+     "type": {
+      "kind": "array",
+      "len": 5,
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "openFlag",
+     "rust": "open_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "orderPriority",
+     "rust": "order_priority",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "demo::DemoData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "entryName",
+     "rust": "entry_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "isCheck",
+     "rust": "is_check",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "nextDemoId",
+     "rust": "next_demo_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isNotAdvanceSkip",
+     "rust": "is_not_advance_skip",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "dlc_contents::ContentsInfo": {
+   "fields": [
+    {
+     "name": "rewardType",
+     "rust": "reward_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    }
+   ]
+  },
+  "dlc_contents::DLCContentsData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "contentsInfo",
+     "rust": "contents_info",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "dlc_contents::ContentsInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "dlc_delivery::PairData": {
+   "fields": [
+    {
+     "name": "key",
+     "rust": "key",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "dlc_delivery::DLCDeliveryData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "detailId",
+     "rust": "detail_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isVisible",
+     "rust": "is_visible",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sortId",
+     "rust": "sort_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "caption",
+     "rust": "caption",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "dlcId",
+     "rust": "dlc_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isUseChildItem",
+     "rust": "is_use_child_item",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "childItem",
+     "rust": "child_item",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "dlc_delivery::PairData"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "dlc_deliveryhelp::DLCDeliveryHelpData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "text",
+     "rust": "text",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "dlc_shop::DLCShopData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "sortId",
+     "rust": "sort_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "label",
+     "rust": "label",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "entitlementId",
+     "rust": "entitlement_id",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "labelPs5",
+     "rust": "label_ps5",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "entitlementIdPs5",
+     "rust": "entitlement_id_ps5",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "addContentsIndex",
+     "rust": "add_contents_index",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "itemId",
+     "rust": "item_id",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "itemAppId",
+     "rust": "item_app_id",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "itemDefId",
+     "rust": "item_def_id",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "flagNo",
+     "rust": "flag_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isAddContents",
+     "rust": "is_add_contents",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isMultiple",
+     "rust": "is_multiple",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isComplete",
+     "rust": "is_complete",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "receiveName",
+     "rust": "receive_name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "receiveMessage",
+     "rust": "receive_message",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "enableText",
+     "rust": "enable_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "disableText",
+     "rust": "disable_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "contentsId",
+     "rust": "contents_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "releaseDate",
+     "rust": "release_date",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "doping::DopingData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "effect",
+     "rust": "effect",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "data1",
+     "rust": "data1",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "data2",
+     "rust": "data2",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "iconSeq",
+     "rust": "icon_seq",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "effectSeq",
+     "rust": "effect_seq",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "drugInnerSeq1",
+     "rust": "drug_inner_seq1",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "drugInnerSeq2",
+     "rust": "drug_inner_seq2",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "drugInnerSeq3",
+     "rust": "drug_inner_seq3",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "tubeSeq",
+     "rust": "tube_seq",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "drugSeq",
+     "rust": "drug_seq",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "iconID",
+     "rust": "icon_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "drink::DrinkData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "HLrate",
+     "rust": "hl_rate",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "KarmaRate",
+     "rust": "karma_rate",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "seqID",
+     "rust": "seq_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "selectSeqID",
+     "rust": "select_seq_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "UseKarmaRate",
+     "rust": "use_karma_rate",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "UseManaRate",
+     "rust": "use_mana_rate",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "dungeon::StageInfo": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "clearCount",
+     "rust": "clear_count",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isFirstTimeConfiguration",
+     "rust": "is_first_time_configuration",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    }
+   ]
+  },
+  "dungeon::DungeonData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "areaID",
+     "rust": "area_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "difficulty",
+     "rust": "difficulty",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "stage",
+     "rust": "stage",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "dungeon::StageInfo"
+      }
+     }
+    },
+    {
+     "name": "tag",
+     "rust": "tag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "enemycreatetable::TableData": {
+   "fields": [
+    {
+     "name": "charaId",
+     "rust": "chara_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rankLowest",
+     "rust": "rank_lowest",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rankHighest",
+     "rust": "rank_highest",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "probability",
+     "rust": "probability",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "enemycreatetable::EnemyCreateTableData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "tableData",
+     "rust": "table_data",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "enemycreatetable::TableData"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "evility::ValueInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "float",
+       "rust": "f64"
+      }
+     }
+    },
+    {
+     "name": "max",
+     "rust": "max",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "evility::TargetInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "evility::CondInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "float",
+       "rust": "f32"
+      }
+     }
+    },
+    {
+     "name": "logic",
+     "rust": "logic",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "evility::EffectInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "typeArg",
+     "rust": "type_arg",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "struct",
+      "ref": "evility::ValueInfo"
+     }
+    },
+    {
+     "name": "target",
+     "rust": "target",
+     "type": {
+      "kind": "struct",
+      "ref": "evility::TargetInfo"
+     }
+    },
+    {
+     "name": "cond",
+     "rust": "cond",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "evility::CondInfo"
+      }
+     }
+    }
+   ]
+  },
+  "evility::EvilityData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "icon",
+     "rust": "icon",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sortID",
+     "rust": "sort_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "cost",
+     "rust": "cost",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "mana",
+     "rust": "mana",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isUnique",
+     "rust": "is_unique",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isShop",
+     "rust": "is_shop",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isEnemyOnly",
+     "rust": "is_enemy_only",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isNotExport",
+     "rust": "is_not_export",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "notRankBattle",
+     "rust": "not_rank_battle",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "effect",
+     "rust": "effect",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "evility::EffectInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "evility_capacity::EvilityCapacityData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "slot",
+     "rust": "slot",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "parameter",
+     "rust": "parameter",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "gamedefine::GameDefineData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "constName",
+     "rust": "const_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "constType",
+     "rust": "const_type",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "constValue",
+     "rust": "const_value",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "gameeffect::ValueInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "float",
+       "rust": "f64"
+      }
+     }
+    },
+    {
+     "name": "max",
+     "rust": "max",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "gameeffect::TargetInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "gameeffect::CondInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "float",
+       "rust": "f32"
+      }
+     }
+    },
+    {
+     "name": "logic",
+     "rust": "logic",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "gameeffect::EffectInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "typeArg",
+     "rust": "type_arg",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "struct",
+      "ref": "gameeffect::ValueInfo"
+     }
+    },
+    {
+     "name": "target",
+     "rust": "target",
+     "type": {
+      "kind": "struct",
+      "ref": "gameeffect::TargetInfo"
+     }
+    },
+    {
+     "name": "cond",
+     "rust": "cond",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "gameeffect::CondInfo"
+      }
+     }
+    }
+   ]
+  },
+  "gameeffect::GameEffectData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "feature",
+     "rust": "feature",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "icon",
+     "rust": "icon",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "recordType",
+     "rust": "record_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "recordRefId",
+     "rust": "record_ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isView",
+     "rust": "is_view",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "category",
+     "rust": "category",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "termType",
+     "rust": "term_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "termValue",
+     "rust": "term_value",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "effect",
+     "rust": "effect",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "gameeffect::EffectInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "gameeffect_condition::GameEffectConditionData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "isEffectVisible",
+     "rust": "is_effect_visible",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "gameeffect_effect::GameEffectEffectData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "effectIconId",
+     "rust": "effect_icon_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "effectNameText",
+     "rust": "effect_name_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "effectText",
+     "rust": "effect_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "calcType",
+     "rust": "calc_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "argType",
+     "rust": "arg_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isLimit",
+     "rust": "is_limit",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "valMin",
+     "rust": "val_min",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "valMax",
+     "rust": "val_max",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "isEffectVisible",
+     "rust": "is_effect_visible",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isPlusBuff",
+     "rust": "is_plus_buff",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "plusEnable",
+     "rust": "plus_enable",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "gameflag::GameFlagData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "flagOn",
+     "rust": "flag_on",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isReset",
+     "rust": "is_reset",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isNotBackup",
+     "rust": "is_not_backup",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "setDebugFlag",
+     "rust": "set_debug_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "flagOnDebug",
+     "rust": "flag_on_debug",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "geoeffect::GeoEffectData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "effect",
+     "rust": "effect",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isDuplication",
+     "rust": "is_duplication",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "isNum",
+     "rust": "is_num",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "sortNo",
+     "rust": "sort_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "probability",
+     "rust": "probability",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "geopanel::GeoPanelMask": {
+   "fields": [
+    {
+     "name": "data",
+     "rust": "data",
+     "type": {
+      "kind": "array",
+      "len": 32,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    }
+   ]
+  },
+  "geopanel::GeoPanelData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "mask",
+     "rust": "mask",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "geopanel::GeoPanelMask"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "group::LvInfo": {
+   "fields": [
+    {
+     "name": "lv",
+     "rust": "lv",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "needExp",
+     "rust": "need_exp",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "capacity",
+     "rust": "capacity",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "array",
+      "len": 4,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    }
+   ]
+  },
+  "group::GroupData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "openText",
+     "rust": "open_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "openFlag",
+     "rust": "open_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isSystem",
+     "rust": "is_system",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "iconId",
+     "rust": "icon_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "lvInfo",
+     "rust": "lv_info",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "group::LvInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "hospitalgacha::Complete": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "val1",
+     "rust": "val1",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "val2",
+     "rust": "val2",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "hospitalgacha::Info": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "val1",
+     "rust": "val1",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "val2",
+     "rust": "val2",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "identificationID",
+     "rust": "identification_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rate",
+     "rust": "rate",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isComplete",
+     "rust": "is_complete",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "hospitalgacha::HospitalGachaData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "consumePoint",
+     "rust": "consume_point",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "info",
+     "rust": "info",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "hospitalgacha::Info"
+      }
+     }
+    },
+    {
+     "name": "info2",
+     "rust": "info2",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "hospitalgacha::Info"
+      }
+     }
+    },
+    {
+     "name": "complete",
+     "rust": "complete",
+     "type": {
+      "kind": "struct",
+      "ref": "hospitalgacha::Complete"
+     }
+    },
+    {
+     "name": "complete2",
+     "rust": "complete2",
+     "type": {
+      "kind": "struct",
+      "ref": "hospitalgacha::Complete"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "openFlag",
+     "rust": "open_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "onFlagWhenComplete",
+     "rust": "on_flag_when_complete",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "icon::DrawInfo": {
+   "fields": [
+    {
+     "name": "x",
+     "rust": "x",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "y",
+     "rust": "y",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "w",
+     "rust": "w",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "h",
+     "rust": "h",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "drawW",
+     "rust": "draw_w",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "drawH",
+     "rust": "draw_h",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "offsetX",
+     "rust": "offset_x",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "offsetY",
+     "rust": "offset_y",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    }
+   ]
+  },
+  "icon::IconData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "textureId",
+     "rust": "texture_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "drawInfo",
+     "rust": "draw_info",
+     "type": {
+      "kind": "array",
+      "len": 7,
+      "item": {
+       "kind": "struct",
+       "ref": "icon::DrawInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "innocent::InnocentData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "maxValue",
+     "rust": "max_value",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "maxValue_Disobedience",
+     "rust": "max_value_disobedience",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "sellPoint",
+     "rust": "sell_point",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "sellPointCorrection",
+     "rust": "sell_point_correction",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "probability",
+     "rust": "probability",
+     "type": {
+      "kind": "array",
+      "len": 18,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "pwerType",
+     "rust": "pwer_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "innocentaffinity::InnocentAffinityData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "index",
+     "rust": "index",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "probability",
+     "rust": "probability",
+     "type": {
+      "kind": "array",
+      "len": 37,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "item::ItemData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refID",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "rank",
+     "rust": "rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "iconID",
+     "rust": "icon_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "recordType",
+     "rust": "record_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "baseHP",
+     "rust": "base_hp",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "baseSP",
+     "rust": "base_sp",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "baseParam",
+     "rust": "base_param",
+     "type": {
+      "kind": "array",
+      "len": 6,
+      "item": {
+       "kind": "int",
+       "rust": "i64"
+      }
+     }
+    },
+    {
+     "name": "attributeRate",
+     "rust": "attribute_rate",
+     "type": {
+      "kind": "array",
+      "len": 4,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "moveRange",
+     "rust": "move_range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "moveType",
+     "rust": "move_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "jump",
+     "rust": "jump",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "attackRange",
+     "rust": "attack_range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "counter",
+     "rust": "counter",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "throwRange",
+     "rust": "throw_range",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "critical",
+     "rust": "critical",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "price",
+     "rust": "price",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "modelID",
+     "rust": "model_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "colorID",
+     "rust": "color_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "actID",
+     "rust": "act_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "useItemActID",
+     "rust": "use_item_act_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "forceWeaponHandType",
+     "rust": "force_weapon_hand_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "feature",
+     "rust": "feature",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "itemcustom::InnocentInfo": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "power",
+     "rust": "power",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "love",
+     "rust": "love",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "itemcustom::ItemCustomData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refID",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "itemID",
+     "rust": "item_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "lv",
+     "rust": "lv",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "totalFloor",
+     "rust": "total_floor",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "purity",
+     "rust": "purity",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "popAdd",
+     "rust": "pop_add",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "effectIDList",
+     "rust": "effect_id_list",
+     "type": {
+      "kind": "array",
+      "len": 8,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "innocent",
+     "rust": "innocent",
+     "type": {
+      "kind": "array",
+      "len": 8,
+      "item": {
+       "kind": "struct",
+       "ref": "itemcustom::InnocentInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "itemeffect::ValueInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "float",
+       "rust": "f64"
+      }
+     }
+    },
+    {
+     "name": "max",
+     "rust": "max",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    }
+   ]
+  },
+  "itemeffect::TargetInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "itemeffect::CondInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "arg",
+     "rust": "arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "float",
+       "rust": "f32"
+      }
+     }
+    },
+    {
+     "name": "logic",
+     "rust": "logic",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "itemeffect::EffectInfo": {
+   "fields": [
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "typeArg",
+     "rust": "type_arg",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "struct",
+      "ref": "itemeffect::ValueInfo"
+     }
+    },
+    {
+     "name": "target",
+     "rust": "target",
+     "type": {
+      "kind": "struct",
+      "ref": "itemeffect::TargetInfo"
+     }
+    },
+    {
+     "name": "cond",
+     "rust": "cond",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "itemeffect::CondInfo"
+      }
+     }
+    }
+   ]
+  },
+  "itemeffect::ItemEffectData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "feature",
+     "rust": "feature",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "icon",
+     "rust": "icon",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isRare",
+     "rust": "is_rare",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isUseTown",
+     "rust": "is_use_town",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isUseBattle",
+     "rust": "is_use_battle",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isView",
+     "rust": "is_view",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "termType",
+     "rust": "term_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "termValue",
+     "rust": "term_value",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "effect",
+     "rust": "effect",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "itemeffect::EffectInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "itemfeature::ItemFeatureData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "itemshoplineup::ItemInfo": {
+   "fields": [
+    {
+     "name": "itemId",
+     "rust": "item_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isCustomItem",
+     "rust": "is_custom_item",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "itemshoplineup::ItemShopLineupData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "itemInfoList",
+     "rust": "item_info_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "itemshoplineup::ItemInfo"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "itemstrengthen::ItemStrengthenData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "cost",
+     "rust": "cost",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "growthFactor",
+     "rust": "growth_factor",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "requiredLevel",
+     "rust": "required_level",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "StrengthCount",
+     "rust": "strength_count",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isReset",
+     "rust": "is_reset",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "conditionOnFlag",
+     "rust": "condition_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "conditionOffFlag",
+     "rust": "condition_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "setFlagOn",
+     "rust": "set_flag_on",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "setFlagOff",
+     "rust": "set_flag_off",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "itemtype::ItemTypeData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "infoName",
+     "rust": "info_name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "isWeapon",
+     "rust": "is_weapon",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isHumanWeapon",
+     "rust": "is_human_weapon",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isMonsterWeapon",
+     "rust": "is_monster_weapon",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isArmor",
+     "rust": "is_armor",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isConsume",
+     "rust": "is_consume",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "groupID",
+     "rust": "group_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "saleRate",
+     "rust": "sale_rate",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "iconID",
+     "rust": "icon_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "job::RankInfo": {
+   "fields": [
+    {
+     "name": "rank",
+     "rust": "rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "needExp",
+     "rust": "need_exp",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "growParam",
+     "rust": "grow_param",
+     "type": {
+      "kind": "array",
+      "len": 8,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "learnEvilityID",
+     "rust": "learn_evility_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "openFlag",
+     "rust": "open_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "characterID",
+     "rust": "character_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "job::JobData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "openFlag",
+     "rust": "open_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isMake",
+     "rust": "is_make",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rankInfo",
+     "rust": "rank_info",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "job::RankInfo"
+      }
+     }
+    },
+    {
+     "name": "ico_raceSelectCutin",
+     "rust": "ico_race_select_cutin",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "seq_raceSelectClassName",
+     "rust": "seq_race_select_class_name",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "seq_raceSelectClassNameRight",
+     "rust": "seq_race_select_class_name_right",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "seq_raceSelectRankNameRight",
+     "rust": "seq_race_select_rank_name_right",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "charaMakeCostBase",
+     "rust": "chara_make_cost_base",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "charaMakeTalentCostBase",
+     "rust": "chara_make_talent_cost_base",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "masterOnFlag",
+     "rust": "master_on_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "exColorFlags",
+     "rust": "ex_color_flags",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "lib::CmlString": {
+   "fields": [
+    {
+     "name": "jp",
+     "rust": "jp",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "en",
+     "rust": "en",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "fr",
+     "rust": "fr",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "zhCn",
+     "rust": "zh_cn",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "zhCht",
+     "rust": "zh_cht",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "kr",
+     "rust": "kr",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "es",
+     "rust": "es",
+     "type": {
+      "kind": "string"
+     },
+     "optional": true
+    }
+   ]
+  },
+  "lib::PairData": {
+   "fields": [
+    {
+     "name": "key",
+     "rust": "key",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "makaijingi::MakaiJingiData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "help",
+     "rust": "help",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "gaugeValueIncreaseConditionText",
+     "rust": "gauge_value_increase_condition_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "actId",
+     "rust": "act_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "addActId",
+     "rust": "add_act_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "weaponItemId",
+     "rust": "weapon_item_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "increasingConditions",
+     "rust": "increasing_conditions",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "addVal",
+     "rust": "add_val",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "map::GiantInfo": {
+   "fields": [
+    {
+     "name": "deployPosX",
+     "rust": "deploy_pos_x",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "deployPosZ",
+     "rust": "deploy_pos_z",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "deployRot",
+     "rust": "deploy_rot",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "map::MapData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refId",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "mapFileName",
+     "rust": "map_file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "bgModelId",
+     "rust": "bg_model_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "posOffsetMinX",
+     "rust": "pos_offset_min_x",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "posOffsetMaxX",
+     "rust": "pos_offset_max_x",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "posOffsetMinZ",
+     "rust": "pos_offset_min_z",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "posOffsetMaxZ",
+     "rust": "pos_offset_max_z",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sizeOffsetX",
+     "rust": "size_offset_x",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sizeOffsetZ",
+     "rust": "size_offset_z",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "baseHeight",
+     "rust": "base_height",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "fixShadowDepthRatio",
+     "rust": "fix_shadow_depth_ratio",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "disableShadow",
+     "rust": "disable_shadow",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isUseModelActor",
+     "rust": "is_use_model_actor",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "giantCameraPosX",
+     "rust": "giant_camera_pos_x",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "giantCameraPosY",
+     "rust": "giant_camera_pos_y",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "giantCameraPosZ",
+     "rust": "giant_camera_pos_z",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "giantInfo",
+     "rust": "giant_info",
+     "type": {
+      "kind": "array",
+      "len": 4,
+      "item": {
+       "kind": "struct",
+       "ref": "map::GiantInfo"
+      }
+     }
+    },
+    {
+     "name": "waterParamId",
+     "rust": "water_param_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "model::ExternalInfo": {
+   "fields": [
+    {
+     "name": "nodeName",
+     "rust": "node_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "scale",
+     "rust": "scale",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rotX",
+     "rust": "rot_x",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rotY",
+     "rust": "rot_y",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rotZ",
+     "rust": "rot_z",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "model::PartsInfo": {
+   "fields": [
+    {
+     "name": "slot",
+     "rust": "slot",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "nodeName",
+     "rust": "node_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "modelId",
+     "rust": "model_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isInvisible",
+     "rust": "is_invisible",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "model::TextureInfo": {
+   "fields": [
+    {
+     "name": "folderName",
+     "rust": "folder_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "part",
+     "rust": "part",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "base",
+     "rust": "base",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "array",
+      "len": 24,
+      "item": {
+       "kind": "string"
+      }
+     }
+    }
+   ]
+  },
+  "model::ModelData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "modelFileName",
+     "rust": "model_file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "animeFileName",
+     "rust": "anime_file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "scale",
+     "rust": "scale",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isUseCamera",
+     "rust": "is_use_camera",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "parts",
+     "rust": "parts",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "model::PartsInfo"
+      }
+     }
+    },
+    {
+     "name": "external",
+     "rust": "external",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "model::ExternalInfo"
+      }
+     }
+    },
+    {
+     "name": "textureInfo",
+     "rust": "texture_info",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "model::TextureInfo"
+      }
+     }
+    },
+    {
+     "name": "rampMaxIndex",
+     "rust": "ramp_max_index",
+     "type": {
+      "kind": "array",
+      "len": 24,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "modelinfo::MaterialData": {
+   "fields": [
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "parameter",
+     "rust": "parameter",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "modelinfo::ParamaterInfo"
+      }
+     }
+    }
+   ]
+  },
+  "modelinfo::MaterialInfo": {
+   "fields": [
+    {
+     "name": "categoryId",
+     "rust": "category_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "data",
+     "rust": "data",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "modelinfo::MaterialData"
+      }
+     }
+    }
+   ]
+  },
+  "modelinfo::ParamaterInfo": {
+   "fields": [
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "valList",
+     "rust": "val_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "float",
+       "rust": "f32"
+      }
+     }
+    }
+   ]
+  },
+  "modelinfo::ModelInfoData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "refId",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "charaId",
+     "rust": "chara_id",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "charaName",
+     "rust": "chara_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "modelType",
+     "rust": "model_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "headName",
+     "rust": "head_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "headOffset",
+     "rust": "head_offset",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "material",
+     "rust": "material",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "modelinfo::MaterialInfo"
+      }
+     }
+    },
+    {
+     "name": "giantOffsetPos",
+     "rust": "giant_offset_pos",
+     "type": {
+      "kind": "array",
+      "len": 3,
+      "item": {
+       "kind": "float",
+       "rust": "f32"
+      }
+     }
+    },
+    {
+     "name": "giantSize",
+     "rust": "giant_size",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "blendSequence",
+     "rust": "blend_sequence",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "liftLayerId",
+     "rust": "lift_layer_id",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "isWeaponHandBlend",
+     "rust": "is_weapon_hand_blend",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "motionList",
+     "rust": "motion_list",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "circleShadowScale",
+     "rust": "circle_shadow_scale",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "modelsequence::ModelSeqData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "sequenceId",
+     "rust": "sequence_id",
+     "type": {
+      "kind": "array",
+      "len": 20,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    }
+   ]
+  },
+  "modelsequencelist_record::ModelSeqListRecordData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "list",
+     "rust": "list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "modelsequencetype::ModelSeqTypeData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "personality::PersonalityData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "text",
+     "rust": "text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "personalityId",
+     "rust": "personality_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "placement_battle::PlacementBattle": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refId",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "groupList",
+     "rust": "group_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "posX",
+     "rust": "pos_x",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "posZ",
+     "rust": "pos_z",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rotY",
+     "rust": "rot_y",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "hitRadius",
+     "rust": "hit_radius",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "sensorRadius",
+     "rust": "sensor_radius",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "activateRadius",
+     "rust": "activate_radius",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "characterId",
+     "rust": "character_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "groupId",
+     "rust": "group_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isGiant",
+     "rust": "is_giant",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "giantIndex",
+     "rust": "giant_index",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "funcName",
+     "rust": "func_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "placement_character::PlacementCharacter": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refId",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "characterId",
+     "rust": "character_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "level",
+     "rust": "level",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isLevelChange",
+     "rust": "is_level_change",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "npcType",
+     "rust": "npc_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "aiType",
+     "rust": "ai_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "colour",
+     "rust": "colour",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "personalityId",
+     "rust": "personality_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "magicAttribute",
+     "rust": "magic_attribute",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "tribalName",
+     "rust": "tribal_name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "actList",
+     "rust": "act_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "evilityList",
+     "rust": "evility_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "equipId",
+     "rust": "equip_id",
+     "type": {
+      "kind": "array",
+      "len": 4,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "equipCustomId",
+     "rust": "equip_custom_id",
+     "type": {
+      "kind": "array",
+      "len": 4,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "hpCorrection",
+     "rust": "hp_correction",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "spCorrection",
+     "rust": "sp_correction",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "paramCorrection",
+     "rust": "param_correction",
+     "type": {
+      "kind": "array",
+      "len": 6,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "bossFlag",
+     "rust": "boss_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "reinforcementId",
+     "rust": "reinforcement_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "geoColor",
+     "rust": "geo_color",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "geoEffect",
+     "rust": "geo_effect",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "feature",
+     "rust": "feature",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "placement_town::PlacementTown": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refId",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "groupList",
+     "rust": "group_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "posX",
+     "rust": "pos_x",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "posZ",
+     "rust": "pos_z",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "posY",
+     "rust": "pos_y",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "rotY",
+     "rust": "rot_y",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "hitRadius",
+     "rust": "hit_radius",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "sensorRadius",
+     "rust": "sensor_radius",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "activateRadius",
+     "rust": "activate_radius",
+     "type": {
+      "kind": "float",
+      "rust": "f32"
+     }
+    },
+    {
+     "name": "isParty",
+     "rust": "is_party",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "conditions",
+     "rust": "conditions",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "characterId",
+     "rust": "character_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "iconId",
+     "rust": "icon_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "iconViewOnFlag",
+     "rust": "icon_view_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "iconViewOffFlag",
+     "rust": "icon_view_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "facilityId",
+     "rust": "facility_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isGiant",
+     "rust": "is_giant",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "giantIndex",
+     "rust": "giant_index",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "funcName",
+     "rust": "func_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "talkId",
+     "rust": "talk_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "treasureType",
+     "rust": "treasure_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "treasureArg",
+     "rust": "treasure_arg",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "stageId",
+     "rust": "stage_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "quest::QuestCondition": {
+   "fields": [
+    {
+     "name": "unknown",
+     "rust": "unknown",
+     "type": {
+      "kind": "array",
+      "len": 5,
+      "item": {
+       "kind": "int",
+       "rust": "i64"
+      }
+     }
+    }
+   ]
+  },
+  "quest::RewardCondition": {
+   "fields": [
+    {
+     "name": "unknown",
+     "rust": "unknown",
+     "type": {
+      "kind": "array",
+      "len": 5,
+      "item": {
+       "kind": "int",
+       "rust": "i64"
+      }
+     }
+    }
+   ]
+  },
+  "quest::QuestData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "viewId",
+     "rust": "view_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "questContentString",
+     "rust": "quest_content_string",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "questContentIcon",
+     "rust": "quest_content_icon",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "lib::CmlString"
+      }
+     }
+    },
+    {
+     "name": "clientText",
+     "rust": "client_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "isFix",
+     "rust": "is_fix",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "openFlag",
+     "rust": "open_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "underOrderFlag",
+     "rust": "under_order_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "clearOnFlag",
+     "rust": "clear_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "clearOffFlag",
+     "rust": "clear_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "popRate",
+     "rust": "pop_rate",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "questRank",
+     "rust": "quest_rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "questType",
+     "rust": "quest_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "questCondition",
+     "rust": "quest_condition",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "quest::QuestCondition"
+      }
+     }
+    },
+    {
+     "name": "rewardType",
+     "rust": "reward_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rewardCondition",
+     "rust": "reward_condition",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "quest::RewardCondition"
+      }
+     }
+    },
+    {
+     "name": "permanentlyClearCheckFlag",
+     "rust": "permanently_clear_check_flag",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "permanentlyClearCheckFlag2",
+     "rust": "permanently_clear_check_flag_2",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "afterSecondClearRewardHl",
+     "rust": "after_second_clear_reward_hl",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "isProgressNotificationEnabled",
+     "rust": "is_progress_notification_enabled",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "notificationInterval",
+     "rust": "notification_interval",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "scaleExponential",
+     "rust": "scale_exponential",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "progressionText",
+     "rust": "progression_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "randomname::RandomNameData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "isAdd130",
+     "rust": "is_add130",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     },
+     "optional": true
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "scripttype::ScriptTypeData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "isLogOutput",
+     "rust": "is_log_output",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "se::SeData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "folderName",
+     "rust": "folder_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "volume",
+     "rust": "volume",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isLoop",
+     "rust": "is_loop",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isResident",
+     "rust": "is_resident",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    }
+   ]
+  },
+  "senator::SenatorData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "refId",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "charaId",
+     "rust": "chara_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "lv",
+     "rust": "lv",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "personal",
+     "rust": "personal",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "voicePower",
+     "rust": "voice_power",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "appearanceRank",
+     "rust": "appearance_rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condition",
+     "rust": "condition",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "faction",
+     "rust": "faction",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "favoriteItem",
+     "rust": "favorite_item",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "aiType",
+     "rust": "ai_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "firstImpressionRatio",
+     "rust": "first_impression_ratio",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "shoprank::ShopRankData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "value",
+     "rust": "value",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "buyConstant",
+     "rust": "buy_constant",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sellConstant",
+     "rust": "sell_constant",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "sounddefine::SoundDefineData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "constName",
+     "rust": "const_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "constType",
+     "rust": "const_type",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "constValue",
+     "rust": "const_value",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "dataId",
+     "rust": "data_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "stage::VictoryCondition": {
+   "fields": [
+    {
+     "name": "condition",
+     "rust": "condition",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::PairData"
+     }
+    },
+    {
+     "name": "logic",
+     "rust": "logic",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "stage::DefeatCondition": {
+   "fields": [
+    {
+     "name": "condition",
+     "rust": "condition",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::PairData"
+     }
+    },
+    {
+     "name": "logic",
+     "rust": "logic",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "stage::StageData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refID",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "mapID",
+     "rust": "map_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "mapType",
+     "rust": "map_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "areaID",
+     "rust": "area_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "bonusRank",
+     "rust": "bonus_rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "stageMission",
+     "rust": "stage_mission",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "victoryList",
+     "rust": "victory_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "stage::VictoryCondition"
+      }
+     }
+    },
+    {
+     "name": "defeatList",
+     "rust": "defeat_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "stage::DefeatCondition"
+      }
+     }
+    },
+    {
+     "name": "conditionText",
+     "rust": "condition_text",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "bgmNo",
+     "rust": "bgm_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "texID",
+     "rust": "tex_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "metaScript",
+     "rust": "meta_script",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "startDemoNo",
+     "rust": "start_demo_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "endEventNo",
+     "rust": "end_event_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "loseEventNo",
+     "rust": "lose_event_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "type",
+     "rust": "type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "startPos",
+     "rust": "start_pos",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "goalPos",
+     "rust": "goal_pos",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "sortieDirection",
+     "rust": "sortie_direction",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "sortieStock",
+     "rust": "sortie_stock",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "placementTownID",
+     "rust": "placement_town_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "placementBattleID",
+     "rust": "placement_battle_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "placementEnemyBasePanelID",
+     "rust": "placement_enemy_base_panel_id",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "geoPanelID",
+     "rust": "geo_panel_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "clearOnFlag",
+     "rust": "clear_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "clearOffFlag",
+     "rust": "clear_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "difficulty",
+     "rust": "difficulty",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "stagemission::StageMissionData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "iniName",
+     "rust": "ini_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "detailText",
+     "rust": "detail_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "cond",
+     "rust": "cond",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condArg",
+     "rust": "cond_arg",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i64"
+      }
+     }
+    },
+    {
+     "name": "judge",
+     "rust": "judge",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "stagemissionlist::StageMission": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "selectType",
+     "rust": "select_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rewardType",
+     "rust": "reward_type",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "fixedItemId",
+     "rust": "fixed_item_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "stagemissionlist::StageMissionListData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "refId",
+     "rust": "ref_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "missionList",
+     "rust": "mission_list",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "stagemissionlist::StageMission"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "stagemissionreward::StageMissionRewardData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "lower",
+     "rust": "lower",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "upper",
+     "rust": "upper",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "string::StringData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "text",
+     "rust": "text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "talk::TalkCommand": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "textArg",
+     "rust": "text_arg",
+     "type": {
+      "kind": "array",
+      "len": 2,
+      "item": {
+       "kind": "string"
+      }
+     }
+    },
+    {
+     "name": "numArg",
+     "rust": "num_arg",
+     "type": {
+      "kind": "array",
+      "len": 10,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "textLine",
+     "rust": "text_line",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "talk::TextLine"
+      }
+     }
+    }
+   ]
+  },
+  "talk::TextLine": {
+   "fields": [
+    {
+     "name": "text",
+     "rust": "text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "talkNo",
+     "rust": "talk_no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    }
+   ]
+  },
+  "talk::TalkData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "condOnFlag",
+     "rust": "cond_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "condOffFlag",
+     "rust": "cond_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "commands",
+     "rust": "commands",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "struct",
+       "ref": "talk::TalkCommand"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "texture::TextureData": {
+   "fields": [
+    {
+     "name": "id",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "fileName",
+     "rust": "file_name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "isResident",
+     "rust": "is_resident",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "width",
+     "rust": "width",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "height",
+     "rust": "height",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "voice::VoiceData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "voiceId",
+     "rust": "voice_id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "volume",
+     "rust": "volume",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "volumeEn",
+     "rust": "volume_en",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "personality",
+     "rust": "personality",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "table",
+     "rust": "table",
+     "type": {
+      "kind": "array",
+      "len": 42,
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "conditionOnFlag",
+     "rust": "condition_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "conditionOffFlag",
+     "rust": "condition_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "comment",
+     "rust": "comment",
+     "type": {
+      "kind": "string"
+     }
+    }
+   ]
+  },
+  "voicetype::VoiceTypeData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "platform",
+     "rust": "platform",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  },
+  "wish::WishData": {
+   "fields": [
+    {
+     "name": "ID",
+     "rust": "id",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "enumName",
+     "rust": "enum_name",
+     "type": {
+      "kind": "string"
+     }
+    },
+    {
+     "name": "name",
+     "rust": "name",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "helpText",
+     "rust": "help_text",
+     "type": {
+      "kind": "struct",
+      "ref": "lib::CmlString"
+     }
+    },
+    {
+     "name": "no",
+     "rust": "no",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "rank",
+     "rust": "rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "difficulty",
+     "rust": "difficulty",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "bonusRank",
+     "rust": "bonus_rank",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "cost",
+     "rust": "cost",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "correction",
+     "rust": "correction",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "requiredLevel",
+     "rust": "required_level",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "bribeBase",
+     "rust": "bribe_base",
+     "type": {
+      "kind": "int",
+      "rust": "i64"
+     }
+    },
+    {
+     "name": "bribeCorrection",
+     "rust": "bribe_correction",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isVote",
+     "rust": "is_vote",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "isUseOnce",
+     "rust": "is_use_once",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "conditionOnFlag",
+     "rust": "condition_on_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "conditionOffFlag",
+     "rust": "condition_off_flag",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "setFlagOn",
+     "rust": "set_flag_on",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "setFlagOff",
+     "rust": "set_flag_off",
+     "type": {
+      "kind": "vec",
+      "item": {
+       "kind": "int",
+       "rust": "i32"
+      }
+     }
+    },
+    {
+     "name": "version",
+     "rust": "version",
+     "type": {
+      "kind": "int",
+      "rust": "i32"
+     }
+    },
+    {
+     "name": "region",
+     "rust": "region",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    },
+    {
+     "name": "product",
+     "rust": "product",
+     "type": {
+      "kind": "int",
+      "rust": "u32"
+     }
+    }
+   ]
+  }
+ }
+}
