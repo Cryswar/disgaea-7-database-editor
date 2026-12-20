@@ -258,7 +258,19 @@ class FlagCheck(QCheckBox):
         self.committed.emit(value)
 
 
-class EnumCombo(QComboBox):
+class _FieldCombo(QComboBox):
+    """Size to the requested character count without Qt's per-combo resize timer."""
+
+    def minimumSizeHint(self) -> QSize:
+        hint = super().minimumSizeHint()
+        # Reserve the same space as AdjustToMinimumContentsLengthWithIcon.
+        return hint + QSize(self.iconSize().width() + 4, 0)
+
+    def sizeHint(self) -> QSize:
+        return self.minimumSizeHint()
+
+
+class EnumCombo(_FieldCombo):
     """Choice list for an int with known meanings; unknown values still display."""
 
     committed = Signal(object)
@@ -267,7 +279,6 @@ class EnumCombo(QComboBox):
         super().__init__(parent)
         self._options = options
         self._value = None
-        self.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         self.setMinimumContentsLength(14)
         self._fill()
         self.activated.connect(self._activated)
@@ -465,10 +476,9 @@ class RefPicker(QWidget):
             self.desc.setTextInteractionFlags(Qt.TextSelectableByMouse)
             self.desc.setVisible(False)
             outer.addWidget(self.desc)
-        self.combo = QComboBox(self)
+        self.combo = _FieldCombo(self)
         self.combo.setEditable(True)
         self.combo.setInsertPolicy(QComboBox.NoInsert)
-        self.combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         self.combo.setMinimumContentsLength(22)
         self.combo.setMaxVisibleItems(18)
         self.combo.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)

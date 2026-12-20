@@ -23,11 +23,11 @@ files, which takes a few seconds. The editor itself ships no game data.
 | Mac with Apple silicon | macOS-arm64 | Run `sh "D7 Database Editor.sh"` in Terminal |
 | Intel Mac | macOS-x86_64 | Run `sh "D7 Database Editor.sh"` in Terminal |
 
-**First launch needs internet.** The included [uv](https://docs.astral.sh/uv/) downloads Python 3.14 if needed and installs the locked packages in a local `.venv`. Leave the terminal open. No separate Python, pip or Rust installation is needed for a release. uv may also store downloads in your user profile.
+**First launch needs internet.** The included [uv](https://docs.astral.sh/uv/) downloads Python 3.14 if needed and installs the locked packages in a local `.venv`. On Windows the setup window closes automatically after setup succeeds. For troubleshooting, set `$env:D7_DEBUG = "1"` in PowerShell and run `& ".\D7 Database Editor.bat"` in that session to keep console output visible. No separate Python, pip or Rust installation is needed for a release. uv may also store downloads in your user profile.
 
 **Choose a mod.** Select the folder that contains `databases`, usually `<game>/mods/<your mod>`. To start fresh, cancel the picker and use **Mod → Create new mod…**. If Steam detection fails, use **Mod → Choose game folder…** and select the directory containing both `Disgaea7.exe` and `data.dat`. Then open or create a mod. The loader needed to play mods is separate.
 
-**Platform limits.** Linux and macOS builds are experimental. The editor reads an accessible Windows game installation, including one in a compatibility prefix. Running the game and its modloader is a separate compatibility question. The locked Qt packages target macOS 14+ and Linux x64 with glibc 2.34+. Linux may need system OpenGL and XCB libraries such as `libxcb-cursor0`. The interactive map view needs OpenGL 3.3. Unsigned downloads may trigger OS warnings. Verify the source before running.
+**Platform limits.** Linux and macOS builds are experimental. The editor reads an accessible Windows game installation, including one in a compatibility prefix. Running the game and its modloader is a separate compatibility question. The locked Qt packages target macOS 14+ and Linux x64 with glibc 2.34+. On Ubuntu, install missing Qt runtime libraries with `sudo apt install libegl1 libgl1 libxkbcommon0 libxcb-cursor0`. The interactive map view needs OpenGL 3.3. Unsigned downloads may trigger OS warnings. Verify the source before running.
 
 **Updating.** Extract to a new folder. Keep your old backups and copy `knowledge/notes.yaml` and `editor_config.json` if you want to retain notes and settings. Let the new version rebuild its cache. Never upload your working folder or its cache.
 

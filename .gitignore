@@ -1,5 +1,7 @@
 /.venv/
 /cache/
+/research/
+/tools_src/build_tools.bat
 /backups/
 /dist/
 /tools/
