@@ -15,6 +15,7 @@ data/icons/chevron-light.svg
 data/schema.json
 editor/__init__.py
 editor/__main__.py
+editor/effect_guide.py
 editor/env.py
 editor/gamedata.py
 editor/knowledge.py
@@ -23,6 +24,8 @@ editor/map3d_gl.py
 editor/mapdoc.py
 editor/mapfile.py
 editor/modstore.py
+editor/quest_guide.py
+editor/reid.py
 editor/schema.py
 editor/session.py
 editor/stages.py
@@ -38,6 +41,7 @@ editor/ui/main_window.py
 editor/ui/map_canvas.py
 editor/ui/map_dialogs.py
 editor/ui/map_workspace.py
+editor/ui/quests.py
 editor/ui/record_list.py
 editor/ui/stage_3d.py
 editor/ui/stage_dialogs.py
@@ -48,6 +52,7 @@ editor/ui/theme.py
 editor/ui/widgets.py
 knowledge/effects.yaml
 knowledge/enums.yaml
+knowledge/quests.yaml
 knowledge/tables.yaml
 pyproject.toml
 requirements.txt

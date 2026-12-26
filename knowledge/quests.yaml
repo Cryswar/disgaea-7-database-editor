@@ -1,0 +1,337 @@
+# What the numbers of a quest mean (table `quest`), read from Disgaea7.exe and checked
+# against the objective text of the 196 vanilla quests.
+#
+# conditions: questType -> what the player has to do. Every questCondition entry holds five
+# numbers; `args` describes them in order. All entries of a quest must be met.
+# rewards: rewardType -> what the rewardCondition entries hold (all entries are given).
+#
+# Keys of a type:  name, help, args, summary ({0} = first number ...), warn, confidence
+# Keys of an arg:  name, help, default (used for new entries),
+#                  ref (table) | choices | neither = a plain number,
+#                  any: text -> -1 means "any", shown as a checkbox,
+#                  show: text used in the summary ("" when -1), e.g. " at level {} or higher",
+#                  unused: true -> the game ignores this number; `default` is what vanilla stores
+# confidence: exe (default) | data | name (only the game's own label for the type suggests it)
+
+shared:
+  rarity: &rarity {name: Minimum rarity, any: Any rarity, default: -1, show: ", {} or better", choices: {0: Common, 1: Rare, 2: Legendary, 3: Epic}}
+  itemlevel: &itemlevel {name: Minimum item level, any: Any level, default: -1, show: ", item level {}+"}
+  item: &item {name: Item, ref: item, any: Any item, default: 2701, help: "An ID below 10000 also accepts the item's Carnage version."}
+  itemtype: &itemtype {name: Kind of item, enum: item_type_short, any: Any item, default: 1}
+  count: &count {name: How many, default: 1}
+  times: &times {name: How many times, default: 1}
+  skip: &skip {unused: true, default: -1}
+  amount: &amount {name: Amount, default: 1000}
+  gives_rarity: &gives_rarity {name: Rarity, default: -1, choices: {-1: Common, 0: Common, 1: Rare, 2: Legendary, 3: Epic}}
+  extract: &extract {name: Extract, default: 0, choices: {0: HP, 1: SP, 2: ATK, 3: DEF, 4: INT, 5: RES, 6: HIT, 7: SPD}}
+
+conditions:
+  0: {name: None, help: "Not a quest.", args: []}
+  1:
+    name: Defeat enemies
+    help: "Counts defeated enemies while the quest is accepted."
+    args:
+      - {name: Who, ref: charafeature, any: Anyone, default: -1, help: "Characters with this feature, e.g. a class such as Tribal Dragon."}
+      - {name: How many, default: 10}
+      - {name: Minimum level, any: Any level, default: -1, show: " at level {} or higher"}
+    summary: "Defeat {1} × {0}{2}"
+  2:
+    name: Destroy Geo Symbols
+    args:
+      - {name: Color, any: Any color, default: -1, choices: {0: Red, 1: Green, 2: Blue, 3: Yellow, 4: Purple, 5: Aqua}}
+      - {name: How many, default: 5}
+    summary: "Destroy {1} × Geo Symbol ({0})"
+  3:
+    name: Have a specific item (keep it)
+    help: "The items must be in the bag; the quest does not take them. No vanilla quest uses this type."
+    args: [{<<: *item, help: "Exactly this item ID."}, *count, *rarity, *itemlevel]
+    summary: "Have {1} × {0}{2}{3}"
+  4:
+    name: Have a kind of item (keep it)
+    help: "The items must be in the bag; the quest does not take them. No vanilla quest uses this type."
+    args: [*itemtype, *count, *rarity, *itemlevel]
+    summary: "Have {1} × {0}{2}{3}"
+  5:
+    name: Turn in a specific item
+    help: "The player hands the items over. Equipped and locked items do not count. Use one entry only: the game checks the first."
+    args: [*item, *count, *rarity, *itemlevel]
+    summary: "Turn in {1} × {0}{2}{3}"
+    single: true
+  6:
+    name: Turn in a kind of item
+    help: "The player hands the items over. Use one entry only: the game checks the first."
+    args: [*itemtype, *count, *rarity, *itemlevel]
+    summary: "Turn in {1} × {0}{2}{3}"
+    single: true
+  7:
+    name: Turn in a kind of item with enough DEF
+    help: "The player hands the items over. Use one entry only: the game checks the first."
+    args: [{<<: *itemtype, default: 10}, *count, *rarity, *itemlevel, {name: Minimum DEF, default: 100}]
+    summary: "Turn in {1} × {0} with {4}+ DEF{2}{3}"
+    single: true
+  8:
+    name: Turn in a kind of item with enough HIT
+    help: "The player hands the items over. Use one entry only: the game checks the first."
+    args: [{<<: *itemtype, default: 5}, *count, *rarity, *itemlevel, {name: Minimum HIT, default: 100}]
+    summary: "Turn in {1} × {0} with {4}+ HIT{2}{3}"
+    single: true
+  9:
+    name: Turn in a kind of item with enough INT
+    help: "The player hands the items over. Use one entry only: the game checks the first."
+    args: [{<<: *itemtype, default: 14}, *count, *rarity, *itemlevel, {name: Minimum INT, default: 100}]
+    summary: "Turn in {1} × {0} with {4}+ INT{2}{3}"
+    single: true
+  10:
+    name: Turn in items with a feature (sweets)
+    help: "The player hands the items over. Use one entry only: the game checks the first."
+    args: [{name: Item feature, ref: itemfeature, default: 11}, *count, *rarity, *itemlevel]
+    summary: "Turn in {1} × item with feature {0}{2}{3}"
+    single: true
+  11:
+    name: Turn in any items
+    help: "Like the other turn-in types, without a limit on the kind of item. No vanilla quest uses this type."
+    args: [{unused: true, default: -1}, *count, *rarity, *itemlevel]
+    summary: "Turn in {1} × any item{2}{3}"
+    single: true
+  12:
+    name: Have a class at a rank
+    help: "Someone in the party must be this class at this rank or higher. The male and female versions of a class count as the same one: vanilla lists both, and either is enough."
+    args:
+      - {name: Class, ref: job, default: 1}
+      - {name: Minimum rank, default: 2}
+    summary: "Have {0} at rank ★{1} or higher"
+  13:
+    name: Clear a stage
+    help: "Counts clears while the quest is accepted."
+    args:
+      - {name: Stage, ref: stage, any: Any stage, default: -1, help: "For normal story stages (IDs up to 2010100) every version of the stage counts: the last two digits are ignored."}
+      - *times
+    summary: "Clear {0} × {1}"
+  14:
+    name: Reach a stat
+    help: "Someone in the party must reach this value."
+    args:
+      - {name: Stat, default: 2, choices: {0: HP, 1: SP, 2: ATK, 3: DEF, 4: INT, 5: RES, 6: HIT, 7: SPD}}
+      - {name: Minimum value, default: 1000}
+    summary: "Have a character with {1}+ {0}"
+  15:
+    name: Have a game flag set
+    help: "Used for events that have no type of their own, e.g. winning a tournament or finding someone in town."
+    args:
+      - {name: Game flag, ref: gameflag, default: 0}
+      - {name: Must be, default: 1, choices: {0: "Off", 1: "On"}}
+    summary: "Flag {0} is {1}"
+  16:
+    name: Reach a Weapon Mastery level
+    help: "Someone in the party must reach this level."
+    args:
+      - {name: Weapon, default: 0, choices: {0: Fist, 1: Sword, 2: Spear, 3: Bow, 4: Gun, 5: Axe, 6: Staff, 7: Monster Weapon (ATK), 8: Monster Weapon (INT), 9: Armor}}
+      - {name: Minimum level, default: 10}
+    summary: "Have a character with {0} mastery level {1}+"
+  17:
+    name: Reach a damage record
+    help: "Compares with the highest damage recorded in the save. No vanilla quest uses this type."
+    args: [{name: Minimum damage, default: 10000}]
+    summary: "Deal {0}+ damage at once"
+    confidence: data
+  18:
+    name: Item collection rate
+    args: [{name: Rate, default: 0}]
+    summary: "Item collection rate {0}"
+    warn: "This type is unfinished in the game: a quest that asks for more than 0 can never be completed."
+  19:
+    name: Specials collection rate
+    args: [{name: Rate, default: 0}]
+    summary: "Specials collection rate {0}"
+    warn: "This type is unfinished in the game: a quest that asks for more than 0 can never be completed."
+  20:
+    name: Raise a special's proficiency
+    args:
+      - {name: Character, ref: character, any: Anyone, default: -1}
+      - {name: Special, ref: act, any: Any special, default: -1}
+      - {name: Minimum level, default: 10}
+    summary: "Raise {1} to proficiency {2} ({0})"
+  21:
+    name: Enhance a special's power
+    args:
+      - {name: Character, ref: character, any: Anyone, default: -1}
+      - {name: Special, ref: act, any: Any special, default: -1}
+      - {name: Minimum power boost, default: 3}
+    summary: "Enhance the power of {1} by {2} ({0})"
+  22:
+    name: Have HL (keep it)
+    args: [{name: HL, default: 100000}]
+    summary: "Have {0} HL"
+  23:
+    name: Pay HL
+    help: "The HL is taken when the quest is reported."
+    args: [{name: HL, default: 5000}]
+    summary: "Pay {0} HL"
+    single: true
+  24:
+    name: Have Mana in the Juice Bar (keep it)
+    args: [{name: Mana, default: 1000}]
+    summary: "Have {0} Mana in the Juice Bar"
+  25:
+    name: Pay Mana from the Juice Bar
+    help: "The Mana is taken when the quest is reported."
+    args: [{name: Mana, default: 1000}]
+    summary: "Pay {0} Mana from the Juice Bar"
+    single: true
+  26:
+    name: Change a character's color
+    args: [*skip, *times]
+    summary: "Change a character's color × {1}"
+  27:
+    name: Create (scout) a character
+    args:
+      - {name: Class, ref: job, any: Any class, default: -1}
+      - {name: Highest rank that counts, any: Any rank, default: -1, show: " (rank {} or lower)"}
+      - {name: How many, default: 1}
+    summary: "Create {2} × {0}{1}"
+  28:
+    name: Finish Item World Research
+    args: [*skip, *times]
+    summary: "Finish Item World Research × {1}"
+  29:
+    name: Drink at the Juice Bar
+    args: [*times, {unused: true, default: 1}]
+    summary: "Drink at the Juice Bar × {0}"
+  30:
+    name: Reincarnate a character
+    help: "Game bug: a reincarnation counts twice when it matches the character below (or when that is Anyone), and other characters still count once. For three reincarnations of anyone, enter 6."
+    args:
+      - {name: Character, ref: character, any: Anyone, default: -1}
+      - {name: Points needed, default: 1}
+    summary: "Reincarnate {0} ({1} points)"
+  31:
+    name: Edit Demonic Intelligence
+    help: "Counts each time edits are applied. No vanilla quest uses this type."
+    args: [*skip, *times]
+    summary: "Edit Demonic Intelligence × {1}"
+  32:
+    name: Own Innocents
+    help: "Counts Innocents owned, also those at the farm. No vanilla quest uses this type."
+    args: [{name: Innocent, ref: innocent, any: Any Innocent, default: -1}, *count]
+    summary: "Own {1} × {0}"
+    confidence: data
+  33:
+    name: Steal
+    args: [*skip, *times]
+    summary: "Steal × {1}"
+    warn: "No vanilla quest uses this type, and no place in the game that would count it was found. It probably never completes."
+    confidence: name
+  34:
+    name: Clear floors in one Item World visit
+    help: "The best single visit counts."
+    args:
+      - {unused: true, default: -1}
+      - {name: Game mode, any: Any, default: -1, choices: {1: "Mode 1 (?)", 2: "Mode 2 (?)"}, show: " in {}", help: "1 and 2 limit it to one game mode (probably Carnage and above). Vanilla never does."}
+      - {unused: true, default: -1}
+      - {name: Floors, default: 10}
+    summary: "Clear {3} Item World floors in one visit{1}"
+  35:
+    name: Clear a stage in battle mode 3
+    help: "Counts clears of battles in the game's internal mode 3 (probably the Item World's Mystery Rooms). No vanilla quest uses this type."
+    args: [{name: Stage, ref: stage, any: Any stage, default: -1}, *times]
+    summary: "Clear {0} in battle mode 3 × {1}"
+    confidence: name
+  36:
+    name: Have extracts in the Juice Bar
+    help: "Vanilla's text says the extracts are turned in, but the game does not take them."
+    args: [*extract, {name: Amount, default: 10}]
+    summary: "Have {1} {0} extracts"
+  37:
+    name: Have a squad unlocked
+    help: "No vanilla quest uses this type."
+    args: [{name: Squad, ref: group, default: 1}]
+    summary: "Have {0} unlocked"
+  38:
+    name: Reach a character level
+    help: "Someone in the party must reach this level."
+    args:
+      - {name: Who, ref: charafeature, any: Anyone, default: -1}
+      - {name: Minimum level, default: 100}
+    summary: "Have {0} at level {1} or higher"
+  39:
+    name: Get attacked by enemies
+    args: [*times]
+    summary: "Get attacked × {0}"
+  40: {name: Pull the Evil-Gacha, args: [*times], summary: "Pull the Evil-Gacha × {0}"}
+  41: {name: Compound Wickedhancements, args: [*times], summary: "Compound Wickedhancements × {0}"}
+  42: {name: Reincarnate an item, args: [*times], summary: "Reincarnate an item × {0}"}
+  43: {name: Join a Ranked Battle, args: [*times], summary: "Join a Ranked Battle × {0}"}
+
+rewards:
+  0: {name: Nothing, args: []}
+  1:
+    name: Item
+    args: [{name: Item, ref: item, default: 2901}, *count, *gives_rarity]
+    summary: "{1} × {0} ({2})"
+  2:
+    name: Item preset
+    help: "A prepared item from the Item Presets (itemcustom) table, with its own level, effects and Innocents."
+    args: [{name: Preset, ref: itemcustom, default: 100}, *count]
+    summary: "{1} × {0}"
+  3:
+    name: Evility scroll
+    args: [{name: Evility, ref: evility, default: 547}]
+    summary: "Scroll of {0}"
+  4:
+    name: Special scroll
+    help: "No vanilla quest uses this type."
+    args: [{name: Special, ref: act, default: 0}]
+    summary: "Scroll of {0}"
+  5:
+    name: Set game flags (unlock classes)
+    help: "How vanilla unlocks classes: every class has one flag for the class and one for each rank."
+    args:
+      - {name: Game flag, ref: gameflag, default: 0}
+      - {name: Turn it, default: 1, choices: {0: "Off", 1: "On"}}
+    summary: "{flag}"
+  6: {name: HL, args: [{name: HL, default: 1000}], summary: "{0} HL"}
+  7:
+    name: Juice Bar EXP
+    help: "No vanilla quest uses this type."
+    args: [*amount]
+    summary: "{0} EXP for the Juice Bar"
+  8: {name: Juice Bar Mana, args: [*amount], summary: "{0} Mana for the Juice Bar"}
+  9:
+    name: Unlock a Demonic Intelligence part
+    help: "Takes the part's open flag, not the part's ID. No vanilla quest uses this type."
+    args: [{name: The part's open flag, ref: gameflag, default: 0}]
+    summary: "Unlocks the Demonic Intelligence part with flag {0}"
+  10:
+    name: One kind of extract
+    help: "No vanilla quest uses this type."
+    args: [*extract, {name: Amount, default: 10}]
+    summary: "{1} × {0} extract"
+  11: {name: Every kind of extract, args: [{name: Amount of each, default: 10}], summary: "{0} × every extract"}
+  12:
+    name: Cheat Shop points
+    help: "Raises the maximum by this amount."
+    args: [{name: Points, default: 10}]
+    summary: "+{0} Cheat Shop points"
+  13: {name: Hospital points, args: [*amount], summary: "{0} Hospital points"}
+  14:
+    name: Poltergas
+    help: "The game holds at most 300."
+    args: [{name: Amount, default: 10}]
+    summary: "{0} Poltergas"
+  15: {name: Item Points, args: [{name: Points, default: 500}], summary: "{0} Item Points"}
+  16: {name: Unlock a Wickedhancement, args: [{name: Wickedhancement, ref: doping, default: 1}], summary: "Unlocks {0}"}
+  17:
+    name: Item Points for the items turned in (×3)
+    help: "Three times what the items are worth when exchanged. Only makes sense with a turn-in objective."
+    args: []
+    summary: "3× the Item Points of the items turned in"
+  18:
+    name: Item with season and rank
+    help: "Meant for Ranked Battle prizes. No vanilla quest uses this type."
+    args:
+      - {name: Item, ref: item, default: 1691}
+      - *count
+      - *gives_rarity
+      - {name: Season number shown, default: 0}
+      - {name: Rank number shown, default: 0}
+    summary: "{1} × {0} ({2}, season {3}, rank {4})"

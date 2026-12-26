@@ -12,10 +12,12 @@ from pathlib import Path
 from PySide6.QtCore import QObject, Signal
 from PySide6.QtGui import QUndoCommand, QUndoStack
 
+from .effect_guide import EffectGuide
 from .env import DATA_DIR, LANGUAGES, Settings, find_d7_install, game_dir_for_mod, is_d7_install
 from .gamedata import VanillaDB, check_records
-from .knowledge import Knowledge, pattern_of
+from .knowledge import MOD_EFFECTS_FILE, Knowledge, pattern_of
 from .modstore import FULL, PATCH, ModStore, other_mods_ids, parse_stem, read_json, records_equal, strictly_equal
+from .quest_guide import SIDES, QuestGuide
 from .schema import FieldType, Schema, get_path, path_text, set_path
 
 VANILLA, MODDED, NEW = "vanilla", "modded", "new"
@@ -153,6 +155,8 @@ class Session(QObject):
         self._enum_prefixes: dict[str, str] = {}
         self._remap: dict | None = None
         self._pending_migration: set | None = None
+        self.effect_guide = EffectGuide(self)
+        self.quest_guide = QuestGuide(self)
 
     # -- loading -------------------------------------------------------------
     @property
@@ -181,6 +185,9 @@ class Session(QObject):
         self.loaded.emit()
 
     def _reset(self) -> None:
+        self.knowledge.load_mod_effects(self.mod.mod_dir if self.mod else None, self.schema.tables)
+        self.effect_guide.clear()
+        self.quest_guide.clear()
         self._states.clear()
         self._order_cache.clear()
         self._label_cache.clear()
@@ -403,7 +410,9 @@ class Session(QObject):
                 return ""
             return f"{self.label('item', item_id) or item_id} · {self.ref_detail('item', item_id)}"
         if table == "charafeature":
-            return self.knowledge.enum("charafeature_notes").get(rid, "")
+            return self.knowledge.enum("charafeature_notes").get(rid, "") or self.quest_guide.feature_hint(rid)
+        if table == "gameflag":
+            return self.quest_guide.flag_hint(rid)
         return ""
 
     # -- editing -------------------------------------------------------------------
@@ -537,6 +546,19 @@ class Session(QObject):
             rid += 1
         return rid
 
+    def suggest_enum_name(self, table: str, base: str) -> str:
+        """Name for a copy: a number at the end goes up to the next free one, else _COPY is added."""
+        match = re.search(r"[0-9]+$", base)
+        if not match:
+            return f"{base}_COPY"
+        taken = {self.enum_name(table, rid) for rid in self.ids(table)}
+        number = int(match[0])
+        while True:
+            number += 1
+            name = f"{base[:match.start()]}{number:0{len(match[0])}d}"
+            if name not in taken:
+                return name
+
     # -- warnings (non-blocking) ---------------------------------------------------------
     def evility_refs(self, table: str, record: dict) -> list[tuple[str, int]]:
         """(where, evility id) for every learnable / unique evility a record grants."""
@@ -631,6 +653,25 @@ class Session(QObject):
         self.dirtyChanged.emit()
         return report
 
+    def ids_changed(self, result) -> None:
+        """Catch up after reid.apply moved records on disk. Unsaved edits to other records stay;
+        the undo history goes, because it may name the old IDs."""
+        self.undo.clear()
+        for table, rids in result.touched.items():
+            self.mod.invalidate(table)
+            moves = result.moves if table == result.table else {}
+            states = self._states_for(table)
+            for new in moves.values():
+                states.setdefault(new, RecordState(table, new))
+            self._refresh_table(table, sorted(rids | set(moves.values())))
+        notes = {new: self.knowledge.user_note(result.table, old) for old, new in result.moves.items()}
+        if any(notes.values()):
+            for old in result.moves:
+                self.knowledge.set_user_note(result.table, old, "")
+            for new, text in notes.items():
+                self.knowledge.set_user_note(result.table, new, text)
+        self.dirtyChanged.emit()
+
     def _refresh_table(self, table: str, rids: list[int], drop_working: bool = True) -> None:
         effective = self.mod.table(table).effective
         states = self._states_for(table)
@@ -683,6 +724,13 @@ class Session(QObject):
             for rid, verdict in zip(rids, verdicts):
                 if verdict:
                     out.append(("error", table, rid, f"rejected by the modloader structs: {verdict}"))
+        out += [("warning", "gameeffect_effect", None, f"{MOD_EFFECTS_FILE}: {e}") for e in self.knowledge.mod_effect_errors]
+        if "quest" in tables:
+            for rid, record in self.mod.table("quest").effective.items():
+                messages = self.quest_guide.flag_problems(rid, record) if rid else []
+                for side in SIDES:
+                    messages += self.quest_guide.problems(side, record)
+                out += [("warning", "quest", rid, message) for message in messages]
         out += self._check_stage_variants(set(tables))
         out += self._check_complete_ids()
         return out

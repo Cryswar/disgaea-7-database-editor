@@ -42,6 +42,10 @@ structs:
   gameeffect::ValueInfo:
     fields:
       max: {widget: f32bits, label: Max, help: "Stored as the bit pattern of a 32-bit float."}
+  quest::QuestCondition:
+    widget: quest_condition
+  quest::RewardCondition:
+    widget: quest_reward
   lib::PairData:
     fields:
       key: {label: Key}
@@ -113,6 +117,7 @@ tables:
       levelUpNeedExpCorrect: {label: EXP Curve}
       togatherRate: {label: Together Rate}
       modelID: {ref: model, label: Model}
+      cutInID: {ref: texture, label: Cut-In Picture}
       voiceID: {label: Voice Set, help: "Matches voice.voiceId (one voice set spans many voice rows)."}
       isPileUp: {flag: true}
 
@@ -139,7 +144,7 @@ tables:
       isUnique: {flag: true, label: Unique}
       isShop: {flag: true, label: Sold in Shop}
       isEnemyOnly: {flag: true, label: Enemy Only}
-      isNotExport: {flag: true, label: Not Exportable}
+      isNotExport: {flag: true, label: No Scroll / Convert, help: "Hides a learned evility from the Skill Shop's Create Scroll and Convert Evility lists. Learning and equipping it still work. Unique evilities are left out of both lists anyway."}
       notRankBattle: {flag: true, label: Disabled in Rank Battle}
       condOnFlag: {label: Requires Flags ON, item: {ref: gameflag}}
       condOffFlag: {label: Requires Flags OFF, item: {ref: gameflag}}
@@ -212,15 +217,45 @@ tables:
       evility.ID: {ref: evility, label: Evility}
       extraColorFlag: {ref: gameflag}
 
+  # Sources: CJobMasterlyData::recalcParams / addMasteryPoints, CCharaStatus::recalcBaseParams,
+  # CTask_CharaMake_RaceSelect::makeDataList, _Color::initialize_Inner, _Confirm::calcCreationCost,
+  # CTask_SkillShop::CState_EvilitySelect::makeDataList_Learning.
   job:
     title: Jobs
+    sections:
+      - title: Job
+        fields: [enumName, name, isMake, openFlag, masterOnFlag]
+      - title: Recruiting Cost
+        fields: [charaMakeCostBase, charaMakeTalentCostBase]
+      - title: Ranks (Stars)
+        fields: [rankInfo]
+      - title: Recruiter Pictures
+        fields: [ico_raceSelectCutin, seq_raceSelectClassName, seq_raceSelectClassNameRight, seq_raceSelectRankNameRight]
+      - title: Alternate Colors
+        fields: [exColorFlags]
     fields:
-      masterOnFlag: {ref: gameflag}
-      openFlag: {ref: gameflag}
-      exColorFlags: {item: {ref: gameflag}}
-      rankInfo.characterID: {ref: character}
-      rankInfo.learnEvilityID: {ref: evility}
-      rankInfo.openFlag: {ref: gameflag}
+      isMake: {flag: true, label: Recruitable, help: "Lists this class at the Recruiter, once its Unlock Flag is on."}
+      openFlag: {ref: gameflag, label: Unlock Flag, help: "The class can be recruited while this flag is on. The first rank has a flag of its own that must be on too."}
+      masterOnFlag: {ref: gameflag, label: Mastery Flag, help: "Turned on when a unit earns the 6th star in this class. In vanilla it is always the class's 2nd alternate color, so mastering a class unlocks that color."}
+      charaMakeCostBase: {label: Base Cost, help: "HL cost at level 1 with the lowest talent. The full price is Base Cost x (Talent Multiplier to the power of the talent step, 0 for the lowest) x (1 + half the character's Character Rank) x (1 + 2% per level above 1). Vanilla: 20 to 300."}
+      charaMakeTalentCostBase: {label: Talent Multiplier, help: "Each better talent (Good-for-nothing up to Genius) multiplies the price by this. Vanilla: 4, 6 or 8."}
+      rankInfo:
+        label: Ranks
+        entry: Rank
+        entry_ref: characterID
+        entry_text: tribalName
+        entry_fields: [characterID, needExp, learnEvilityID, openFlag, growParam, rank]
+      rankInfo.characterID: {ref: character, label: Character, help: "The character record used for this rank."}
+      rankInfo.needExp: {label: Proficiency Needed, help: "Class proficiency points that fill this rank's star. Points left over go to the next one."}
+      rankInfo.learnEvilityID: {ref: evility, label: Evility Sold, help: "The Skill Shop sells this to the unit once it has filled this rank's star. Vanilla puts the class's unique evility on the last rank. That one is also taught for free with the 6th star, but the game takes it from the Unique Evility of the last rank's character, not from here."}
+      rankInfo.openFlag: {ref: gameflag, label: Rank Unlock Flag, help: "The rank can be recruited, and its color picked, while this flag is on. The game turns it on when a unit fills the star before it. For the first rank something else has to turn it on."}
+      rankInfo.growParam: {label: Stat Bonus, labels: stats8, help: "Points added to the unit's base stats for good when it fills this rank's star (not a percentage). Bonuses from every rank and every class the unit has trained add up."}
+      rankInfo.rank: {label: Rank Index, help: "Position in the list, counting from 0."}
+      ico_raceSelectCutin: {ref: icon, label: Card Portrait, help: "Picture on the class's card in the Recruiter's class list (106 x 224 pixels in vanilla)."}
+      seq_raceSelectClassName: {label: Card Name, help: "Class name on the card. It is a picture, not text: a sequence number in animation 111301 (UI_11301). Changing the Name field does not change it."}
+      seq_raceSelectClassNameRight: {label: Large Class Name, help: "Class name shown on the right for the selected class. A picture: a sequence number in animation 111301 (UI_11301)."}
+      seq_raceSelectRankNameRight: {label: Large Rank Names, labels: [Rank 1, Rank 2, Rank 3, Rank 4, Rank 5, Rank 6], help: "Name of each rank shown on the right for the selected class. Pictures: sequence numbers in animation 111301 (UI_11301)."}
+      exColorFlags: {label: Color Unlock Flags, labels: [Color 1, Color 2, Color 3, Color 4, Color 5, Color 6], item: {ref: gameflag}, help: "One flag per alternate color. The Recruiter offers the color while its flag is on. These come on top of the colors that belong to the ranks."}
 
   charahelp:
     fields:
@@ -391,6 +426,58 @@ tables:
       stage.isFirstTimeConfiguration: {label: First-time layout, flag: true, help: "Only read by the Cheat Shop's 'Back to Square One' option, which plays the first entry with this set. If no entry has it, the stage vanishes while that option is on."}
       stage.condOnFlag: {item: {ref: gameflag}, label: Needs flags on}
       stage.condOffFlag: {item: {ref: gameflag}, label: Needs flags off}
+
+  # The meaning of the objective / reward numbers per type is in quests.yaml.
+  quest:
+    title: Quests
+    columns: [questType, rewardType]
+    sections:
+      - title: Objective
+        fields: [questType, questCondition]
+      - title: Reward
+        fields: [rewardType, rewardCondition]
+      - title: How often
+        fields: [isFix, popRate]
+      - title: When it appears, and the flags it changes
+        fields: [condOnFlag, condOffFlag, openFlag, underOrderFlag, clearOnFlag, clearOffFlag]
+      - title: Text the player reads
+        fields: [name, questContentIcon, questContentString, progressionText, clientText, helpText]
+      - title: Reward for clearing it again
+        fields: [afterSecondClearRewardHl, permanentlyClearCheckFlag, permanentlyClearCheckFlag2]
+        collapsed: true
+      - title: Progress messages
+        fields: [isProgressNotificationEnabled, notificationInterval, scaleExponential]
+        collapsed: true
+      - title: Other
+        fields: [enumName, viewId, questRank]
+        collapsed: true
+    fields:
+      viewId: {label: List Order, help: "Same as the ID in every vanilla quest.", confidence: name}
+      name: {label: Name}
+      clientText: {label: Client}
+      helpText: {label: "Client's Words", item_label: Line, help: "One entry per line of text."}
+      isFix: {label: How Often, enum: {0: Repeatable, 1: One-time}, help: "Repeatable: after completion the quest can come back after any cleared stage, with the chance below."}
+      popRate: {label: Chance to Return, unit: "% per stage clear", help: "Only used by repeatable quests: the chance, after every cleared stage, that the completed quest can be accepted again."}
+      questRank: {label: Rank, help: "Only read by the quest's info panel. Vanilla: 1 for repeatable quests, 0 for the others.", confidence: data}
+      questType: {label: Player Must, enum: quest_types, widget: quest_type}
+      questCondition: {label: Details, help: "Every entry must be met."}
+      rewardType: {label: Player Gets, enum: quest_reward_types, widget: quest_reward_type}
+      rewardCondition: {label: Details, help: "Every entry is given."}
+      questContentIcon: {ref: icon, label: Icon, help: "Drawn where the text below has the symbol ○."}
+      questContentString: {label: Objective Text, item_label: Line, help: "What the player reads. It is plain text: changing the objective above does not change it."}
+      progressionText: {label: Short Text, help: "Short objective, plain text as well, e.g. 'Turn-In: Armor (DEF 300)'."}
+      condOnFlag: {label: Appears When These Are On, item: {ref: gameflag}, help: "The quest appears once ALL of these flags are on and all flags below are off. 0 = nothing required. A quest that lists its own 'Available' flag waits for something else to turn it on: another quest, a talk in town, or (flags 50113-50148) the first defeated enemy of a class."}
+      condOffFlag: {label: ...and These Are Off, item: {ref: gameflag}, help: "Class unlock quests list the class's own flag here, so they disappear once the class is unlocked."}
+      openFlag: {label: "'Available' Flag", ref: gameflag, help: "The game turns this on when the quest appears. Every quest needs a flag of its own. If the flag resets with a new cycle (gameflag isReset = 1), a one-time quest can be done again in the next cycle."}
+      underOrderFlag: {label: On While Accepted, item: {ref: gameflag}, help: "Turned on when the quest is accepted, and off when it is abandoned or completed."}
+      clearOnFlag: {label: Completing Turns On, item: {ref: gameflag}, help: "Vanilla chains quests this way: list the next quest's 'Available' flag here."}
+      clearOffFlag: {label: Completing Turns Off, item: {ref: gameflag}}
+      afterSecondClearRewardHl: {label: HL Reward, unit: HL, help: "Replaces the normal reward once the quest has been completed in an earlier cycle. 0 = always give the normal reward. Needs both flags below."}
+      permanentlyClearCheckFlag: {label: Cleared Once Flag, ref: gameflag, help: "Must also be in 'Completing Turns On', and must not reset with a new cycle."}
+      permanentlyClearCheckFlag2: {label: Cleared Twice Flag, ref: gameflag, help: "The game turns this on itself when the quest is completed a second time."}
+      isProgressNotificationEnabled: {label: Show Progress Messages, flag: true, confidence: name}
+      notificationInterval: {label: Message Every, unit: steps of progress, help: "E.g. 10 for 'defeat 100 enemies': a message at 10, 20, 30... Never use 0: the game divides by it."}
+      scaleExponential: {label: Progress Number Scale, help: "Vanilla: 4 for goals of 100,000 HL or Mana and more, otherwise 0. Probably shortens large numbers in the progress message.", confidence: data}
 
   geopanel:
     title: Geo Panel Layouts

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 
 from PySide6.QtCore import Qt, QTimer, Signal
@@ -24,6 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..reid import can_change
 from ..schema import path_text
 from ..textfmt import render_html
 from .form import FormContext, RecordForm
@@ -73,6 +75,10 @@ class PreviewCard(Card):
 
             meta = EffectMeta(session)
             lines = [f"{i + 1}. {meta.summary(e)}" for i, e in enumerate(effects)]
+            self.effects.setText("<br>".join(lines))
+            self.effects.setVisible(True)
+        elif self.table == "quest":
+            lines = [f"<b>{html.escape(title)}:</b> {html.escape(text)}" for title, text in session.quest_guide.overview(record)]
             self.effects.setText("<br>".join(lines))
             self.effects.setVisible(True)
         else:
@@ -128,6 +134,7 @@ class EditorPanel(QWidget):
         buttons.setSpacing(6)
         self.btn_clone = QPushButton("Clone…")
         self.btn_clone.setToolTip("Create a new record from this one (Ctrl+D)")
+        self.btn_change_id = QPushButton("Change ID…")
         self.btn_revert = QPushButton("Revert to vanilla")
         self.btn_revert.setToolTip("Load the vanilla values (save to remove this record from the mod)")
         self.btn_delete = QPushButton("Delete from mod")
@@ -137,7 +144,7 @@ class EditorPanel(QWidget):
         self.btn_save = QPushButton("Save")
         self.btn_save.setProperty("kind", "primary")
         self.btn_save.setToolTip("Save this record to the mod (Ctrl+S)")
-        for button in (self.btn_clone, self.btn_revert, self.btn_delete, self.btn_discard, self.btn_save):
+        for button in (self.btn_clone, self.btn_change_id, self.btn_revert, self.btn_delete, self.btn_discard, self.btn_save):
             buttons.addWidget(button)
         header.addLayout(buttons)
         layout.addLayout(header)
@@ -363,6 +370,9 @@ class EditorPanel(QWidget):
         self.btn_discard.setEnabled(state.dirty)
         self.btn_revert.setEnabled(state.vanilla is not None and state.status == "modded" or (state.vanilla is not None and state.dirty))
         self.btn_delete.setEnabled(state.saved is not None)
+        reason = can_change(session, table, rid)
+        self.btn_change_id.setEnabled(reason is None)
+        self.btn_change_id.setToolTip(reason or "Give this record another ID and update everything in this mod that uses it")
         self.btn_delete.setText("Delete record" if state.vanilla is None else "Remove from mod")
         problems = [(p, m) for p, m in session.problems(table, rid) if "unknown field" not in m]
         file_errors = [f"{f.path.name}: {f.error}" for f in files if f.error]
@@ -446,7 +456,7 @@ class EditorPanel(QWidget):
             return
         id_field = self.session.id_field(self.table)
         if value.get(id_field) != self.rid:
-            self.json_path.setText(f"{id_field} must stay {self.rid} (use Clone… to make a record with another ID).")
+            self.json_path.setText(f"{id_field} must stay {self.rid} (use Change ID… or Clone…).")
             return
         self._set_json_edited(False)
         self.session.replace_record(self.table, self.rid, value, f"Edit JSON of {self.table} #{self.rid}")
@@ -478,7 +488,7 @@ class EditorPanel(QWidget):
             self._load()
 
     def _set_enabled(self, enabled: bool) -> None:
-        for button in (self.btn_clone, self.btn_revert, self.btn_delete, self.btn_discard, self.btn_save):
+        for button in (self.btn_clone, self.btn_change_id, self.btn_revert, self.btn_delete, self.btn_discard, self.btn_save):
             button.setEnabled(enabled)
         self.notes.setEnabled(enabled)
 

@@ -47,6 +47,18 @@ files, which takes a few seconds. The editor itself ships no game data.
   item type, weapon…), named value types with labelled arguments, target types,
   conditions with explained arguments, and a one-line summary such as
   *"Fists Res. X% — X = 3 per ally within 1"*.
+  The form only shows what the picked effect needs: a dropdown (*Change Movement Type
+  becomes Flying / Warp*), a record picker, a number with its unit, or just "Active" for
+  on/off effects. Picking an effect in a blank entry fills in the settings the game
+  normally uses. **Examples…** lists every record that uses the effect and copies the
+  settings of any of them. The picker also searches descriptions, so typing "warp" finds
+  the right effect. "Show all fields" shows the raw fields; settings that do not fit the
+  simple form always show them.
+- **Quest editor**: pick what the player must do and what they get from a list; the form
+  then shows only the numbers that type uses, by name (who, how many, minimum rarity...),
+  with sensible starting values. The preview sums up the quest, including what makes it
+  appear. **Examples…** copies the settings of another quest. The objective text the
+  player reads is separate: change it to match.
 - **Live preview** of help text with `<effect E A>`, `<cond E C A>`,
   `<maxValue E>` and colour tags filled in from the current values.
 - **Actmap grid**: paint skill areas (U = user tile, numbers = affected tiles).
@@ -170,7 +182,7 @@ To bring a mod over:
    enum name.
    One undo step; after **Save all** the mod gets a `d7editor.json` marker so it is not shifted twice.
 3. Records listed as sitting on an ID the update gave to vanilla, or as changing a vanilla record
-   by its old ID, need a new ID by hand (Clone… to a free ID, then remove the old one).
+   by its old ID, need a new ID: **Change ID…** for new records, by hand for changed vanilla ones.
 
 Spanish text missing from a mod record is shown as the English text until you change it.
 The ID map is `data/complete_remap.json` (`tools_src/gen_complete_remap.py`, from the pre-update
@@ -196,6 +208,22 @@ nothing is written.
 
 New IDs are checked against vanilla, this mod and every other installed mod.
 
+### Changing a record's ID
+
+**Change ID…** (next to Clone…) gives a record that only exists in your mod another ID. It renames the
+file, moves your personal note, and updates every reference to the record in this mod: ordinary fields,
+effect arguments and quest objectives/rewards. For a numbered set such as `MERSAGE_GENERIC_1` to `_5`
+on consecutive IDs, one checkbox moves the whole set.
+
+The window lists everything it will change first. It also lists fields and files (such as the plugins'
+`.ini` settings) that contain the same number but are not known to be references; those are left alone.
+The change is saved at once, with a backup of the old files, and clears the undo history. Save or
+discard unsaved edits to the affected records first.
+
+Existing game saves keep the old number, so a character that already learned or equipped a renumbered
+evility needs it again. Files named after an ID (models, voices, scripts) are not renamed, and other
+mods that use the old ID are not updated.
+
 ## Files
 
 ```
@@ -204,6 +232,7 @@ knowledge/         human knowledge, editable YAML — no code changes needed
   tables.yaml        sidebar groups, sections, labels, references per field
   enums.yaml         value lists (stats, elements, weapons, categories, ...)
   effects.yaml       effect semantics decoded from Disgaea7.exe
+  quests.yaml        what the numbers of every quest objective / reward type mean
   notes.yaml         your per-record notes (created on first note)
 data/schema.json   generated from tools_src/makaikit/databases-d7-complete
 tools/d7db-tool.exe  dumps data.dat tables / validates rows (Rust, makaikit)
@@ -213,6 +242,24 @@ backups/           copies of every mod file the editor replaced or removed
 
 `d7db-tool dump` decodes all tables from `data.dat` in ~0.25 s; the editor loads
 tables lazily, so the 44k extracted JSONs under `../Database` are not needed.
+
+### Describing a mod's own effects
+
+A mod that adds effects (new `gameeffect_effect` records backed by a plugin) can ship
+`d7editor_effects.yaml` in its root folder, next to `databases/`. The game ignores the
+file; the editor uses it to show those effects like the built-in ones. The keys are
+explained above the `effects:` section of `knowledge/effects.yaml`. Example:
+
+```yaml
+effects:
+  902:
+    help: "Attacks use the target's lowest resistance."
+    arg: {name: Lowest of, choices: {0: Both, 1: Weapon only, 2: Element only}}
+    value: {switch: true}
+    default: {typeArg: 0, value: {type: 1, arg: [1]}, target: {type: 0}}
+```
+
+**Check mod** reports mistakes in the file. Press F5 after editing it.
 
 ### Confidence of meanings
 

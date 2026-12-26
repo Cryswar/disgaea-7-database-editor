@@ -320,6 +320,8 @@ class EnumCombo(_FieldCombo):
 
 # Reference pickers for these tables show the record's description under the field.
 DESCRIBED_TABLES = {"evility"}
+# Pickers for these tables also show a hint after each name in the list (and search more than the name).
+HINTED_TABLES = DESCRIBED_TABLES | {"gameeffect_effect"}
 DESC_ROLE = Qt.UserRole + 2
 SEARCH_ROLE = Qt.UserRole + 3  # what typing in a picker matches: the row text plus its description
 
@@ -379,7 +381,11 @@ class RefModels:
             desc = session.description(table, rid) if table in DESCRIBED_TABLES and rid > 0 else ""
             if table in DESCRIBED_TABLES:
                 item.setData(desc, DESC_ROLE)
-            item.setData(f"{text}\n{desc}" if desc else text, SEARCH_ROLE)
+            search = desc
+            if table == "gameeffect_effect":
+                item.setData(session.effect_guide.hint(rid), DESC_ROLE)
+                search = session.effect_guide.search_text(rid)
+            item.setData(f"{text}\n{search}" if search else text, SEARCH_ROLE)
             rows[rid] = row
         self._rows[table] = rows
 
@@ -545,7 +551,7 @@ class RefPicker(QWidget):
             self.combo.view().setItemDelegate(delegate)
             popup = self.completer.popup()
             popup.setItemDelegate(IconItemDelegate(self.models.icons, popup))
-        elif self.table in DESCRIBED_TABLES:
+        elif self.table in HINTED_TABLES:
             self.combo.view().setItemDelegate(DescItemDelegate(self.combo))
             popup = self.completer.popup()
             popup.setItemDelegate(DescItemDelegate(popup))
@@ -716,6 +722,10 @@ class Card(QFrame):
         self.body_layout.setSpacing(6)
         outer.addWidget(self.body)
         self.body.setVisible(not collapsed)
+
+    def set_title(self, title: str) -> None:
+        self.toggle.setText(self.toggle.text()[:3] + title.replace("&", "&&"))
+        self.title, self._shown_title = title, title.replace("&", "&&")
 
     def _toggle(self) -> None:
         visible = not self.body.isVisible()

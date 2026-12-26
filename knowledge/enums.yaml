@@ -63,6 +63,19 @@ weapon_hand_type:
 elements: [Fire, Wind, Ice, Star]
 weapon_resist8: [Fists, Swords, Spears, Bows, Guns, Axes, Staves, Monster Weapons]
 weapon_mastery10: [Fists, Swords, Spears, Bows, Guns, Axes, Staves, ATK Monster Weapons, INT Monster Weapons, Armor]
+# effect.typeArg of mastery effects (checked against vanilla 503-534 "... Tutor"): 1-based
+weapon_mastery_ids:
+  0: Not a weapon (?)
+  1: Fists
+  2: Swords
+  3: Spears
+  4: Bows
+  5: Guns
+  6: Axes
+  7: Staves
+  8: ATK Monster Weapons
+  9: INT Monster Weapons
+  10: Armor
 directions: [Front, Side, Back]
 
 # STR_ID_EVILITY_CATEGORY_* (checked against vanilla evilities)

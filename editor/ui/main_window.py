@@ -34,8 +34,9 @@ from PySide6.QtWidgets import (
 
 from .. import __version__
 from ..env import LANGUAGE_NAMES, LANGUAGES, find_d7_install, is_d7_install
+from ..reid import can_change
 from ..session import Session
-from .dialogs import CheckModDialog, GoToDialog, NewRecordDialog
+from .dialogs import ChangeIdDialog, CheckModDialog, GoToDialog, NewRecordDialog
 from .editor_panel import EditorPanel
 from .record_list import ID_ROLE, RecordFilter, RecordListModel
 from .map_workspace import MapWorkspace
@@ -79,6 +80,7 @@ class MainWindow(QMainWindow):
         self.editor.jumpRequested.connect(self.open_record)
         self.editor.status.connect(lambda text: self.statusBar().showMessage(text, 8000))
         self.editor.btn_clone.clicked.connect(self.clone_record)
+        self.editor.btn_change_id.clicked.connect(self.change_id)
         self.splitter.addWidget(self.editor)
         self.splitter.setStretchFactor(0, 0)
         self.splitter.setStretchFactor(1, 0)
@@ -694,6 +696,8 @@ class MainWindow(QMainWindow):
         rid = self.proxy.data(index, ID_ROLE)
         menu = QMenu(self)
         menu.addAction("Clone as new record…", self.clone_record)
+        if can_change(self.session, self.current_table, rid) is None and self.editor.rid == rid:
+            menu.addAction("Change ID…", self.change_id)
         if self.current_table == "stage":
             menu.addAction("Open in stage editor", lambda: self.open_stage(rid))
         menu.addAction("Copy ID", lambda: QGuiApplication.clipboard().setText(str(rid)))
@@ -747,6 +751,25 @@ class MainWindow(QMainWindow):
 
     def clone_record(self) -> None:
         self._new(self.editor.rid if self.editor.table == self.current_table else None)
+
+    def change_id(self) -> None:
+        table, rid = self.editor.table, self.editor.rid
+        if rid is None:
+            return
+        self.editor.commit_pending()
+        self.editor._save_notes()
+        reason = can_change(self.session, table, rid)
+        if reason:
+            self.statusBar().showMessage(reason, 8000)
+            return
+        dialog = ChangeIdDialog(self.session, table, rid, self)
+        if not dialog.exec():
+            return
+        moves = dialog.plan.moves
+        self.history = [(t, moves.get(r, r) if t == table else r) for t, r in self.history]
+        self.open_record(table, moves[rid])
+        moved = f"{len(moves)} records" if len(moves) > 1 else f"{table} #{rid}"
+        self.statusBar().showMessage(f"Changed the ID of {moved}, updated {len(dialog.plan.refs)} references", 10000)
 
     def _new(self, template_rid) -> None:
         if self.mode == "stages":

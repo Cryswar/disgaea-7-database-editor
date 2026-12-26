@@ -16,8 +16,134 @@
 # confidence: exe = read from the decompiled code; data = inferred from vanilla
 # records and their help text; name = only the internal enum name supports it.
 
+# Per-effect form descriptions: what the editor shows once an effect is picked. Only effects whose
+# number is not obvious need an entry; everything else is worked out from the game's data
+# (editor/effect_guide.py): effects vanilla only ever switches on show "Active", "%" comes from the
+# game's effect text, defaults and examples come from vanilla records.
+#   help      note under the effect
+#   value     what the number is: {name, unit, help, confidence} plus at most one of
+#               switch: true            only on/off matters (stored as Fixed 1)
+#               choices: {1: Flying}    dropdown
+#               ref: item               record picker for that table
+#   arg       what typeArg is: {name, choices | labels | enum | ref, help}
+#   default   settings filled in for a blank entry: {typeArg, value: {type, arg}, target: {type, arg}}
+# A mod can describe its own effects the same way in <mod>/d7editor_effects.yaml.
 effects:
   0: {help: "No effect."}
+  4: {value: {name: Set stat to}}
+  5: {help: "Adds a flat amount, usually a % of a base stat."}
+  16: {value: {switch: true}}
+  18: {value: {switch: true}, help: "The resistance becomes 0."}
+  22: {value: {switch: true}, help: "The resistance becomes 0."}
+  23: {value: {name: Becomes, choices: {1: Flying, 2: Warp}, confidence: exe}, help: "Warp beats Flying."}
+  26: {value: {name: Attack uses, confidence: exe, choices: {1: HP, 2: SP, 3: ATK, 4: DEF, 5: INT, 6: RES, 7: HIT, 8: SPD, 9: HIT + ATK average, 10: SPD + ATK average, 11: SPD + HIT average, 12: HIT + RES average}}}
+  27: {value: {name: Defense uses, confidence: exe, choices: {1: SP, 2: ATK, 3: DEF, 4: INT, 5: RES, 6: HIT, 7: SPD}}, help: "HP cannot be chosen (its number is 0, which means off)."}
+  30: {value: {name: Can target, confidence: exe, choices: {1: Any direction in range, 2: Straight lines only, 3: Diagonals only}}}
+  31: {help: "Expands the area of spells, not their range (that is effect 33)."}
+  32: {value: {name: Range becomes}, help: "Spells only."}
+  36: {value: {name: Gains attribute, ref: charafeature, confidence: data}}
+  37: {value: {name: Skill and spell power, unit: "%", confidence: exe}, help: "Skills and spells only, not normal attacks. The game's English text is a mistranslation."}
+  41: {value: {switch: true, confidence: data}}
+  42: {value: {name: Area becomes}}
+  47: {value: {name: Change to target's defense, unit: "%", confidence: data}}
+  48: {value: {name: Damage}}
+  49: {value: {name: Max HP lost at most, unit: "%", confidence: data}}
+  59: {value: {switch: true}, help: "Damage taken becomes 0 whenever the conditions hold. Add conditions, or it always applies."}
+  60: {value: {switch: true, confidence: data}}
+  80: {value: {name: Movement becomes}}
+  83: {value: {name: Range}, help: "99 covers the whole map."}
+  95: {value: {switch: true, confidence: exe}, help: "Damage heals and healing damages. Two sources cancel each other out."}
+  96: {value: {switch: true, confidence: exe}, help: "Two sources cancel each other out."}
+  99: {value: {switch: true, confidence: data}}
+  103: {arg: {name: Possible status, ref: gameeffect}, value: {name: Strength, unit: "%", confidence: data}, help: "Add one entry per possible status; one of them is picked at random."}
+  109: {value: {name: Rate change, unit: "%"}, help: "Broken in the unmodded game; needs Overlord Edition's [CounterRate] fix."}
+  113: {value: {name: Chance to keep item, unit: "%"}}
+  114: {value: {name: Recovery bonus, unit: "%"}}
+  119: {value: {name: Max counter-attacks}}
+  121: {value: {name: Max times}}
+  123: {value: {name: Accuracy, unit: "%"}}
+  125: {value: {name: HP healed, unit: "%", confidence: exe}, help: "Heals only the unit that acted. With an ally-range target, each ally in range heals itself when it acts."}
+  131: {value: {name: HP healed, unit: "%", confidence: exe}, help: "After the owner acts, heals every OTHER unit on the field that meets the conditions, enemies included. Use target Self, plus condition 32 (same side) and 77 (distance) to limit it."}
+  132: {value: {name: SP healed, unit: "%", confidence: exe}, help: "Like 131, for SP."}
+  135: {arg: {name: Attack element, choices: {-1: Remove the element, 0: Fire, 1: Wind, 2: Ice, 3: Star}, confidence: exe}, value: {switch: true, confidence: exe}, help: "Adds to the skill's own element."}
+  136: {value: {name: Attack counts as, confidence: exe, choices: {1: Sword, 2: Spear, 3: Bow, 4: Gun, 5: Axe, 6: Staff, 7: Monster weapon (ATK), 8: Monster weapon (INT)}}, help: "Changes which weapon resistance the attack is checked against, and weapon mastery gain. Fist cannot be chosen (its number is 0, which means off)."}
+  142: {value: {name: Enemies target this unit, choices: {1: More, -1: Less}, confidence: data}}
+  143: {value: {name: Extra power levels}}
+  147: {value: {name: Item gained, ref: item, confidence: data}}
+  148: {value: {switch: true, confidence: data}}
+  152: {value: {switch: true, confidence: data}}
+  169: {value: {name: Amount}, help: "Vanilla uses a tiny % of the defeated boss's stat, one entry per stat."}
+  170: {value: {name: Multiplier, confidence: data}}
+  179: {value: {switch: true, confidence: data}}
+  189: {value: {switch: true, confidence: data}}
+  192: {arg: {name: Possible status, ref: gameeffect}, value: {name: Strength, unit: "%", confidence: data}, help: "Add one entry per possible status; one of them is picked at random."}
+  198: {value: {switch: true, confidence: data}}
+  200: {value: {name: Summons, ref: placement_battle, confidence: data}, help: "One entry per possible unit."}
+  208: {value: {name: HP and SP restored, unit: "%", confidence: data}}
+  209: {value: {name: Becomes, ref: placement_battle, confidence: data}}
+  210: {value: {name: Summons group, ref: placement_battle, confidence: data}}
+  211: {value: {name: Attacks}}
+  213: {arg: {name: Cover rule, help: "Entries with the same number make up one rule."}, value: {name: Within, unit: panels}, help: "Part of a cover rule. Combine with 214-217 entries that use the same rule number."}
+  214: {arg: {name: Cover rule, help: "Entries with the same number make up one rule."}, value: {name: Covering unit has, ref: charafeature, confidence: data}, help: "Part of a cover rule. Combine with 213-217 entries that use the same rule number."}
+  215: {arg: {name: Cover rule, help: "Entries with the same number make up one rule."}, value: {name: Who covers, choices: {0: Any ally, 1: Controlled units}, confidence: name}, help: "Part of a cover rule. Combine with 213-217 entries that use the same rule number."}
+  216: {arg: {name: Cover rule, help: "Entries with the same number make up one rule."}, value: {name: Squad, ref: group, confidence: name}, help: "Part of a cover rule. Combine with 213-217 entries that use the same rule number."}
+  217: {arg: {name: Cover rule, help: "Entries with the same number make up one rule."}, value: {name: Times per turn, confidence: data}, help: "Part of a cover rule. Combine with 213-217 entries that use the same rule number."}
+  221: {value: {name: Extra attacks}}
+  222: {value: {name: Extra actions, confidence: data}}
+  223: {value: {name: Explosion damage, confidence: name}}
+  231: {value: {name: Revives with HP, unit: "%", confidence: data}}
+  232: {value: {switch: true, confidence: data}}
+  234: {value: {name: Damage}}
+  236: {value: {switch: true, confidence: data}}
+  237: {value: {name: Damage}}
+  240: {value: {switch: true, confidence: data}}
+  250: {value: {name: Stats cannot fall below, unit: "%", confidence: data}}
+  251: {value: {name: Poison damage, unit: "%"}}
+  252: {value: {name: SPD reduction, unit: "%"}}
+  253: {value: {name: Stat penalty, unit: "%"}}
+  254: {value: {name: Extra turns}}
+  256: {value: {name: Growth bonus, unit: "%", confidence: data}}
+  257: {value: {name: Mastery bonus, unit: "%", confidence: data}}
+  258: {value: {name: Rank number}, help: "10 = C, 15 = B, 20 = A, 25 = S."}
+  259: {value: {name: Ranks up, confidence: data}}
+  260: {value: {name: Ranks up, confidence: data}}
+  261: {value: {name: Bonus, unit: "%", confidence: name}}
+  264: {value: {name: Extra count}}
+  279: {value: {name: Area becomes, ref: actmap, confidence: exe}}
+  280: {value: {name: Area becomes, ref: actmap, confidence: exe}}
+  283: {value: {name: Explosion skill, ref: act, confidence: exe}}
+  285: {value: {switch: true}}
+  288: {value: {name: Rarity bonus}}
+  291: {value: {switch: true, confidence: data}}
+  293: {value: {switch: true}}
+  294: {value: {name: Chance, unit: "%"}}
+  295: {value: {name: Chance, unit: "%", confidence: data}}
+  296: {value: {name: Chance, unit: "%", confidence: data}}
+  303: {value: {name: Panels blocked, confidence: exe}, help: "On each side of the unit."}
+  304: {value: {switch: true, confidence: data}}
+  307: {value: {name: Stats absorbed, unit: "%"}}
+  308: {value: {name: HP healed}}
+  310: {value: {name: Extra item levels}}
+  326: {value: {switch: true}, help: "Only one unit from the affected side can enter."}
+  327: {value: {switch: true}, help: "Geo Panels spread onto adjacent panels."}
+  328: {value: {switch: true}, help: "Ending the turn here clears the stage."}
+  329: {value: {switch: true}, help: "Ending the turn here loses the battle."}
+  331: {value: {switch: true}, help: "One entry per item type."}
+  332: {value: {name: Share of target's EXP, unit: "%"}}
+  333: {value: {switch: true, confidence: data}}
+  334: {value: {name: Rate bonus, unit: "%", confidence: name}}
+  338: {value: {name: Bonus, confidence: name}}
+  339: {value: {name: Bonus, confidence: name}}
+  340: {value: {name: Chance, unit: "%", confidence: data}}
+  341: {value: {name: Extra Poltergas}}
+  342: {value: {name: Bonus, unit: "%", confidence: name}}
+  343: {value: {name: Multiplier, confidence: data}, help: "Heals the item's own HP value times this."}
+  344: {value: {name: Multiplier, confidence: data}, help: "Heals the item's own SP value times this."}
+  345: {value: {name: HP healed, unit: "%"}}
+  346: {value: {name: SP healed, unit: "%"}}
+  347: {value: {name: Steal strength, confidence: name}}
+  351: {value: {switch: true, confidence: data}}
+  355: {value: {name: Skill learned, ref: act, confidence: data}}
 
 # effect.type -> gameeffect_effect row; its argType says what typeArg selects.
 arg_types:
@@ -26,7 +152,7 @@ arg_types:
   2: {name: Element, labels: elements, confidence: exe, help: "0 Fire, 1 Wind, 2 Ice, 3 Star."}
   3: {name: Status effect, ref: gameeffect, confidence: exe, help: "A gameeffect ID (ailments are 2000+, e.g. 2000 Poison, 2001 Sleep)."}
   4: {name: Item type, ref: itemtype, confidence: exe}
-  5: {name: Weapon mastery, labels: weapon_mastery10, confidence: exe}
+  5: {name: Weapon mastery, enum: weapon_mastery_ids, confidence: data, help: "Counts from 1 (Fists), unlike weapon resistance."}
   6: {name: Weapon resistance, labels: weapon_resist8, confidence: exe}
 
 # gameeffect_effect.calcType = how all active entries of one effect type combine.
@@ -138,14 +264,14 @@ value_types:
   66: {name: Per ally death, confidence: data, args: [Per death], summary: "{0} per ally death"}
   67: {name: Per empty panel in range, confidence: data, args: [Per panel], summary: "{0} per empty panel in attack range"}
   68: {name: "% of nearby units' base stat", confidence: exe, args: [Range, {name: Stat, labels: stats8}, Percent], summary: "{2}% of base stat {1} of units within {0}"}
-  69: {name: Chance + value, confidence: exe, args: [Base / chance, Value], summary: "{1} (base {0})", help: "Value = arg[1]; arg[0] is kept as a base operand (used as the % chance by status-inflicting effects)."}
+  69: {name: Chance + value, confidence: exe, args: [Chance %, Strength], summary: "{1} ({0}% chance)", help: "Value = arg[1]; arg[0] is kept as a base operand (used as the % chance by status-inflicting effects)."}
   70: {name: Per own level, confidence: exe, args: [Per level], summary: "{0} × level"}
   71: {name: Per Cheat Shop enemy level, confidence: data, args: [Per level], summary: "{0} per Cheat Shop enemy strength level"}
   72: {name: Per gun special used, confidence: exe, args: [Per use], summary: "{0} per gun special used", help: "arg × a per-unit battle counter (owner's battle record +0x3b0); vanilla help: 'per gun special used'. NEW in Complete."}
   73: {name: Per main character on map, confidence: exe, args: [Per unit], summary: "{0} per main character on the map", help: "arg × number of units on the map (any side, owner included) with charafeature 153 CHARA_FEATURE_HERO (hard-coded). NEW in Complete."}
   74: {name: Per main-character death (side), confidence: exe, args: [Per death], summary: "{0} per allied main character death", help: "arg × a per-side battle counter indexed by the owner's side (battle info +0x950); vanilla help: 'every time an ally main character dies'. NEW in Complete."}
   75: {name: Per distinct ally class type, confidence: exe, args: [Per type], summary: "{0} per different ally class type on the map", help: "arg × number of distinct class types among living units on the owner's side (owner included). NEW in Complete."}
-  76: {name: Per turn deployed, confidence: exe, args: [Per turn], summary: "{0} × (turns deployed − 1)", help: "arg × (owner's sortie-turn counter − 1); vanilla help: 'per number of turns'. Counter semantics: see conditions 128/133. NEW in Complete."}
+  76: {name: Per turn deployed, confidence: exe, args: [Per turn], summary: "{0} × (turns deployed − 1)", help: "arg × (owner's sortie-turn counter − 1); vanilla help: 'per number of turns'. Always 0 in the unmodded game; needs Overlord Edition V44 [SortieTurn]. Counter semantics: see conditions 128/133. NEW in Complete."}
 
 # cond.type. args = meaning of cond.arg[0], [1], ...; rest = meaning of every further arg.
 conditions:
@@ -277,9 +403,9 @@ conditions:
   125: {confidence: exe, help: "This element is the owner's highest resistance.", args: [{name: Element, labels: elements}]}
   126: {confidence: exe, help: "Throw count < arg.", args: [Count]}
   127: {confidence: exe, help: "The skill is not a Giant attack (its act.actFeature has no 6 ACT_FEATURE_GIANT_ATTACK); false without a skill."}
-  128: {confidence: exe, help: "The owner's sortie-turn counter is greater than arg (vanilla: 'Jumbify after 3 turns', arg 3).", args: [Turns]}
+  128: {confidence: exe, help: "The owner's sortie-turn counter is greater than arg (vanilla: 'Jumbify after 3 turns', arg 3). The counter never moves in the unmodded game, so this is never true; needs Overlord Edition V44 [SortieTurn].", args: [Turns]}
   129: {confidence: exe, help: "The affected unit is not the owner (use with an ally-range target to exclude self)."}
   130: {confidence: exe, help: "Owner has a Makai Jingi active and its remaining turns ≤ arg (status 1004).", args: [Turns]}
   131: {confidence: exe, help: "All units on the owner's side (owner included) have different class types."}
   132: {confidence: exe, help: "Enemies on the map having ALL listed features ≥ Count.", args: [Count], rest: {name: Feature, ref: charafeature}}
-  133: {confidence: exe, help: "The owner's sortie-turn counter is less than arg (strict; vanilla: 'first 3 turns of being deployed', arg 3).", args: [Turns]}
+  133: {confidence: exe, help: "The owner's sortie-turn counter is less than arg (strict; vanilla: 'first 3 turns of being deployed', arg 3). The counter never moves in the unmodded game, so this never ends; with Overlord Edition V44 [SortieTurn] it holds for exactly arg turns.", args: [Turns]}

@@ -439,6 +439,8 @@ class StructListBinding(Binding):
         struct_spec = ctx.knowledge.struct_spec(self.item_struct)
         self.special = struct_spec.get("widget")
         item_fields = ctx.schema.structs[self.item_struct]
+        first = spec.get("entry_fields")
+        self.entry_fields = first and [*first, *(f.name for f in item_fields if f.name not in first)]
         self.compact = not self.special and len(item_fields) <= 4 and all(f.type.is_scalar for f in item_fields)
         self.widget = QWidget()
         self.layout = QVBoxLayout(self.widget)
@@ -471,10 +473,24 @@ class StructListBinding(Binding):
             elif self.compact:
                 child = CompactRowBinding(self.ctx, ipath, f"{self.label} #{index + 1}", self.item_struct)
             else:
-                child = StructBinding(self.ctx, ipath, f"{self.label} #{index + 1}", self.item_struct)
+                child = StructBinding(self.ctx, ipath, f"{self.label} #{index + 1}", self.item_struct, self.entry_fields)
             holder = self._wrap(index, child)
             self.box.addWidget(holder)
             self.items.append((holder, child))
+
+    def _title(self, index: int, value=None) -> str:
+        if not self.spec.get("entry"):
+            return f"#{index + 1}"
+        text = f"{self.spec['entry']} {index + 1}"
+        field = self.spec.get("entry_ref")
+        rid = value.get(field) if field and isinstance(value, dict) else None
+        if rid:
+            target = self.ctx.spec(self.path + (index, field), self.item_struct).get("ref")
+            record = self.ctx.session.get(target, rid)
+            own = (record or {}).get(self.spec.get("entry_text")) or {}
+            name = own.get(self.ctx.session.language) or (self.ctx.session.label(target, rid) if record else "")
+            text += f" · {name}" if name else ""
+        return text
 
     def _wrap(self, index: int, child: Binding) -> QWidget:
         if self.compact:
@@ -491,7 +507,7 @@ class StructListBinding(Binding):
                 for button in self._buttons(index):
                     layout.addWidget(button)
             return row
-        card = Card(f"#{index + 1}", object_name="EffectCard" if self.special == "effect" else "SubCard")
+        card = Card(self._title(index), object_name="EffectCard" if hasattr(child, "header_widget") else "SubCard")
         card.layout().setContentsMargins(12, 8, 12, 10)
         if hasattr(child, "header_widget") and child.header_widget is not None:
             card.header.insertWidget(1, child.header_widget, 1)
@@ -523,8 +539,10 @@ class StructListBinding(Binding):
             return
         if len(value) != len(self.items):
             self._rebuild(len(value))
-        for index, (_holder, child) in enumerate(self.items):
+        for index, (holder, child) in enumerate(self.items):
             child.load(value[index], sub(vanilla, index))
+            if self.spec.get("entry") and isinstance(holder, Card):
+                holder.set_title(self._title(index, value[index]))
         self.count.setText(f"{len(value)} entr{'y' if len(value) == 1 else 'ies'}")
         self.mark(value, vanilla)
 
@@ -533,7 +551,8 @@ class StructListBinding(Binding):
 
     def _add(self) -> None:
         items = self._list()
-        items.append(self.ctx.schema.default(self.t.item))
+        fill = NEW_ENTRIES.get(self.special)
+        items.append(fill(self.ctx) if fill else self.ctx.schema.default(self.t.item))
         self.ctx.commit(self.path, items, f"Add {self.label} entry")
 
     def _remove(self, index: int) -> None:
@@ -595,11 +614,13 @@ class CompactRowBinding(Binding):
 
 # -- builder ---------------------------------------------------------------------
 SPECIAL_BUILDERS: dict = {}
+NEW_ENTRIES: dict = {}  # special widget kind -> fn(ctx) making the entry "+ Add entry" adds
+SCALAR_BUILDERS = ("actmap", "quest_type", "quest_reward_type")  # special widgets for plain numbers
 
 
 def build_special(ctx, kind: str, path: tuple, struct_key: str, label: str) -> Binding:
     if kind not in SPECIAL_BUILDERS:
-        from . import actmap, effects  # noqa: F401  (register builders)
+        from . import actmap, effects, quests  # noqa: F401  (register builders)
     return SPECIAL_BUILDERS[kind](ctx, path, struct_key, label)
 
 
@@ -632,7 +653,7 @@ def scalar_widget(ctx, t: FieldType, path: tuple, spec: dict, name: str | None):
 
 def build(ctx, t: FieldType, path: tuple, spec: dict, struct_key, label: str, name: str | None) -> Binding:
     widget_kind = spec.get("widget")
-    if widget_kind in ("actmap",) or (widget_kind and widget_kind in SPECIAL_BUILDERS and not t.is_scalar):
+    if widget_kind in SCALAR_BUILDERS or (widget_kind and widget_kind in SPECIAL_BUILDERS and not t.is_scalar):
         return build_special(ctx, widget_kind, path, struct_key, label)
     if t.is_scalar:
         binding = ScalarBinding(ctx, path, label, scalar_widget(ctx, t, path, spec, name))
@@ -665,6 +686,7 @@ class CmlListBinding(Binding):
     def __init__(self, ctx, path, label, t, spec):
         super().__init__(ctx, path, label)
         self.t, self.spec = t, spec
+        self.item_label = spec.get("item_label", "Page")
         self.widget = QWidget()
         self.layout = QVBoxLayout(self.widget)
         self.layout.setContentsMargins(0, 0, 0, 0)
@@ -672,7 +694,7 @@ class CmlListBinding(Binding):
         self.box = QVBoxLayout()
         self.layout.addLayout(self.box)
         if t.kind == "vec":
-            add = QPushButton("+ Add page")
+            add = QPushButton(f"+ Add {self.item_label.lower()}")
             add.setProperty("kind", "flat")
             add.clicked.connect(self._add)
             bar = QHBoxLayout()
@@ -689,7 +711,7 @@ class CmlListBinding(Binding):
             self.items = []
             for index in range(len(value)):
                 child = CmlBinding(self.ctx, self.path + (index,), f"{self.label} {index + 1}", self.spec.get("widget") == "multiline")
-                card = Card(f"Page {index + 1}", object_name="SubCard")
+                card = Card(f"{self.item_label} {index + 1}", object_name="SubCard")
                 if self.t.kind == "vec":
                     remove = QToolButton()
                     remove.setText("✕")
@@ -706,12 +728,12 @@ class CmlListBinding(Binding):
     def _add(self) -> None:
         items = copy.deepcopy(list(self.ctx.current(self.path)))
         items.append(self.ctx.schema.default(self.t.item))
-        self.ctx.commit(self.path, items, f"Add {self.label} page")
+        self.ctx.commit(self.path, items, f"Add {self.label} {self.item_label.lower()}")
 
     def _remove(self, index: int) -> None:
         items = copy.deepcopy(list(self.ctx.current(self.path)))
         items.pop(index)
-        self.ctx.commit(self.path, items, f"Remove {self.label} page")
+        self.ctx.commit(self.path, items, f"Remove {self.label} {self.item_label.lower()}")
 
     def commit_pending(self) -> None:
         for _card, child in self.items:
