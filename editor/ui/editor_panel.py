@@ -411,11 +411,14 @@ class EditorPanel(QWidget):
         else:
             plan = self.session.mod.plan_save(self.table, self.rid, state.current)
             removing = [p.name for p in plan["remove"]]
-            if plan["write"] is None:
+            if not plan["writes"] and not removing and state.saved is not None:
+                value = "(nothing to write — the files already say this)"
+                self.json_path.setText(", ".join(f.path.name for f in self.session.mod_files(self.table, self.rid)))
+            elif not plan["writes"]:
                 value = "(nothing to write — identical to vanilla" + (f"; would remove {', '.join(removing)})" if removing else ")")
             else:
-                value = plan["content"]
-                note = f"{plan['write']}"
+                value = plan["writes"][0][1] if len(plan["writes"]) == 1 else {p.name: body for p, body in plan["writes"]}
+                note = ", ".join(str(p) for p, _body in plan["writes"])
                 if removing:
                     note += f"   (and remove {', '.join(removing)})"
                 self.json_path.setText(note)

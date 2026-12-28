@@ -55,6 +55,7 @@ tables:
   character:
     title: Characters
     columns: [classID, jobID, uniqueEvilityID]
+    family: classID
     sections:
       - title: Identity
         fields: [enumName, name, tribalName, refID, classID, jobID, jobRank, charaRank, sex, looks, feature, featureAdd, personal, helpID, helpIndex]

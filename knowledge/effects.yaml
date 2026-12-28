@@ -26,12 +26,17 @@
 #               choices: {1: Flying}    dropdown
 #               ref: item               record picker for that table
 #   arg       what typeArg is: {name, choices | labels | enum | ref, help}
+#   adds      true: the number is added to the stat in arg; shares of a stat then read
+#             "DEF + 30% of own ATK" (value types with a `source`)
 #   default   settings filled in for a blank entry: {typeArg, value: {type, arg}, target: {type, arg}}
 # A mod can describe its own effects the same way in <mod>/d7editor_effects.yaml.
 effects:
   0: {help: "No effect."}
-  4: {value: {name: Set stat to}}
-  5: {help: "Adds a flat amount, usually a % of a base stat."}
+  2: {arg: {name: Stat that changes, labels: stats8, confidence: exe}, help: "Changes the stat by a percentage. To add a share of ANOTHER stat, use effect 5 or 6 instead."}
+  3: {adds: true, arg: {name: Stat that changes, labels: stats8, confidence: exe}, help: "Adds a flat amount to the stat. For a share of another stat, the unmodded game uses effect 5 (share of a base stat) or 6 (share of a final stat): those read the freshly calculated stat, this one reads the value from the previous calculation."}
+  4: {arg: {name: Stat that changes, labels: stats8, confidence: exe}, value: {name: Set stat to}}
+  5: {adds: true, arg: {name: Stat that changes, labels: stats8, confidence: exe}, help: "Adds a flat amount to the stat, usually a share of a base stat (without equipment and bonuses)."}
+  6: {adds: true, arg: {name: Stat that changes, labels: stats8, confidence: exe}, help: "Adds a flat amount to the stat after everything else, usually a share of a final stat (with equipment and bonuses)."}
   16: {value: {switch: true}}
   18: {value: {switch: true}, help: "The resistance becomes 0."}
   22: {value: {switch: true}, help: "The resistance becomes 0."}
@@ -193,7 +198,8 @@ target_types:
   16: {name: Owner's attacker, confidence: exe, help: "When the owner is attacked: applies to the attacker / the incoming attack."}
 
 # value.type: how value.arg turns into the number the effect uses.
-# args = meaning of value.arg[0], [1], ...; summary = short text with {0}, {1}... = args.
+# args = meaning of value.arg[0], [1], ...; summary = short text with {0}, {1}... = args;
+# source = whose stat a "share of a stat" value reads (its args hold one stat and end with the percent).
 value_types:
   0: {name: Zero, confidence: exe, help: "Always 0 (used by entries whose number is irrelevant)."}
   1: {name: Fixed, confidence: exe, args: [Value], summary: "{0}"}
@@ -216,10 +222,10 @@ value_types:
   18: {name: Per stage clear, confidence: exe, args: [Per clear], summary: "{0} per clear of this stage", help: "Complete: only when the owner is on the player side (0 for enemies)."}
   19: {name: Per remaining Evility cost, confidence: data, args: [Per point], summary: "{0} per unused Evility cost"}
   20: {name: Per reincarnation, confidence: data, args: [Per reincarnation], summary: "{0} per reincarnation"}
-  21: {name: "% of own stat", confidence: exe, args: [{name: Stat, labels: stats8}, Percent], summary: "{1}% of own stat {0}"}
-  22: {name: "% of affected unit's stat", confidence: exe, args: [{name: Stat, labels: stats8}, Percent], summary: "{1}% of affected unit's stat {0}"}
-  23: {name: "% of opponent's stat", confidence: exe, args: [{name: Stat, labels: stats8}, Percent], summary: "{1}% of opponent's stat {0}"}
-  24: {name: "% of own base stat", confidence: exe, args: [{name: Stat, labels: stats8}, Percent], summary: "{1}% of own base stat {0}"}
+  21: {name: "% of own stat", confidence: exe, args: [{name: Based on stat, labels: stats8}, Percent], source: "the owner's", summary: "{1}% of own {0}"}
+  22: {name: "% of affected unit's stat", confidence: exe, args: [{name: Based on stat, labels: stats8}, Percent], source: "the affected unit's", summary: "{1}% of affected unit's {0}"}
+  23: {name: "% of opponent's stat", confidence: exe, args: [{name: Based on stat, labels: stats8}, Percent], source: "the opponent's", summary: "{1}% of opponent's {0}"}
+  24: {name: "% of own base stat", confidence: exe, args: [{name: Based on stat, labels: stats8}, Percent], source: "the owner's base", summary: "{1}% of own base {0}"}
   25: {name: Per digit of HL, confidence: exe, args: [Per digit], summary: "{0} per digit of held HL"}
   26: {name: "% of held HL", confidence: exe, args: [Percent], summary: "{0}% of held HL"}
   27: {name: Per digit of a field counter, confidence: exe, args: [Per digit], help: "Digits of a battle-field counter (meaning unknown)."}
@@ -263,7 +269,7 @@ value_types:
   65: {name: Per ally sharing a trait, confidence: data, args: [Per ally], summary: "{0} per ally of the same class"}
   66: {name: Per ally death, confidence: data, args: [Per death], summary: "{0} per ally death"}
   67: {name: Per empty panel in range, confidence: data, args: [Per panel], summary: "{0} per empty panel in attack range"}
-  68: {name: "% of nearby units' base stat", confidence: exe, args: [Range, {name: Stat, labels: stats8}, Percent], summary: "{2}% of base stat {1} of units within {0}"}
+  68: {name: "% of nearby units' base stat", confidence: exe, args: [Range, {name: Based on stat, labels: stats8}, Percent], source: "nearby units' base", summary: "{2}% of base {1} of units within {0}"}
   69: {name: Chance + value, confidence: exe, args: [Chance %, Strength], summary: "{1} ({0}% chance)", help: "Value = arg[1]; arg[0] is kept as a base operand (used as the % chance by status-inflicting effects)."}
   70: {name: Per own level, confidence: exe, args: [Per level], summary: "{0} × level"}
   71: {name: Per Cheat Shop enemy level, confidence: data, args: [Per level], summary: "{0} per Cheat Shop enemy strength level"}

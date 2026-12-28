@@ -23,6 +23,9 @@ Field spec keys:
   unit         suffix shown after numbers ("%")
   confidence   verified | data | guess  (how sure the label/meaning is)
   min / max    soft range hints
+
+Table spec keys used outside the form layout:
+  family       field shared by related records (a character's classID); "Copy to…" lists those first
 """
 
 from __future__ import annotations

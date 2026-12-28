@@ -68,6 +68,22 @@ def arg_names(info: dict, count: int) -> list[str]:
     return names
 
 
+def arg_options(knowledge, info: dict, count: int) -> list[dict[int, str] | None]:
+    """Dropdown options of the arguments that pick from a short label list (stats, elements)."""
+    args, _rest = arg_specs(info)
+    return [spec_options(knowledge, args[i]) if i < len(args) and args[i].get("labels") else None for i in range(count)]
+
+
+def fitted_args(info: dict, current: list) -> list:
+    """`current` with the number of entries a kind of value uses. The last number (the amount)
+    is kept; a stat that has to be added starts as ATK."""
+    args, rest = arg_specs(info)
+    if not args or len(current) == len(args) or (rest and len(current) > len(args)):
+        return current
+    fresh = [2.0 if spec.get("labels") == "stats8" else 0.0 for spec in args]
+    return [*fresh[:-1], current[-1] if current else 0.0]
+
+
 def spec_options(knowledge, spec: dict) -> dict[int, str] | None:
     """The fixed options of a spec (choices, enum or label list), or None."""
     if spec.get("choices"):
@@ -146,11 +162,35 @@ class EffectMeta:
             return fnum(args[1]), f"{fnum(args[0])}% chance"
         if info.get("summary"):
             try:
-                return "X", "X = " + info["summary"].format(*[fnum(a) for a in args])
+                return "X", "X = " + self.value_summary(info, args)
             except (IndexError, KeyError):
                 pass
         name = info.get("name", f"value type {vtype}")
         return "X", f"X = {name}" + (f" ({', '.join(fnum(a) for a in args)})" if args else "")
+
+    def value_summary(self, info: dict, args: list) -> str:
+        specs, _rest = arg_specs(info)
+        texts = [describe_value(self.session, specs[i], a) if i < len(specs) else fnum(a) for i, a in enumerate(args)]
+        return info["summary"].format(*texts)
+
+    def stat_share(self, effect: dict) -> tuple[str, str] | None:
+        """For an effect that adds a share of one stat to another: ("DEF + 30% of own ATK",
+        the same as a sentence), else None."""
+        value = effect.get("value", {})
+        info, args = self.value_info(value.get("type", 0)), value.get("arg", [])
+        specs, _rest = arg_specs(info)
+        if not self.guide.note(effect.get("type", 0)).get("adds") or not info.get("source") or len(args) != len(specs):
+            return None
+        receiver = self.type_arg_text(effect["type"], effect.get("typeArg", 0))
+        index = next(i for i, spec in enumerate(specs) if spec.get("labels"))
+        source, percent = describe_value(self.session, specs[index], args[index]), args[-1]
+        sign = "−" if percent < 0 else "+"
+        size = [*args[:-1], abs(percent)]
+        change = "goes down by" if percent < 0 else "goes up by"
+        sentence = f"{receiver} {change} {fnum(abs(percent))}% of {info['source']} {source}."
+        if receiver != source:
+            sentence += f" {source} is only read; it does not change."
+        return f"{receiver} {sign} {self.value_summary(info, size)}", sentence
 
     def summary(self, effect: dict) -> str:
         session = self.session
@@ -158,7 +198,10 @@ class EffectMeta:
         row = self.row(etype)
         value = effect.get("value", {})
         main, extra = self.value_text(value)
-        if row:
+        share = self.stat_share(effect) if row else None
+        if share:
+            text, extra = share[0], ""
+        elif row:
             template = session.cml(row.get("effectText", {})) or session.cml(row.get("effectNameText", {}))
             template = template.replace("<value 2><value 1>", "<value 2> <value 1>")
             control = self.guide.control(effect) if etype else "number"
@@ -310,6 +353,8 @@ class EffectBinding(Binding):
         vt_spec = {"enum": enum_from(knowledge.effect_section("value_types"))}
         self.vtype = build(ctx, schema.field(vstruct, "type").type, path + ("value", "type"), vt_spec, vstruct, "Value type", "type")
         self.vtype.widget.setMinimumWidth(300)
+        self.vtype.widget.committed.disconnect()
+        self.vtype.widget.committed.connect(self._pick_value_type)
         self.vtype_label = label("Value", "value.type — how value.arg becomes the effect's number")
         grid.addWidget(self.vtype_label, 4, 0, Qt.AlignRight | Qt.AlignVCenter)
         vrow = QWidget()
@@ -439,6 +484,13 @@ class EffectBinding(Binding):
         current = self.ctx.current(self.path)
         self.ctx.commit(self.path, self.guide.with_type(self.ctx.table, current, etype), "Effect type")
 
+    def _pick_value_type(self, vtype: int) -> None:
+        """Change the kind of value and give it as many numbers as that kind needs."""
+        value = copy.deepcopy(self.ctx.current(self.path + ("value",)))
+        value["type"] = vtype
+        value["arg"] = fitted_args(self.meta.value_info(vtype), value.get("arg", []))
+        self.ctx.commit(self.path + ("value",), value, "Value type")
+
     def _apply_usual(self) -> None:
         self.commit_pending()
         current = self.ctx.current(self.path)
@@ -509,7 +561,7 @@ class EffectBinding(Binding):
         if fixed and names and not show_all:
             unit = f" ({spec['unit']})" if spec.get("unit") else ""
             names[0] = f"{spec['name']}{unsure(spec)}{unit}"
-        self.vargs.set_labels(names)
+        self.vargs.set_labels(names, arg_options(knowledge, vinfo, len(names)))
         for part in self.parts:
             rel = part.path[len(self.path):]
             v, van = value, vanilla
@@ -531,7 +583,8 @@ class EffectBinding(Binding):
             self.vargs_hint.setText(spec.get("help", ""))
             self.vargs_hint.setVisible(raw and bool(self.vargs_hint.text()))
         else:
-            self.vargs_hint.setText(describe_args(self.ctx.session, vinfo, val.get("arg", [])) if vinfo else "")
+            share = self.meta.stat_share(value)
+            self.vargs_hint.setText(share[1] if share else describe_args(self.ctx.session, vinfo, val.get("arg", [])) if vinfo else "")
             self.vargs_hint.setVisible(explain and bool(self.vargs_hint.text()))
 
         tinfo = knowledge.effect_section("target_types").get(value.get("target", {}).get("type"), {})
@@ -688,7 +741,7 @@ class CondRow:
         info = session.knowledge.condition_note(ctype)
         args = value.get("arg", [])
         self.picker.set_value(ctype)
-        self.args.set_labels(arg_names(info, len(args)))
+        self.args.set_labels(arg_names(info, len(args)), arg_options(session.knowledge, info, len(args)))
         self.args.load(args, sub(vanilla, "arg"))
         self.logic.load(value.get("logic", 0), sub(vanilla, "logic"))
         text = info.get("help", "")

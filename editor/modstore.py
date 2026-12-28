@@ -10,10 +10,11 @@ Mirrors modloader-d7 (`repack_database` in win.rs): for each table it reads
 
 A stem names a record by leading integer (`103_ANYTHING`) or by enum name.
 
-Saving keeps one file per record: edited vanilla records become a minimal
-`.merge.json` (unless the mod already ships a full `.json` for it, which is then
-rewritten in place), new records become a full `.json`. Every file the editor
-overwrites or removes is first copied to backups/<mod>/<timestamp>/.
+Saving keeps the mod's files as they are organized: each changed value goes into
+the last file that already sets it, and files that need no change are not touched
+(see `plan_save`). A record without files gets one: a minimal `.merge.json` for a
+vanilla record, a full `.json` for a new one. Every file the editor overwrites or
+removes is first copied to backups/<mod>/<timestamp>/.
 """
 
 from __future__ import annotations
@@ -46,17 +47,18 @@ def merge_apply(target, patch):
     return target
 
 
-def merge_diff(base, new) -> dict:
+def merge_diff(base, new, same=None) -> dict:
     """Smallest merge patch turning `base` into `new` (records never hold null)."""
+    same = same or _same
     out = {}
     for key, value in new.items():
         if key not in base:
             out[key] = copy.deepcopy(value)
         elif isinstance(value, dict) and isinstance(base[key], dict):
-            sub = merge_diff(base[key], value)
+            sub = merge_diff(base[key], value, same)
             if sub:
                 out[key] = sub
-        elif not _same(base[key], value):
+        elif not same(base[key], value):
             out[key] = copy.deepcopy(value)
     for key in base:
         if key not in new:
@@ -146,6 +148,83 @@ def json_patch_apply(doc, ops: list):
         else:
             raise ValueError(f"unknown op {kind!r}")
     return doc
+
+
+# -- changing one value inside an existing file --------------------------------
+_GONE = object()
+
+
+def _changes(old: dict, new: dict, path: tuple = ()) -> list[tuple[tuple, object]]:
+    """(path, new value) of every value that differs; lists count as one value."""
+    out = []
+    for key, value in new.items():
+        if key in old and isinstance(value, dict) and isinstance(old[key], dict):
+            out += _changes(old[key], value, (*path, key))
+        elif key not in old or not strictly_equal(old[key], value):
+            out.append(((*path, key), value))
+    return out + [((*path, key), _GONE) for key in old if key not in new]
+
+
+def _get(record, path: tuple):
+    for key in path:
+        if not isinstance(record, dict) or key not in record:
+            return _GONE
+        record = record[key]
+    return record
+
+
+def _merge_sets(body, path: tuple) -> bool:
+    for key in path:
+        if not isinstance(body, dict):
+            return True  # a parent is replaced as a whole
+        if key not in body:
+            return False
+        body = body[key]
+    return True
+
+
+def _patch_sets(ops: list, path: tuple) -> bool:
+    for op in ops:
+        for pointer in (op["path"], op.get("from", op["path"])):
+            parts = tuple(_pointer(None, pointer))
+            if op["op"] != "test" and parts[: len(path)] == path[: len(parts)]:
+                return True
+    return False
+
+
+def _set(body: dict, path: tuple, value, merge: bool) -> None:
+    for key in path[:-1]:
+        if not isinstance(body.get(key), dict):
+            body[key] = {}
+        body = body[key]
+    if value is not _GONE:
+        body[path[-1]] = copy.deepcopy(value)
+    elif merge:
+        body[path[-1]] = None
+    else:
+        body.pop(path[-1], None)
+
+
+def _unset(body: dict, path: tuple) -> None:
+    """Drop a value from a merge patch, with the objects that leaves empty."""
+    parents = []
+    for key in path[:-1]:
+        if not isinstance(body.get(key), dict):
+            return
+        parents.append((body, key))
+        body = body[key]
+    body.pop(path[-1], None)
+    for parent, key in reversed(parents):
+        if not parent[key]:
+            del parent[key]
+
+
+def _leaves(body, path: tuple = ()):
+    if isinstance(body, dict):
+        for key, value in body.items():
+            yield from _leaves(value, (*path, key))
+    else:
+        yield path, body
 
 
 # -- files -------------------------------------------------------------------
@@ -324,40 +403,137 @@ class ModStore:
         stem = f"{record[id_field]}_{safe_name(label or table)}"
         return stem + (".merge.json" if kind == MERGE else ".json")
 
+    def _free_path(self, table: str, record: dict, kind: str, own: list[Path]) -> Path:
+        """Where a new file for this record goes; never onto a file that isn't this record's."""
+        path = self.table_dir(table) / self.default_filename(table, record, kind)
+        suffix = ".merge.json" if kind == MERGE else ".json"
+        stem, number = path.name[: -len(suffix)], 2
+        while path.exists() and path not in own:
+            path = path.with_name(f"{stem}_{number}{suffix}")
+            number += 1
+        return path
+
+    def _replay(self, table: str, record_id: int, files: list[ModFile], bodies: list) -> dict | None:
+        """The record these files produce, or None when one of them would no longer find it."""
+        enum_field = self.schema.enum_field(table)
+        vanilla = self.vanilla.by_id(table, self.schema.id_field(table)).get(record_id)
+        record = copy.deepcopy(vanilla)
+        try:
+            for f, body in zip(files, bodies):
+                if f.kind == FULL:
+                    record = copy.deepcopy(body)
+                    self.schema.fill_optional(table, record)
+                    continue
+                ident = parse_stem(f.path.name[: -len(".merge.json")])  # ".patch.json" is as long
+                if record is None or (isinstance(ident, str) and record.get(enum_field) != ident):
+                    return None
+                record = merge_apply(record, body) if f.kind == MERGE else json_patch_apply(record, body)
+        except (KeyError, IndexError, TypeError, ValueError):
+            return None
+        return record
+
+    def _is_text(self, path: tuple) -> bool:
+        languages = {f.name for f in self.schema.structs["lib::CmlString"]}
+        return len(path) > 1 and path[-1] in languages
+
+    def _file_for(self, files: list[ModFile], bodies: list, path: tuple) -> int | None:
+        """Index of the file a changed value belongs in; None = none of them suits, use a new one."""
+        for i in reversed(range(len(files))):
+            if (files[i].kind == FULL
+                    or files[i].kind == MERGE and _merge_sets(bodies[i], path)
+                    or files[i].kind == PATCH and _patch_sets(bodies[i], path)):
+                return i
+        # Nobody sets it yet. Keep translations and gameplay changes apart if the mod does.
+        merges = [i for i, f in enumerate(files) if f.kind == MERGE]
+        leaves = {i: [p for p, _v in _leaves(bodies[i])] for i in merges}
+        gameplay = [i for i in merges if not leaves[i] or not all(self._is_text(p) for p in leaves[i])]
+        if self._is_text(path):
+            same_language = [i for i in merges if i not in gameplay and any(p[-1] == path[-1] for p in leaves[i])]
+            if same_language:
+                return same_language[-1]
+        if gameplay:
+            return gameplay[-1]
+        patches = [i for i, f in enumerate(files) if f.kind == PATCH]
+        return patches[-1] if patches else None
+
     def plan_save(self, table: str, record_id: int, record: dict | None) -> dict:
-        """Work out what saving `record` would do. record=None means revert/delete."""
+        """Work out what saving `record` would do. record=None means revert/delete.
+
+        Returns {"writes": [(path, content)], "remove": [path]}. Files of the record that
+        need no change are in neither list. One file can hide another (two full files with
+        the same ID): the hidden one is not this record's business and stays as it is.
+        """
         id_field = self.schema.id_field(table)
         vanilla = self.vanilla.by_id(table, id_field).get(record_id)
-        existing = list(self.table(table).sources.get(record_id, []))
-        plan = {"write": None, "kind": None, "content": None, "remove": [], "vanilla": vanilla is not None}
+        files = list(self.table(table).sources.get(record_id, []))
+        own = [f.path for f in files]
         if record is None:
-            plan["remove"] = [f.path for f in existing]
-            return plan
-        if vanilla is None:
-            kind, content = FULL, record
-        else:
-            diff = merge_diff(vanilla, record)
-            if not diff:
-                plan["remove"] = [f.path for f in existing]
-                return plan
-            full_files = [f for f in existing if f.kind == FULL]
-            if len(existing) == 1 and full_files:
-                kind, content = FULL, record  # respect a mod that ships the full record
+            return {"writes": [], "remove": own}
+        if not files:
+            kind = FULL if vanilla is None else MERGE
+            content = record if vanilla is None else merge_diff(vanilla, record)
+            return {"writes": [(self._free_path(table, record, kind, own), content)] if content else [], "remove": []}
+        if len(files) == 1 and vanilla is not None and not merge_diff(vanilla, record):
+            return {"writes": [], "remove": own}
+
+        original = [read_json(p) for p in own]
+        bodies = copy.deepcopy(original)
+        before = self._replay(table, record_id, files, original)
+        added: dict = {}
+        for path, value in _changes(before, record) if before is not None else []:
+            i = self._file_for(files, bodies, path)
+            if i is None:
+                _set(added, path, value, True)
+            elif files[i].kind == FULL:
+                _set(bodies[i], path, value, False)
+            elif files[i].kind == MERGE:
+                shorter = copy.deepcopy(bodies[i])
+                _unset(shorter, path)
+                without = self._replay(table, record_id, files, [*bodies[:i], shorter, *bodies[i + 1:]])
+                now = _GONE if without is None else _get(without, path)
+                if now is value or (now is not _GONE and value is not _GONE and strictly_equal(now, value)):
+                    bodies[i] = shorter  # back to what it was without this file
+                else:
+                    _set(bodies[i], path, value, True)
             else:
-                kind, content = MERGE, diff
-        same_kind = [f for f in existing if f.kind == kind]
-        target = same_kind[-1].path if same_kind else self.table_dir(table) / self.default_filename(table, record, kind)
-        plan.update(write=target, kind=kind, content=content)
-        plan["remove"] = [f.path for f in existing if f.path != target]
+                pointer = "".join("/" + key.replace("~", "~0").replace("/", "~1") for key in path)
+                if bodies[i] and bodies[i][-1].get("path") == pointer and bodies[i][-1]["op"] in ("add", "replace"):
+                    bodies[i].pop()
+                bodies[i].append({"op": "remove", "path": pointer} if value is _GONE
+                                 else {"op": "add", "path": pointer, "value": copy.deepcopy(value)})
+        result = self._replay(table, record_id, files, bodies)
+        if result is not None and added:
+            result = merge_apply(result, added)
+        if result is None or not strictly_equal(result, record):
+            # Something the files can't express piece by piece: let the last one settle it.
+            bodies, added, last = copy.deepcopy(original), {}, files[-1]
+            if last.kind == FULL:
+                bodies[-1] = copy.deepcopy(record)
+            elif last.kind == PATCH:
+                bodies[-1].append({"op": "add", "path": "", "value": copy.deepcopy(record)})
+            else:
+                bodies[-1] = merge_diff(self._replay(table, record_id, files[:-1], original[:-1]), record, strictly_equal)
+        plan = {"writes": [], "remove": []}
+        for f, old, new in zip(files, original, bodies):
+            if strictly_equal(old, new):
+                continue
+            if f.kind == MERGE and not new:
+                plan["remove"].append(f.path)
+                continue
+            if f.kind == FULL:
+                self.schema.fill_optional(table, new)
+            plan["writes"].append((f.path, new))
+        if added:
+            plan["writes"].append((self._free_path(table, record, MERGE, []), added))
         return plan
 
     def apply_plan(self, table: str, plan: dict) -> None:
         for path in plan["remove"]:
             self._backup(path)
             path.unlink(missing_ok=True)
-        if plan["write"] is not None:
-            self._backup(plan["write"])
-            write_json(plan["write"], plan["content"])
+        for path, content in plan["writes"]:
+            self._backup(path)
+            write_json(path, content)
         self.invalidate(table)
 
     @property

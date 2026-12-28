@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .effect_guide import FIXED
 from .gamedata import check_records
-from .modstore import write_json
+from .modstore import FULL, read_json, write_json
 from .quest_guide import NUMBERS, SIDES
 from .schema import path_text, set_path
 
@@ -198,21 +198,27 @@ def plan(session, table: str, moves: dict[int, int]) -> ReidPlan:
             result.errors.append(f"{other} #{rid}: rejected by the modloader structs: {verdict}")
         result.touched.setdefault(other, set()).add(rid)
         if other == table and rid in moves:
-            sources = [f.path for f in session.mod.table(table).sources.get(rid, [])]
-            result.removes += sources
-            name = sources[0].name if sources else ""
-            if not name or name.endswith((".patch.json", ".merge.json")):
-                name = session.mod.default_filename(table, body, "full")
-            elif re.match(rf"{rid}(?!\d)", name):  # a name without the ID stays as it is
-                name = str(moves[rid]) + name[len(str(rid)):]
-            target = session.mod.table_dir(table) / name
-            if target in result.writes:
-                result.errors.append(f"Two records would be written to {name}")
-            result.writes[target] = body
+            sources = session.mod.table(table).sources.get(rid, [])
+            full = [f.path.name for f in sources if f.kind == FULL]
+            if len(full) > 1:
+                result.errors.append(f"{len(full)} files use ID {rid} ({', '.join(full)}). If they are different records, "
+                                     "change the ID inside one of the files first")
+                continue
+            step = session.mod.plan_save(table, rid, body)
+            contents = {f.path: read_json(f.path) for f in sources if f.path not in step["remove"]}
+            contents.update(step["writes"])
+            result.removes += [f.path for f in sources]
+            for path, content in contents.items():
+                name = path.name
+                if re.match(rf"{rid}(?!\d)", name):  # a name without the ID stays as it is
+                    name = str(moves[rid]) + name[len(str(rid)):]
+                target = path.with_name(name)
+                if target in result.writes:
+                    result.errors.append(f"Two records would be written to {name}")
+                result.writes[target] = content
         else:
             step = session.mod.plan_save(other, rid, body)
-            if step["write"] is not None:
-                result.writes[step["write"]] = step["content"]
+            result.writes.update(step["writes"])
             result.removes += step["remove"]
     result.removes = [p for p in result.removes if p not in result.writes]
     replaced = {f.path for t, rids in result.touched.items() for r in rids for f in session.mod.table(t).sources.get(r, [])}

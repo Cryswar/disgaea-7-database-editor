@@ -199,7 +199,15 @@ Mirrors `repack_database` in modloader-d7:
 | new record (Clone… / + New) | `<ID>_<ENUM>.json`, full record |
 | record edited back to vanilla, or "Remove from mod" | its file(s) are removed |
 
-One file per record is kept; stray extra files for the same record are removed.
+A mod can split a record over several files, for example gameplay changes in one `.merge.json` and a
+translation in another. Saving keeps that layout: each changed value goes into the last file that already
+sets it, and files that need no change are not touched. A value no file sets yet goes into a gameplay file
+if it is a gameplay value; translation-only files only receive text in their own language. A `.merge.json`
+is removed only when nothing is left in it. `.patch.json` files stay patches.
+
+If two full `.json` files use the same ID, the game only sees the last one in folder order. Saving changes
+that one and leaves the other alone; **Check mod** lists such pairs.
+
 Every file the editor overwrites or removes is first copied to
 `backups/<mod>/<session timestamp>/`. Before anything is written, each record is
 validated twice: against the generated schema and by `d7db-tool check`, which
@@ -207,6 +215,19 @@ deserializes it with the modloader's actual Rust structs. If anything fails,
 nothing is written.
 
 New IDs are checked against vanilla, this mod and every other installed mod.
+
+### Copying a list to other records
+
+Lists such as a character's Skills, Extra Skills and Learned Evilities, or an evility's effects, have three
+buttons below them:
+
+- **Copy** and **Paste**: paste into the same kind of list in any other record, either replacing it or adding
+  only what is missing.
+- **Copy to…**: copy the list to many records at once. For a character the other variants of its class are
+  ticked already; search to pick any other record. The preview shows what each record loses (−) and gains (+).
+
+"Add what is missing" goes by the skill or evility itself, so one the target already has keeps its own learn
+level. Copy to… is a single undo step, and nothing is written until Save all.
 
 ### Changing a record's ID
 

@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 from ..knowledge import FLAG_NAME, META_FIELDS, humanize, pattern_of
 from ..modstore import records_equal
 from ..schema import FieldType, get_path, path_text
+from .listcopy import ListCopier
 from .widgets import (
     Card,
     CmlEdit,
@@ -163,13 +164,32 @@ class ScalarBinding(Binding):
     def __init__(self, ctx, path, label, widget):
         super().__init__(ctx, path, label)
         self.widget = widget
-        widget.committed.connect(lambda value: ctx.commit(self.path, value, self.label))
+        widget.committed.connect(self._commit)
+
+    def _commit(self, value) -> None:
+        self.ctx.commit(self.path, value, self.label)
 
     def load(self, value, vanilla) -> None:
         if value is MISSING:
             return
         self.widget.set_value(value)
         self.mark(value, vanilla)
+
+
+class ChoiceBinding(ScalarBinding):
+    """A number stored as a float that picks one of a few named options."""
+
+    def __init__(self, ctx, path, label, options: dict[int, str]):
+        super().__init__(ctx, path, label, EnumCombo(options))
+
+    def load(self, value, vanilla) -> None:
+        if value is MISSING:
+            return
+        self.widget.set_value(int(value) if float(value).is_integer() else value)
+        self.mark(value, vanilla)
+
+    def _commit(self, value) -> None:
+        self.ctx.commit(self.path, float(value), self.label)
 
 
 class CmlBinding(Binding):
@@ -321,6 +341,7 @@ class ListBinding(Binding):
         self.item_spec = dict(spec.get("item", {}))
         self.fixed = t.kind == "array"
         self.labels = ctx.knowledge.labels(spec["labels"]) if spec.get("labels") else []
+        self.choices: list[dict[int, str] | None] = []  # entries shown as a dropdown
         self.wide = bool(self.item_spec.get("ref"))
         self.widget = QWidget()
         self.layout = QVBoxLayout(self.widget)
@@ -347,10 +368,10 @@ class ListBinding(Binding):
             self.layout.addLayout(bar)
         self.unit = spec.get("unit")
 
-    def set_labels(self, labels: list[str]) -> None:
-        """Change per-entry captions (rebuilds the entry widgets when they differ)."""
-        if labels != self.labels:
-            self.labels = labels
+    def set_labels(self, labels: list[str], choices: list[dict[int, str] | None] = ()) -> None:
+        """Change per-entry captions and dropdown options (rebuilds the widgets when they differ)."""
+        if labels != self.labels or list(choices) != self.choices:
+            self.labels, self.choices = labels, list(choices)
             if self.items:
                 self._rebuild(len(self.items))
 
@@ -372,7 +393,11 @@ class ListBinding(Binding):
         for index in range(length):
             ipath = self.path + (index,)
             item_label = self.labels[index] if index < len(self.labels) else f"[{index}]"
-            child = build(self.ctx, self.t.item, ipath, self.item_spec, self.struct_key, f"{self.label} {item_label}", None)
+            options = self.choices[index] if index < len(self.choices) else None
+            if options:
+                child = ChoiceBinding(self.ctx, ipath, f"{self.label} {item_label}", options)
+            else:
+                child = build(self.ctx, self.t.item, ipath, self.item_spec, self.struct_key, f"{self.label} {item_label}", None)
             self.items.append(child)
             cell = QWidget()
             cell_layout = QVBoxLayout(cell) if not self.wide else QHBoxLayout(cell)
@@ -460,6 +485,7 @@ class StructListBinding(Binding):
             bar.addWidget(add)
             bar.addWidget(self.count)
             bar.addStretch(1)
+            self.copier = ListCopier(self, bar)
             self.layout.addLayout(bar)
 
     def _rebuild(self, length: int) -> None:

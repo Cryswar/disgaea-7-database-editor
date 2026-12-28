@@ -37,6 +37,7 @@ editor/ui/dialogs.py
 editor/ui/editor_panel.py
 editor/ui/effects.py
 editor/ui/form.py
+editor/ui/listcopy.py
 editor/ui/main_window.py
 editor/ui/map_canvas.py
 editor/ui/map_dialogs.py

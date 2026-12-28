@@ -307,6 +307,8 @@ class Session(QObject):
                     text = self.cml(value[0])
                 elif isinstance(value, str):
                     text = value
+            if table == "gameeffect_effect":
+                text = self._effect_template(record, text)
             text = clean_label(text)
             if not text:
                 continue
@@ -323,6 +325,15 @@ class Session(QObject):
         if enum:
             return self.short_enum(table, enum)
         return fallback
+
+    def _effect_template(self, record: dict, text: str) -> str:
+        """Effect text with its typeArg slot named: "<value 2><value 1>" -> "[Stat] +<value 1>"."""
+        kind = self.knowledge.effect_section("arg_types").get(record.get("argType"), {}).get("name")
+        if kind:
+            text = text.replace("<value 2>", f"[{kind}] ")
+        if self.knowledge.effect_note(record.get("ID")).get("adds"):
+            text = text.replace("<value 1>", "+<value 1>")
+        return text
 
     def short_enum(self, table: str, enum: str) -> str:
         """CONDITION_LEVEL_COMP_LOWER -> 'Level Comp Lower' (table-wide prefix dropped)."""
@@ -633,8 +644,7 @@ class Session(QObject):
                 plan = self.mod.plan_save(table, rid, state.working)
                 self.mod.apply_plan(table, plan)
                 report.removed.extend(str(p) for p in plan["remove"])
-                if plan["write"] is not None:
-                    report.saved.append((table, rid, str(plan["write"])))
+                report.saved.extend((table, rid, str(path)) for path, _content in plan["writes"])
             self._refresh_table(table, rids)
         if self._pending_migration is not None and not any(
                 (s := self.state(t, r)) is not None and s.dirty for t, r in self._pending_migration):
@@ -713,6 +723,11 @@ class Session(QObject):
             for rid, files in mod_table.sources.items():
                 if len(files) > 1:
                     names = ", ".join(f.path.name for f in files)
+                    full = [f.path.name for f in files if f.kind == FULL]
+                    if len(full) > 1:
+                        out.append(("warning", table, rid, f"{len(full)} files use this ID ({', '.join(full)}); the game only sees {full[-1]}. "
+                                                           "If they are different records, give one another ID in its file"))
+                        continue
                     out.append(("warning", table, rid, f"{len(files)} files change this record ({names}); they apply in folder order"))
             rids = list(mod_table.effective)
             records = [mod_table.effective[r] for r in rids]
