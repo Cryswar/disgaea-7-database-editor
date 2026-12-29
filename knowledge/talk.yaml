@@ -1,0 +1,453 @@
+# What every talk command does (table `talk`, field `commands`).
+# Read from the game's own talkcommand.lua and CTalkTask::demoStep, checked against every vanilla talk.
+#
+# commands: <command id>:
+#   name     shown in the script list and the command picker
+#   group    section of the "Insert" menu
+#   help     one or two sentences for the command editor
+#   text     lines (spoken text) / choices (prompt + answers) / script (module + function)
+#   args     the numbers the game reads. Numbers left out here are ignored by the game.
+#            at = position in numArg, name, help, unit, default (for new commands)
+#            choices {value: text} | list (speakers, slots: knowledge/talk_names.json) | ref (table)
+#            hide = value that is not worth mentioning in the summary (default 0)
+#   summary  one-line text; {n} is number n in words, [..{n}..] disappears while n has its `hide` value
+
+groups: [Dialogue, Flow, Portraits, Screen, Background, Music and sound, Mood effects, Scripts, Skits]
+
+# Flags with a special job in talks (others are named by the gameflag table).
+flags:
+  3: the player may skip
+  4: the player may use auto-play
+  8: start the duel afterwards
+  9: recruit after the duel
+
+shared:
+  slot: &slot {at: 0, name: Portrait slot, list: slots, default: 50, help: "Which on-screen portrait. 50 and up are named slots, one per character, so scenes don't clash; 0-15 are plain slots."}
+  bust: &bust {at: 1, name: Portrait, ref: bu, default: 1, help: "Character and expression (Bu table)."}
+  frames: &frames {name: Duration, unit: frames, help: "60 frames = 1 second."}
+  places: &places {0: far left, 1: left, 2: center, 3: right, 4: far right, 10: "far left, behind", 11: "left, behind", 12: "center, behind", 13: "right, behind", 14: "far right, behind"}
+  sides_in: &sides_in {0: fades in, 1: slides in from the right, 2: slides in from the left, 3: slides in from above, 4: slides in from below}
+  sides_out: &sides_out {0: fades out, 1: slides out to the right, 2: slides out to the left, 3: slides out upward, 4: slides out downward}
+  flip: &flip {at: 4, name: Facing, choices: {0: as drawn, 1: mirrored}, default: 0}
+  tint: &tint {at: 5, name: Look, choices: {0: normal, 1: dark, 2: see-through, 3: silhouette, 4: "see-through, dark", 5: slightly dimmed}, default: 0}
+  window: &window {0: normal, 1: shout, 2: thought, 3: tutorial, 4: "normal, no name plate"}
+
+commands:
+  1: {name: Start, group: Flow, help: "Marks the beginning. Does nothing itself; every vanilla talk starts with it.", summary: "Beginning of the talk"}
+  2:
+    name: Dialogue
+    group: Dialogue
+    text: lines
+    help: "Shows text in a talk window and waits for the player to press a button."
+    args:
+      - {at: 1, name: Speaker, list: speakers, default: 10, help: "Whose name and face the window shows. A generic class shows that unit's own name."}
+      - {at: 0, name: Window, choices: *window, default: 0}
+      - {at: 2, name: Afterwards, choices: {0: wait for the player, 1: go on at once}, default: 0}
+  3: {name: End, group: Flow, help: "Ends the talk. Commands after it never run.", summary: "End of the talk"}
+  4:
+    name: Choice
+    group: Dialogue
+    text: choices
+    help: "Shows a question with answers. An answer can go to another talk; without one the script simply continues below."
+    args:
+      - {at: 0, name: Popup option, default: 1, hide: 1, help: "1 in every vanilla talk; leave it."}
+      - {at: 1, name: Unknown, default: 2, hide: 2, help: "2 in nearly every vanilla talk, 0 in a few. No visible effect known."}
+  5:
+    name: Close window
+    group: Dialogue
+    help: "Closes a talk window. Close it before the same kind opens for another speaker."
+    args:
+      - {at: 0, name: Window, choices: {-1: all windows, 0: normal, 1: shout, 2: thought, 3: tutorial, 4: "normal, no name plate"}, default: 0, hide: null}
+    summary: "Close the {0} window"
+  6: &script
+    name: Run script
+    group: Scripts
+    text: script
+    help: "Calls a function in the game's Lua scripts and waits until it is done. What the numbers mean depends on the function."
+    args:
+      - {at: 0, name: Number 1}
+      - {at: 1, name: Number 2}
+      - {at: 2, name: Number 3}
+      - {at: 3, name: Number 4}
+      - {at: 4, name: Number 5}
+  7: {<<: *script, name: Run script (don't wait), help: "Like Run script, but the talk goes on while the function runs."}
+  8: {<<: *script, name: Run script (even when skipping), help: "Like Run script, but it also runs when the player skips the scene. For things that must always happen, such as giving an item."}
+  9: {<<: *script, name: Run script (stops skipping), help: "Like Run script, but a skip ends here."}
+  10:
+    name: Go to talk
+    group: Flow
+    help: "Leaves this talk and starts another one. Usually has flag conditions, so several in a row pick the first one that fits."
+    args:
+      - {at: 0, name: Next talk, ref: talk, default: 0, hide: null}
+    summary: "Go to talk {0}"
+  11: {name: Skit start (built in), group: Skits, help: "Opens the skit screen. Not used in vanilla.", summary: "Open the skit screen"}
+  12: {name: Skit end (built in), group: Skits, help: "Closes the skit screen. Not used in vanilla.", summary: "Close the skit screen"}
+  13: {name: Wait for commands, group: Flow, help: "Waits until everything still running (portraits moving, fades...) has finished.", summary: "Wait until running effects finish"}
+  14: {name: Skip stops here, group: Flow, help: "When the player skips the scene, skipping ends at this point. Not used in vanilla.", summary: "Skipping ends here"}
+
+  101: &bu_in
+    name: Show portrait
+    group: Portraits
+    help: "Brings a character on screen and waits until they are in place (24 frames)."
+    args:
+      - *slot
+      - *bust
+      - {at: 2, name: Position, choices: *places, default: 2, hide: null}
+      - {at: 3, name: Entrance, choices: *sides_in, default: 0, hide: null}
+      - *flip
+      - *tint
+    summary: "{1} {3}, stands {2}[, {4}][, {5}]"
+  102: {<<: *bu_in, name: Show portrait (don't wait), help: "Like Show portrait, but the next command starts at once."}
+  103:
+    name: Change expression
+    group: Portraits
+    help: "Swaps the picture in a slot, usually to another expression of the same character."
+    args: [*slot, *bust]
+    summary: "{0} changes to {1}"
+  104: &bu_out
+    name: Remove portrait
+    group: Portraits
+    help: "Takes a character off screen and waits until they are gone."
+    args:
+      - *slot
+      - {at: 1, name: Exit, choices: *sides_out, default: 0, hide: null}
+      - {<<: *frames, at: 2, default: 0, help: "0 = the usual 18 frames. 60 frames = 1 second."}
+    summary: "{0} {1}[ over {2}]"
+  105: {<<: *bu_out, name: Remove portrait (don't wait), help: "Like Remove portrait, but the next command starts at once."}
+  106: &bu_move
+    name: Move portrait by
+    group: Portraits
+    help: "Shifts a portrait from where it is."
+    args:
+      - *slot
+      - {at: 1, name: Sideways, unit: "‰ of the screen", help: "Positive = right."}
+      - {at: 2, name: Up / down, unit: "‰ of the screen", help: "Positive = down."}
+      - {<<: *frames, at: 3, default: 24}
+    summary: "{0} moves by {1} sideways, {2} vertically over {3}"
+  107: {<<: *bu_move, name: Move portrait by (don't wait)}
+  108:
+    name: Move portrait to
+    group: Portraits
+    help: "Moves a portrait to one of the standing positions."
+    args:
+      - *slot
+      - {at: 1, name: Position, choices: *places, default: 2, hide: null}
+      - {<<: *frames, at: 2, default: 24}
+      - {at: 3, name: Then, choices: {0: wait until there, 1: go on at once}, default: 0}
+    summary: "{0} moves to {1}[ over {2}]"
+  109:
+    name: Highlight speaker
+    group: Portraits
+    help: "Brightens the portrait of whoever talks next. Used together with Dim all portraits."
+    args:
+      - *slot
+      - {at: 1, name: Also slot, list: slots, none: nobody else, default: -1, hide: -1}
+      - {at: 2, name: Also slot, list: slots, none: nobody else, default: -1, hide: -1}
+      - {at: 3, name: Also slot, list: slots, none: nobody else, default: -1, hide: -1}
+      - {at: 4, name: Also slot, list: slots, none: nobody else, default: -1, hide: -1}
+      - {at: 5, name: Brightness, choices: {0: full, 1: slightly dimmed}, default: 0}
+    summary: "Highlight {0}[ and {1}][ and {2}][ and {3}][ and {4}][ ({5})]"
+  110: {name: Dim all portraits, group: Portraits, help: "Darkens every portrait, so the next speaker can be highlighted.", summary: "Dim all portraits"}
+  111:
+    name: Emotion bubble
+    group: Portraits
+    help: "Shows a small comic symbol next to a portrait."
+    args:
+      - *slot
+      - {at: 1, name: Symbol, choices: {0: "!", 1: "! (other)", 2: "?", 3: chatter, 4: anger mark, 5: sweat drop, 6: sparkles, 7: scribble, 8: "!?", 9: heart, 10: idea, 11: "..."}, default: 0, hide: null}
+      - {at: 2, name: Look, choices: {0: normal, 1: dark}, default: 0}
+    summary: "{0}: {1}[ ({2})]"
+  112: {name: Flip portrait, group: Portraits, help: "Mirrors a portrait so it faces the other way.", args: [*slot], summary: "{0} turns around"}
+  113: {name: Delete portrait, group: Portraits, help: "Removes a portrait instantly.", args: [*slot], summary: "Remove {0} instantly"}
+  114: {name: Delete all portraits, group: Portraits, help: "Removes every portrait instantly and frees all slots.", summary: "Remove all portraits instantly"}
+  115:
+    name: Shake portrait
+    group: Portraits
+    args:
+      - *slot
+      - {at: 1, name: Sideways, unit: "‰ of the screen", default: 10}
+      - {at: 2, name: Up / down, unit: "‰ of the screen"}
+      - {at: 3, name: Style, choices: {1: regular, 2: "regular, dying down", 3: random, 4: "random, dying down"}, default: 2, hide: null}
+      - {<<: *frames, at: 4, name: One swing, default: 2}
+      - {<<: *frames, at: 5, default: 20}
+    help: "Shakes one portrait."
+    summary: "{0} shakes for {5} ({3})"
+  116:
+    name: Tint portrait
+    group: Portraits
+    help: "Colors a portrait. 255 everywhere = normal; opacity 0 = invisible."
+    args:
+      - *slot
+      - {at: 1, name: Red, default: 255, color: true}
+      - {at: 2, name: Green, default: 255, color: true}
+      - {at: 3, name: Blue, default: 255, color: true}
+      - {at: 4, name: Opacity, default: 255, color: true, help: "0 = invisible, 255 = solid."}
+      - {<<: *frames, at: 5}
+    summary: "{0} turns {rgb1}, opacity {4}[ over {5}]"
+  117: {name: Reset portrait slots, group: Portraits, help: "Frees all named slots. Scenes with portraits run this once at the start.", summary: "Reset portrait slots"}
+  150: {name: Show scene frame, group: Screen, help: "Opens the frame (bars) used for portrait scenes. Goes near the start of a scene.", summary: "Open the scene frame"}
+  151: {name: Hide scene frame, group: Screen, help: "Closes the frame opened by Show scene frame.", summary: "Close the scene frame"}
+
+  201:
+    name: Flag on
+    group: Flow
+    help: "Turns a game flag on. Flags are how the game remembers that something happened. Also runs when the scene is skipped."
+    args: [{at: 0, name: Flag, ref: gameflag, default: 0, hide: null}]
+    summary: "Turn on {0}"
+  202:
+    name: Flag off
+    group: Flow
+    help: "Turns a game flag off. Also runs when the scene is skipped."
+    args: [{at: 0, name: Flag, ref: gameflag, default: 0, hide: null}]
+    summary: "Turn off {0}"
+  203: {name: Pause, group: Flow, help: "Waits a moment.", args: [{<<: *frames, at: 0, default: 20, hide: null}], summary: "Wait {0}"}
+
+  301: {name: Fade in, group: Screen, help: "Brings the picture back from black.", args: [{<<: *frames, at: 0, default: 36, hide: null}], summary: "Fade in over {0}"}
+  302: {name: Fade out, group: Screen, help: "Fades the screen to black.", args: [{<<: *frames, at: 0, default: 24, hide: null}], summary: "Fade to black over {0}"}
+  303:
+    name: Fade to color
+    group: Screen
+    help: "Covers the screen with a color. Opacity 0 clears it again."
+    args:
+      - {at: 0, name: Red, default: 255, color: true}
+      - {at: 1, name: Green, default: 255, color: true}
+      - {at: 2, name: Blue, default: 255, color: true}
+      - {at: 3, name: Opacity, default: 255, color: true, help: "0 = clear, 255 = fully covered."}
+      - {<<: *frames, at: 4, default: 24}
+      - {at: 5, name: Then, choices: {0: wait until done, 1: go on at once}, default: 0}
+    summary: "Cover the screen with {rgb0}, opacity {3}[, over {4}]"
+  304: {name: Wait for fade, group: Screen, help: "Waits until a running fade is done.", summary: "Wait for the fade"}
+  305:
+    name: Flash
+    group: Screen
+    help: "Flashes the whole screen in a color."
+    args:
+      - {at: 0, name: Red, default: 255, color: true}
+      - {at: 1, name: Green, default: 255, color: true}
+      - {at: 2, name: Blue, default: 255, color: true}
+      - {<<: *frames, at: 3, name: Build-up}
+      - {<<: *frames, at: 4, name: Fade-out, default: 10}
+    summary: "Flash {rgb0}[, building up over {3}][, fading over {4}]"
+  306:
+    name: Shake screen
+    group: Screen
+    help: "Shakes the picture. Number of shakes 0 stops a running shake."
+    args:
+      - {at: 0, name: Sideways, unit: "‰", help: "‰ of the screen (or hundredths of a unit for the 3D map)."}
+      - {at: 1, name: Up / down, unit: "‰", default: 10}
+      - {at: 2, name: Number of shakes, default: 4, help: "0 = stop shaking. Negative = keep shaking until stopped."}
+      - {<<: *frames, at: 3, name: One swing, default: 6}
+      - {at: 4, name: What shakes, choices: {0: the scene, 1: the 3D map}, default: 0}
+      - {at: 5, name: Strength, choices: {0: constant, 1: dies down}, default: 1}
+    summary: "Shake [{4}, ]{2}x"
+
+  401:
+    name: Load background
+    group: Background
+    help: "Loads a picture into a background layer. Higher layers are in front."
+    args:
+      - {at: 0, name: Layer}
+      - {at: 1, name: Picture, ref: texture, special: {-1: plain white, -2: plain black}, default: -2, hide: null}
+    summary: "Background[ (layer {0})]: {1}"
+  402:
+    name: Show / hide background
+    group: Background
+    args:
+      - {at: 0, name: Layer}
+      - {at: 1, name: Background, choices: {0: hide, 1: show}, default: 1, hide: null}
+    help: "Shows or hides a background layer."
+    summary: "Background[ (layer {0})]: {1}"
+  403:
+    name: Tint background
+    group: Background
+    help: "Colors a background layer. 255 everywhere = normal, 128 = darkened."
+    args:
+      - {at: 0, name: Layer}
+      - {at: 1, name: Red, default: 255, color: true}
+      - {at: 2, name: Green, default: 255, color: true}
+      - {at: 3, name: Blue, default: 255, color: true}
+      - {at: 4, name: Opacity, default: 255, color: true}
+      - {<<: *frames, at: 5}
+    summary: "Background[ (layer {0})] tint {rgb1}[, over {5}]"
+
+  501:
+    name: Play music
+    group: Music and sound
+    args:
+      - {at: 0, name: Music, ref: bgm, default: 1, hide: null}
+      - {at: 1, name: Volume, unit: "%", default: 100, hide: 100, help: "0 also means 100."}
+      - {<<: *frames, at: 2, name: Start at}
+      - {<<: *frames, at: 3, name: Old music fades out}
+      - {<<: *frames, at: 4, name: New music fades in}
+    help: "Starts a music track."
+    summary: "Music: {0}[, volume {1}]"
+  502:
+    name: Music volume
+    group: Music and sound
+    help: "Changes the volume of the current music. 0% fades it out."
+    args:
+      - {at: 0, name: Volume, unit: "%", hide: null}
+      - {<<: *frames, at: 1, default: 24}
+    summary: "Music volume to {0}[ over {1}]"
+  503: {name: Stop music, group: Music and sound, help: "Stops the music.", summary: "Stop the music"}
+  511:
+    name: Play sound
+    group: Music and sound
+    help: "Plays a sound effect."
+    args:
+      - {at: 0, name: Sound, ref: se, default: 0, hide: null}
+      - {at: 1, name: Volume, unit: "%", default: 100, hide: [0, 100], help: "0 also means 100; more than 100 has no effect."}
+      - {at: 2, name: Pitch, unit: "%", default: 100, hide: [0, 100], help: "0 also means 100. Lower = deeper."}
+    summary: "Sound: {0}[, volume {1}][, pitch {2}]"
+  512: {name: Play sound (loop), group: Music and sound, help: "Plays a sound effect at full volume; meant for the looping ones.", args: [{at: 0, name: Sound, ref: se, hide: null}], summary: "Looping sound: {0}"}
+  513: {name: Stop sounds, group: Music and sound, help: "Stops every sound effect.", summary: "Stop all sound effects"}
+  514: {name: Wait for sound, group: Music and sound, help: "Waits until the last sound effect is over.", summary: "Wait for the sound effect"}
+  521:
+    name: Voice line
+    group: Music and sound
+    help: "Plays the recorded voice for the dialogue that follows. The number is a row of the game's msg table (one recording each, Japanese and English)."
+    args: [{at: 5, name: Voice line, id: true, hide: null}]
+    summary: "Voice line {5}"
+  522: {name: Wait for voice, group: Music and sound, help: "Waits until the voice line is over.", summary: "Wait for the voice line"}
+  523: {name: Stop voice, group: Music and sound, help: "Cuts the voice line off.", summary: "Stop the voice line"}
+
+  601: {name: Old photo look on, group: Mood effects, help: "Brown (sepia) picture, used for flashbacks.", summary: "Old photo look on"}
+  602: {name: Old photo look off, group: Mood effects, help: "Ends the brown (sepia) picture.", summary: "Old photo look off"}
+  603:
+    name: Blur on
+    group: Mood effects
+    help: "Blurs the picture for a moment. Not used in vanilla."
+    args:
+      - {at: 0, name: Strength, choices: {1: short, 2: long}, default: 1, hide: null}
+      - {at: 1, name: Center, choices: *places, default: 2, hide: null}
+    summary: "Blur ({0}), {1}"
+  604: {name: Blur off, group: Mood effects, help: "Ends the blur.", summary: "Blur off"}
+  605: {name: Inverted colors on, group: Mood effects, help: "Shows the picture like a film negative. Not used in vanilla.", summary: "Inverted colors on"}
+  606: {name: Inverted colors off, group: Mood effects, help: "Ends the inverted colors.", summary: "Inverted colors off"}
+  607: {name: Popup (does nothing), group: Mood effects, help: "The game's script for this command is empty.", summary: "Popup (does nothing)"}
+
+  701:
+    name: Skit portrait in
+    group: Skits
+    help: "Skit commands exist in the game, but no vanilla talk uses them."
+    args:
+      - *slot
+      - *bust
+      - {at: 2, name: Position, choices: {0: far left, 1: left, 2: center, 3: right, 4: far right}, default: 2, hide: null}
+      - *flip
+    summary: "Skit: {1}, {2}"
+  702: &skit_out
+    name: Skit portrait out
+    group: Skits
+    help: "Fades a skit portrait out."
+    args: [*slot, {<<: *frames, at: 1}]
+    summary: "Skit: {0} leaves"
+  703: {<<: *skit_out, name: Skit portrait out (don't wait)}
+  704: {name: Skit talk mark, group: Skits, help: "Marks who is talking.", args: [{at: 0, name: Portrait slot, list: slots, none: nobody, default: 50, hide: null}], summary: "Skit: {0} talks"}
+  705:
+    name: Skit emotion
+    group: Skits
+    help: "Comic symbol over a skit portrait."
+    args:
+      - *slot
+      - {at: 1, name: Symbol, choices: {0: "!", 1: "! (other)", 2: "?", 3: chatter, 4: anger mark, 5: sweat drop, 6: sparkles, 7: scribble, 8: "!?", 9: heart, 10: idea, 11: "..."}, default: 0, hide: null}
+      - {at: 2, name: Look, choices: {0: normal, 1: dark}, default: 0}
+    summary: "Skit: {0} {1}"
+  706:
+    name: Skit spin
+    group: Skits
+    help: "Spins a skit portrait once."
+    args:
+      - *slot
+      - {at: 1, name: Direction, choices: {1: one way, 2: the other way}, default: 1, hide: null}
+      - {<<: *frames, at: 2, default: 24}
+    summary: "Skit: {0} spins"
+  707: &skit_scale
+    name: Skit size
+    group: Skits
+    help: "Resizes a skit portrait."
+    args: [*slot, {at: 1, name: Size, unit: "%", default: 100, hide: null}, {<<: *frames, at: 2, default: 24}]
+    summary: "Skit: {0} resizes to {1}"
+  708: {<<: *skit_scale, name: Skit size (don't wait)}
+  709:
+    name: Skit shake
+    group: Skits
+    help: "Shakes a skit portrait."
+    args:
+      - *slot
+      - {at: 1, name: Direction, choices: {0: none, 1: up and down, 2: sideways}, default: 1, hide: null}
+      - {at: 2, name: Setting}
+    summary: "Skit: {0} shakes {1}"
+  710:
+    name: Skit move
+    group: Skits
+    help: "Moves a skit portrait to a screen position."
+    args: [*slot, {at: 1, name: Position, unit: pixels, hide: null}, {<<: *frames, at: 2, default: 24}]
+    summary: "Skit: {0} moves to {1}"
+  711:
+    name: Skit move (%)
+    group: Skits
+    help: "Moves a skit portrait to a position in percent of the screen width."
+    args: [*slot, {at: 1, name: Position, unit: "%", default: 50, hide: null}, {<<: *frames, at: 2, default: 24}]
+    summary: "Skit: {0} moves to {1}"
+  712: {name: Skit flip, group: Skits, help: "Mirrors a skit portrait.", args: [*slot], summary: "Skit: {0} turns around"}
+
+# Lua functions "Run script" calls: "module.function" ("" module = the talk scripts themselves).
+# args names Number 1, 2...; choices/ref/list work like above. * = any text.
+scripts:
+  talkCommon.playTownVoice: {text: Greeting voice of the character you talk to}
+  talkCommon.playVoiceFacilityVisit: {text: Shopkeeper's greeting voice}
+  talkCommon.playVoiceFacilityVisit_Status: {text: Shopkeeper's greeting voice (status)}
+  talkCommon.playVoiceFacilityPreparation: {text: Shopkeeper's "not open yet" voice}
+  talkCommon.playVoiceFacilityPreparation_Status: {text: Shopkeeper's "not open yet" voice (status)}
+  talkCommon.playVoiceFacilityClosed: {text: Shopkeeper's "closed" voice}
+  talkCommon.callSingleQuest: {text: Open this character's quest}
+  talkCommon.addItem: {text: Give the player an item, args: [{name: Item, ref: item}]}
+  talkCommon.addItemCustom: {text: Give the player an item preset, args: [{name: Item preset, ref: itemcustom}]}
+  talkEvent.RandomTalk_LB: {text: Pick a random Lucky Board talk, args: [{name: From}, {name: To}]}
+  .BattleStartEffectStart: {text: Battle start effect (blur and sound), args: [{name: Version}]}
+  .BattleStartEffectDelete: {text: End the battle start effect}
+  .callFadeOutCheck: {text: Checkerboard wipe out, args: [{name: Direction, choices: {0: from the left, 1: from the right}}]}
+  .callFadeInCheck: {text: Checkerboard wipe in, args: [{name: Direction, choices: {0: from the left, 1: from the right}}]}
+  .callDeleteFadeCheck: {text: Remove the checkerboard wipe}
+  .callFadeOutIris: {text: Circle wipe out, args: [{name: Shape, choices: {0: circle, 1: Prinny}}]}
+  .callFadeInIris: {text: Circle wipe in, args: [{name: Shape, choices: {0: circle, 1: Prinny}}]}
+  .callIrisSetFadeOut: {text: Start with the circle wipe closed, args: [{name: Shape, choices: {0: circle, 1: Prinny}}]}
+  .callDeleteFadeIris: {text: Remove the circle wipe}
+  .callJingiCutInSet: {text: Show a Hell Mode cut-in, args: [{name: Cut-in}]}
+  .callJingiCutInDelete: {text: Remove the Hell Mode cut-in}
+  .callAvantTitle_Init: {text: Prepare the episode title, args: [{name: Episode}]}
+  .callAvantTitle_Start: {text: Play the episode title, args: [{name: Episode}]}
+  .callAvantTitle_Delete: {text: Remove the episode title}
+  .callCreateAura: {text: Aura around a portrait, args: [{name: Portrait slot, list: slots}]}
+  .callDeleteAura: {text: Remove the aura}
+  .callCreateNoise: {text: TV noise over the screen}
+  .callDeleteNoise: {text: Remove the TV noise}
+  .callCreateWhiteHoleFade: {text: White hole effect}
+  .callDeleteWhiteHoleFade: {text: Remove the white hole effect}
+  .callCreateDivineSword: {text: Sacred sword effect}
+  .callDeleteDivineSword: {text: Remove the sacred sword effect}
+  .callCreateSoarParticle: {text: Rising particles}
+  .callDeleteSoarParticle: {text: Remove the rising particles}
+  .CameraMove_Announce_Start: {text: Camera flies to a new facility}
+  .CameraMove_Announce_End: {text: Camera flies back}
+  .CameraTo*: {text: Point the camera at something in the base}
+  .event*_NexttimePrev_*: {text: Next-episode preview, one step of it}
+  .event1512_*: {text: Staff roll}
+  itemWorldCommon.isMoney: {text: Check whether the player can pay, args: [{name: Amount (or tier 1-4)}]}
+  itemWorldCommon.endMoneyWindow: {text: Close the HL window}
+  itemWorldCommon.addItemCustom: {text: Give the player an item preset, args: [{name: Item preset, ref: itemcustom}]}
+  itemWorldCommon.callSetRoute: {text: Set the Item World route, args: [{name: Route}]}
+  itemWorldCommon.setMoneyPrize: {text: Set the HL prize, args: [{name: Tier}]}
+  itemWorldCommon.returnMoneyPrize: {text: Pay out the HL prize}
+  itemWorldCommon.callCheatFunction1: {text: Change the gatekeeper count and charge HL, args: [{name: Amount}, {name: HL}]}
+  itemWorldCommon.callCheatFunction2: {text: More enemies for HL, args: [{name: Amount}, {name: HL}]}
+  itemWorldCommon.callCheatFunction3: {text: Fewer enemies for HL, args: [{name: Amount}, {name: HL}]}
+  itemWorldCommon.callCheatFunction4: {text: More treasure chests for HL, args: [{name: Amount}, {name: HL}]}
+  itemWorldCommon.callCheatFunction5: {text: More Innocents for HL, args: [{name: Amount}, {name: HL}]}
+  itemWorldCommon.callCheatFunction6: {text: More Lucky Boards for HL, args: [{name: Amount}, {name: HL}]}
+  itemWorldCommon.callReturnTown: {text: Return to the base}
+  itemWorldCommon.callNextStage: {text: Go to the next floor}
+  itemWorldCommon.callReturnStage: {text: Go back to the stage}
+  itemWorldCommon.presentDale: {text: Give three free items}
+  itemWorldCommon.omikuji: {text: Draw a fortune}

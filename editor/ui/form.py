@@ -641,12 +641,12 @@ class CompactRowBinding(Binding):
 # -- builder ---------------------------------------------------------------------
 SPECIAL_BUILDERS: dict = {}
 NEW_ENTRIES: dict = {}  # special widget kind -> fn(ctx) making the entry "+ Add entry" adds
-SCALAR_BUILDERS = ("actmap", "quest_type", "quest_reward_type")  # special widgets for plain numbers
+SCALAR_BUILDERS = ("actmap", "quest_type", "quest_reward_type", "talk_script")  # special widgets of single fields
 
 
 def build_special(ctx, kind: str, path: tuple, struct_key: str, label: str) -> Binding:
     if kind not in SPECIAL_BUILDERS:
-        from . import actmap, effects, quests  # noqa: F401  (register builders)
+        from . import actmap, effects, quests, talk  # noqa: F401  (register builders)
     return SPECIAL_BUILDERS[kind](ctx, path, struct_key, label)
 
 

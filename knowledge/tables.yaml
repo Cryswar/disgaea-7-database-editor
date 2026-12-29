@@ -351,6 +351,33 @@ tables:
       defeatList.condition.key: {enum: stage_defeat, label: Defeat}
       defeatList.logic: {enum: logic}
 
+  talk:
+    title: Talks & Cutscenes
+    sections:
+      - title: Script
+        fields: [commands]
+      - title: Name and conditions
+        fields: [enumName, condOnFlag, condOffFlag]
+    fields:
+      commands: {widget: talk_script}
+      enumName: {label: Enum Name, help: "The name the game's scripts use for this talk. Keep it for vanilla talks."}
+      condOnFlag: {item: {ref: gameflag}, label: Only Starts While On, help: "Every one of these flags has to be on, or the talk does not start."}
+      condOffFlag: {item: {ref: gameflag}, label: Only Starts While Off, help: "Every one of these flags has to be off, or the talk does not start."}
+
+  demo:
+    title: Cutscene Triggers
+    columns: [fileName, nextDemoId]
+    sections:
+      - title: Cutscene
+        fields: [enumName, comment, fileName, entryName, nextDemoId, condOnFlag, condOffFlag, isCheck, isNotAdvanceSkip]
+    fields:
+      comment: {label: Developer Note}
+      fileName: {label: Script, help: "Lua file in data/script that runs. For nearly every row it does one thing: start a talk, which holds the actual scene (see Used by on that talk)."}
+      entryName: {label: Function, help: "Function inside the script; empty = main."}
+      nextDemoId: {ref: demo, label: Then Play}
+      condOnFlag: {item: {ref: gameflag}, label: Only Plays While On}
+      condOffFlag: {item: {ref: gameflag}, label: Only Plays While Off}
+
   placement_battle:
     title: Battle Placements
     label: ["@characterId", enumName]

@@ -62,7 +62,7 @@ class RecordListModel(QAbstractTableModel):
             if not self.session.schema.enum_field(table):
                 self.columns = [c for c in self.columns if c[0] != "#enum"]
             names = {f.name for f in self.session.schema.fields(table)}
-            self.has_desc = bool(names & {"help", "helpText", "description"})
+            self.has_desc = table == "talk" or bool(names & {"help", "helpText", "description"})
         else:
             self.ids, self.columns = [], []
             self.has_desc = False
@@ -157,7 +157,7 @@ class RecordListModel(QAbstractTableModel):
             if self.has_desc:
                 desc = self.session.description(self.table, rid)
                 if desc:
-                    tip += "\n\n" + desc
+                    tip += "\n\n" + (desc if len(desc) <= 700 else desc[:700] + "…")
             return tip
         return None
 

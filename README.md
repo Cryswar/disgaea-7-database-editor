@@ -54,6 +54,13 @@ files, which takes a few seconds. The editor itself ships no game data.
   settings of any of them. The picker also searches descriptions, so typing "warp" finds
   the right effect. "Show all fields" shows the raw fields; settings that do not fit the
   simple form always show them.
+- **Talk editor** (Talks & Cutscenes): a cutscene or conversation reads like a script, one
+  line per command: who says what, which portrait enters from where, which music starts. The
+  top says what the talk is, what starts it and where it goes next. Click a command to edit it;
+  only the fields it really uses are shown, with names and lists (**Show all stored fields**
+  has the rest). Filter to the dialogue, search in the text, insert, copy, paste and move
+  commands (Ctrl+C / Ctrl+V / Delete / Alt+Up / Alt+Down). The record list's filter also finds
+  talks by their dialogue.
 - **Quest editor**: pick what the player must do and what they get from a list; the form
   then shows only the numbers that type uses, by name (who, how many, minimum rarity...),
   with sensible starting values. The preview sums up the quest, including what makes it
@@ -253,6 +260,8 @@ knowledge/         human knowledge, editable YAML — no code changes needed
   tables.yaml        sidebar groups, sections, labels, references per field
   enums.yaml         value lists (stats, elements, weapons, categories, ...)
   effects.yaml       effect semantics decoded from Disgaea7.exe
+  talk.yaml          what every talk command and its numbers mean
+  talk_names.json    names of speakers, portraits, sounds and backgrounds; what starts each talk
   quests.yaml        what the numbers of every quest objective / reward type mean
   notes.yaml         your per-record notes (created on first note)
 data/schema.json   generated from tools_src/makaikit/databases-d7-complete
@@ -332,7 +341,8 @@ The Rust helper uses Makai Kit. The included Makai Kit crates declare GPL-3.0-or
   guesses; value types 29, 40, 44 and conditions 31/38/48/86 are only partly decoded.
 - Icons are not shown inside the dropdown lists themselves (only for the
   selected value); portraits/cut-ins are not previewed.
-- Talk/script tables use the generic editor.
+- Talks: portraits and backgrounds are named, not previewed; names of speakers and voice
+  recordings live in game tables the editor cannot change (democharacter, msg).
 - Stage editor: town placements (placement_town) are not drawn; the meaning of
   several DIS6GND cell bytes, `sortieDirection` and some rotation directions are
   guesses; geo colour names come from icon order and are unconfirmed in game.

@@ -94,6 +94,8 @@ def record_refs(session, table: str, body: dict):
         if target and isinstance(value, dict) and value.get("type") == FIXED and value.get("arg"):
             yield ("effect", i, "value", "arg", 0), value["arg"][0], target
     yield from session._effect_arg_refs(body)
+    if table == "talk":
+        yield from session.talk_guide.refs(body)
     if table == "quest":
         for side in SIDES:
             specs = session.quest_guide.args(side, body.get(side.type_field, 0))

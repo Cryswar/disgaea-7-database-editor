@@ -18,6 +18,7 @@ from .gamedata import VanillaDB, check_records
 from .knowledge import MOD_EFFECTS_FILE, Knowledge, pattern_of
 from .modstore import FULL, PATCH, ModStore, other_mods_ids, parse_stem, read_json, records_equal, strictly_equal
 from .quest_guide import SIDES, QuestGuide
+from .talk_guide import TalkGuide
 from .schema import FieldType, Schema, get_path, path_text, set_path
 
 VANILLA, MODDED, NEW = "vanilla", "modded", "new"
@@ -157,6 +158,7 @@ class Session(QObject):
         self._pending_migration: set | None = None
         self.effect_guide = EffectGuide(self)
         self.quest_guide = QuestGuide(self)
+        self.talk_guide = TalkGuide(self)
 
     # -- loading -------------------------------------------------------------
     @property
@@ -280,6 +282,8 @@ class Session(QObject):
     def _compute_label(self, table: str, record: dict) -> str:
         """Display name: localized names first; Japanese-only dev names give way to
         the enum name unless a CJK display language is selected."""
+        if table == "talk":
+            return self.talk_guide.record_title(record)
         spec = self.knowledge.table(table)
         candidates = spec.get("label")
         if isinstance(candidates, str):
@@ -320,6 +324,8 @@ class Session(QObject):
                 if enum:
                     text = f"{text}  [{self.short_enum(table, enum)}]"
             return text
+        if name := self.knowledge.names(table).get(record.get(self.id_field(table))):
+            return name
         enum_key = self.schema.enum_field(table)
         enum = record.get(enum_key) if enum_key else ""
         if enum:
@@ -392,6 +398,8 @@ class Session(QObject):
                         if line:
                             parts.append(line)
             text = " ".join(" ".join(parts).split())
+            if table == "talk":
+                text = self.talk_guide.dialogue(record)
         cache[rid] = (self.language, text)
         return text
 
@@ -601,6 +609,8 @@ class Session(QObject):
             from .stages import dungeon_problems
 
             out += [f"Stage list: {msg}." for msg in dungeon_problems(self, rid)]
+        if table == "talk":
+            out += self.talk_guide.problems(record)
         high = [(where, eid) for where, eid in self.evility_refs(table, record) if eid >= EVILITY_ID_LIMIT]
         if high:
             items = ", ".join(f"{where} = {eid}" for where, eid in high[:6])
@@ -746,6 +756,9 @@ class Session(QObject):
                 for side in SIDES:
                     messages += self.quest_guide.problems(side, record)
                 out += [("warning", "quest", rid, message) for message in messages]
+        if "talk" in tables:
+            for rid, record in self.mod.table("talk").effective.items():
+                out += [("warning", "talk", rid, message) for message in self.talk_guide.problems(record)]
         out += self._check_stage_variants(set(tables))
         out += self._check_complete_ids()
         return out
@@ -830,10 +843,17 @@ class Session(QObject):
         effect_meta = {r["ID"]: r for r in self.vanilla.rows("gameeffect_effect")}
         for table in self.schema.tables:
             sites = self.ref_sites(table)
-            if not sites:
+            if not sites and table not in ("talk", "demo"):
                 continue
             for rid in self.ids(table):
                 record = self.get(table, rid)
+                if table == "talk":
+                    for path, value, target in self.talk_guide.refs(record):
+                        if value > 0:
+                            index.setdefault(target, {}).setdefault(value, []).append((table, rid, path_text(path)))
+                elif table == "demo":
+                    for value in self.talk_guide.demo_talks(record):
+                        index.setdefault("talk", {}).setdefault(value, []).append((table, rid, "fileName (script)"))
                 for steps, target in sites:
                     for path, value in _expand(record, steps, ()):
                         if isinstance(value, int) and value not in (0, -1):

@@ -19,7 +19,7 @@ Field spec keys:
   entry_ref    field of the entry whose record name is added to that title (needs `entry`)
   entry_text   translated field of that record to show instead of its usual name
   entry_fields the entry's fields in display order; fields left out follow at the end
-  widget       special editor: multiline, f32bits, effects, actmap, readonly, hidden
+  widget       special editor: talk_script, multiline, f32bits, effects, actmap, readonly, hidden
   unit         suffix shown after numbers ("%")
   confidence   verified | data | guess  (how sure the label/meaning is)
   min / max    soft range hints
@@ -30,6 +30,7 @@ Table spec keys used outside the form layout:
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -83,6 +84,10 @@ class Knowledge:
                 kind: info["name"] + (" (?)" if info.get("confidence") in ("guess", "name") else "")
                 for kind, info in self.quest_section(section).items()
             }
+        self.talk: dict = self._load("talk.yaml")
+        names = self.folder / "talk_names.json"
+        self.talk_names: dict = json.loads(names.read_text(encoding="utf-8")) if names.is_file() else {}
+        self._names: dict[str, dict[int, str]] = {}
         self.notes_path = self.folder / "notes.yaml"
         self.notes: dict = self._load("notes.yaml")
 
@@ -151,6 +156,14 @@ class Knowledge:
     # -- quests ----------------------------------------------------------------
     def quest_section(self, name: str) -> dict:
         return self.quests.get(name, {}) or {}
+
+    # -- talks -----------------------------------------------------------------
+    def names(self, kind: str) -> dict[int, str]:
+        """English names the game does not store: "speakers", "slots", or a table (bu, se, texture)."""
+        if kind not in self._names:
+            raw = self.talk_names.get(kind) or {}
+            self._names[kind] = {int(k): v for k, v in raw.items()}
+        return self._names[kind]
 
     # -- user notes ------------------------------------------------------------
     def user_note(self, table: str, record_id: int) -> str:

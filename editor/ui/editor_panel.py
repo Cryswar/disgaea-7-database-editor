@@ -356,6 +356,8 @@ class EditorPanel(QWidget):
         state = session.state(table, rid)
         label = session.label(table, rid)
         enum = session.enum_name(table, rid)
+        if table == "talk":
+            label = session.talk_guide.title(rid, 46)  # starts with dialogue: keep the header short
         self.title.setText(label or enum or f"{table} #{rid}")
         self.sub.setText(f"{session.knowledge.title(table)}  ·  #{rid}" + (f"  ·  {enum}" if enum else ""))
         status_text = {"vanilla": "Vanilla", "modded": f"In {session.mod.name}", "new": "New record"}[state.status]
