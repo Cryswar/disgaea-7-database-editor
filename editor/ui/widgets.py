@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..schema import INT_RANGES
+from ..scripts import SCRIPT
 from .theme import color, repolish
 
 ID_ROLE = Qt.UserRole + 1
@@ -201,6 +202,39 @@ class TextEdit(QLineEdit):
 
     def commit(self) -> None:
         self._finish()
+
+
+class ScriptEdit(QWidget):
+    """Name of a Lua script, with a button that opens it in the Scripts tab."""
+
+    committed = Signal(object)
+
+    def __init__(self, on_jump, parent=None):
+        super().__init__(parent)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(4)
+        self.edit = TextEdit()
+        self.edit.setMinimumWidth(180)
+        self.edit.committed.connect(self._commit)
+        self.edit.textChanged.connect(lambda text: self.go.setEnabled(bool(text)))
+        self.go = QToolButton(self)
+        self.go.setText("→")
+        self.go.setProperty("kind", "icon")
+        self.go.setToolTip("Open this script in the Scripts tab")
+        self.go.setEnabled(False)
+        self.go.clicked.connect(lambda: on_jump(SCRIPT, self.edit.text().strip()))
+        layout.addWidget(self.edit, 1)
+        layout.addWidget(self.go)
+
+    def _commit(self, value) -> None:
+        self.committed.emit(value)
+
+    def set_value(self, value) -> None:
+        self.edit.set_value(value)
+
+    def commit(self) -> None:
+        self.edit.commit()
 
 
 class MultiTextEdit(QPlainTextEdit):

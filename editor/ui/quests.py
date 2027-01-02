@@ -14,7 +14,8 @@ import copy
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QDialog, QGridLayout, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-from ..quest_guide import ANY, NUMBERS, OBJECTIVE, REWARD, TOWN_QUESTS
+from ..quest_guide import (ANY, NUMBERS, OBJECTIVE, PARTY_MODE, REWARD, TOWN_QUESTS,
+                           custom_party_objective, party_modes, party_wide)
 from .dialogs import PickRecordDialog
 from .form import MISSING, NEW_ENTRIES, SPECIAL_BUILDERS, Binding, discard, sub
 from .widgets import EnumCombo, NumberEdit, RefPicker, set_prop
@@ -185,12 +186,29 @@ class QuestTypeBinding(Binding):
         top.addWidget(self.examples_button)
         top.addStretch(1)
         layout.addLayout(top)
+        self.party = QCheckBox("Allow different party members to meet different requirements")
+        self.party.setToolTip("Overlord Edition V63+. Each threshold must be reached by one character. "
+                              "Stats and mastery levels are never added together.")
+        self.party.clicked.connect(self._set_party)
+        self.party.hide()
+        layout.addWidget(self.party)
         self.help = label("")
         self.problem = label("")
         self.problem.setStyleSheet("color: #f59e0b;")
         self.used_by = label("")
         for widget in (self.help, self.problem, self.used_by):
             layout.addWidget(widget)
+
+    def _set_party(self, checked: bool) -> None:
+        record = self.ctx.current(())
+        if self.side is not OBJECTIVE or not custom_party_objective(record):
+            return
+        rows = copy.deepcopy(record.get("questCondition") or [])
+        if len(rows) < 2 or not party_modes(record) <= {0, 1}:
+            return
+        for row in rows:
+            row[NUMBERS][PARTY_MODE] = int(checked)
+        self.ctx.commit(("questCondition",), rows, "Change quest party requirement")
 
     def _pick(self, kind: int) -> None:
         record = self.guide.with_type(self.side, self.ctx.current(()), kind)
@@ -217,6 +235,14 @@ class QuestTypeBinding(Binding):
         record = self.ctx.current(())
         info = self.guide.info(self.side, value)
         parts = [info.get("help", "")]
+        enabled = (self.side is OBJECTIVE and custom_party_objective(record)
+                   and len(record.get("questCondition") or []) > 1)
+        self.party.setVisible(enabled)
+        if enabled:
+            self.party.setChecked(party_wide(record))
+            self.party.setEnabled(party_modes(record) <= {0, 1})
+            parts.append("Each requirement can be met by any active party member." if party_wide(record)
+                         else "One active party member must meet every requirement.")
         if self.side is OBJECTIVE and self.ctx.rid in TOWN_QUESTS:
             parts.append("IDs 10101-10116 never appear at the Quest Shop; people in town hand these quests out.")
         self._show(self.help, " ".join(p for p in parts if p))
@@ -246,5 +272,5 @@ SPECIAL_BUILDERS["quest_type"] = QuestTypeBinding
 SPECIAL_BUILDERS["quest_reward_type"] = RewardTypeBinding
 SPECIAL_BUILDERS["quest_condition"] = QuestEntryBinding
 SPECIAL_BUILDERS["quest_reward"] = QuestRewardBinding
-NEW_ENTRIES["quest_condition"] = lambda ctx: ctx.session.quest_guide.new_entry(OBJECTIVE, ctx.current((OBJECTIVE.type_field,)))
+NEW_ENTRIES["quest_condition"] = lambda ctx: ctx.session.quest_guide.new_condition(ctx.current(()))
 NEW_ENTRIES["quest_reward"] = lambda ctx: ctx.session.quest_guide.new_entry(REWARD, ctx.current((REWARD.type_field,)))

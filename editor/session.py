@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import re
 from dataclasses import dataclass, field
@@ -16,10 +17,12 @@ from .effect_guide import EffectGuide
 from .env import DATA_DIR, LANGUAGES, Settings, find_d7_install, game_dir_for_mod, is_d7_install
 from .gamedata import VanillaDB, check_records
 from .knowledge import MOD_EFFECTS_FILE, Knowledge, pattern_of
+from .mapfile import FullFS
 from .modstore import FULL, PATCH, ModStore, other_mods_ids, parse_stem, read_json, records_equal, strictly_equal
 from .quest_guide import SIDES, QuestGuide
 from .talk_guide import TalkGuide
 from .schema import FieldType, Schema, get_path, path_text, set_path
+from .scripts import SCRIPT, SCRIPT_FIELDS, SCRIPT_ROOT, ModScripts, check_syntax
 
 VANILLA, MODDED, NEW = "vanilla", "modded", "new"
 # CCharaStatus keeps learned evilities in a CBitFlag<1024> indexed by evility ID (+0x10a0 before the
@@ -761,6 +764,7 @@ class Session(QObject):
                 out += [("warning", "talk", rid, message) for message in self.talk_guide.problems(record)]
         out += self._check_stage_variants(set(tables))
         out += self._check_complete_ids()
+        out += self._check_scripts(set(tables))
         return out
 
     def _check_complete_ids(self) -> list[tuple[str, str, int | None, str]]:
@@ -892,9 +896,61 @@ class Session(QObject):
             return False
 
     def mark_ids_migrated(self) -> None:
-        self._marker_path().write_text(json.dumps({"idLayout": "complete", "note": (
+        self._write_marker({"idLayout": "complete", "note": (
             "Written by the D7 Database Editor: this mod uses Disgaea 7 Complete (Dec 2026) record IDs. "
-            "Delete this file to make the editor offer the ID update again.")}, indent=1) + "\n", encoding="utf-8")
+            "Delete this file to make the editor offer the ID update again.")})
+
+    def _marker(self) -> dict:
+        try:
+            marker = json.loads(self._marker_path().read_text(encoding="utf-8"))
+            return marker if isinstance(marker, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def _write_marker(self, values: dict) -> None:
+        self._marker_path().write_text(json.dumps({**self._marker(), **values}, indent=1) + "\n", encoding="utf-8")
+
+    def script_origins(self) -> dict[str, str]:
+        """Scripts of the mod that started as a copy of a game script: name -> sha1 of that version."""
+        origins = self._marker().get("scripts")
+        return origins if isinstance(origins, dict) else {}
+
+    def set_script_origin(self, name: str, sha1: str | None) -> None:
+        origins = self.script_origins()
+        if origins.get(name) == sha1:
+            return
+        origins.pop(name, None)
+        if sha1:
+            origins[name] = sha1
+        self._write_marker({"scripts": dict(sorted(origins.items()))})
+
+    def _check_scripts(self, tables: set[str]) -> list[tuple[str, str, int | str | None, str]]:
+        out: list[tuple[str, str, int | str | None, str]] = []
+        scripts = ModScripts(self.mod.mod_dir)
+        try:
+            archive = FullFS(self.game_dir / "data.dat")
+        except (OSError, ValueError):
+            return out
+        origins = self.script_origins()
+        for name, script in sorted(scripts.files.items()):
+            if script.error:
+                out.append(("warning", SCRIPT, name, f"{script.path.name}: {script.error}"))
+            elif not script.compiled and (problem := check_syntax(script.text)):
+                out.append(("error", SCRIPT, name, f"{script.path.name}, line {problem[0]}: {problem[1]}. The game cannot load it"))
+            if script.hides:
+                out.append(("warning", SCRIPT, name, f"{len(script.hides) + 1} files have this name; the game only sees "
+                                                     f"{script.path.relative_to(self.mod.mod_dir)}"))
+            path = f"{SCRIPT_ROOT}{name}.lub"
+            if name in origins and path in archive and hashlib.sha1(archive.read(path)).hexdigest() != origins[name]:
+                out.append(("warning", SCRIPT, name, "the game's own version changed since you copied it; compare them in the Scripts tab"))
+        for table in sorted(tables & set(SCRIPT_FIELDS)):
+            for rid, record in self.mod.table(table).effective.items():
+                base = self.vanilla.by_id(table, self.id_field(table)).get(rid) or {}
+                for field_name in SCRIPT_FIELDS[table]:
+                    name = record.get(field_name)
+                    if name and name != base.get(field_name) and name.casefold() not in scripts.files and f"{SCRIPT_ROOT}{name}.lub" not in archive:
+                        out.append(("warning", table, rid, f"{field_name}: neither the game nor this mod has a script named {name}"))
+        return out
 
     def complete_id_report(self) -> dict:
         """What in the mod files still uses pre-update numbering.

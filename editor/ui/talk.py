@@ -36,7 +36,7 @@ from ..modstore import records_equal
 from ..talk_guide import CHOICE, DIALOGUE, END, FLAG_OFF, FLAG_ON, GOTO, SCRIPTS, SHOWN_LINES
 from .form import MISSING, SPECIAL_BUILDERS, Binding, ListBinding, ScalarBinding, StructBinding, discard, sub
 from .theme import qcolor
-from .widgets import LANG_TAGS, Card, EnumCombo, MultiTextEdit, NumberEdit, RefPicker, TextEdit, set_prop
+from .widgets import LANG_TAGS, Card, EnumCombo, MultiTextEdit, NumberEdit, RefPicker, ScriptEdit, TextEdit, set_prop
 
 CLIP_KEY = "d7_talk_commands"
 SPEECH = {DIALOGUE, CHOICE}
@@ -340,7 +340,7 @@ class CommandEditor(Binding):
         known = self.guide.script(command)
         for at, name, text in ((0, "Script file", "Lua file in data/script; empty = the talk's own script."),
                                (1, "Function", known.get("text") or "")):
-            control = TextEdit()
+            control = ScriptEdit(self.ctx.on_jump) if at == 0 else TextEdit()
             control.setMinimumWidth(260)
             binding = ScalarBinding(self.ctx, self.path + ("textArg", at), name, control)
             binding.label_widget = self._add_row(name, control, text)

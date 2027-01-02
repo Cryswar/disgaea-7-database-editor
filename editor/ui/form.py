@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 from ..knowledge import FLAG_NAME, META_FIELDS, humanize, pattern_of
 from ..modstore import records_equal
 from ..schema import FieldType, get_path, path_text
+from ..scripts import SCRIPT_FIELDS
 from .listcopy import ListCopier
 from .widgets import (
     Card,
@@ -37,6 +38,7 @@ from .widgets import (
     MultiTextEdit,
     NumberEdit,
     RefPicker,
+    ScriptEdit,
     TextEdit,
     fmt_number,
     set_prop,
@@ -672,6 +674,8 @@ def scalar_widget(ctx, t: FieldType, path: tuple, spec: dict, name: str | None):
         return NumberEdit("float", t.rust)
     if widget_kind == "multiline":
         return MultiTextEdit()
+    if len(path) == 1 and name in SCRIPT_FIELDS.get(ctx.table, ()):
+        return ScriptEdit(ctx.on_jump)
     edit = TextEdit()
     edit.setMinimumWidth(180)
     return edit

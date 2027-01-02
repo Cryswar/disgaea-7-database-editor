@@ -112,7 +112,7 @@ class SlotContext(FormContext):
 
 
 class StageWorkspace(QWidget):
-    jumpRequested = Signal(str, int)
+    jumpRequested = Signal(str, object)
     status = Signal(str)
 
     def __init__(self, session, refs, icons, parent=None):

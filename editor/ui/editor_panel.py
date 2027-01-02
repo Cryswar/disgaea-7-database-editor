@@ -86,7 +86,7 @@ class PreviewCard(Card):
 
 
 class EditorPanel(QWidget):
-    jumpRequested = Signal(str, int)
+    jumpRequested = Signal(str, object)
     status = Signal(str)
 
     def __init__(self, session, refs, parent=None):

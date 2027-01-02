@@ -35,11 +35,13 @@ from PySide6.QtWidgets import (
 from .. import __version__
 from ..env import LANGUAGE_NAMES, LANGUAGES, find_d7_install, is_d7_install
 from ..reid import can_change
+from ..scripts import SCRIPT
 from ..session import Session
 from .dialogs import ChangeIdDialog, CheckModDialog, GoToDialog, NewRecordDialog
 from .editor_panel import EditorPanel
 from .record_list import ID_ROLE, RecordFilter, RecordListModel
 from .map_workspace import MapWorkspace
+from .scripts_workspace import ScriptsWorkspace
 from .stage_workspace import StageWorkspace
 from .theme import apply_theme, color
 from ..textures import IconProvider
@@ -94,10 +96,16 @@ class MainWindow(QMainWindow):
         self.maps.openStage.connect(self.open_stage)
         self.maps.status.connect(lambda text: self.statusBar().showMessage(text, 8000))
         self.maps.dirtyChanged.connect(self._update_dirty)
+        self.scripts = ScriptsWorkspace(self.session)
+        self.scripts.jumpRequested.connect(self.open_record)
+        self.scripts.status.connect(lambda text: self.statusBar().showMessage(text, 8000))
+        self.scripts.dirtyChanged.connect(self._update_dirty)
+        self.scripts.scriptShown.connect(lambda name: self._push_history(SCRIPT, name))
         self.workspaces = QStackedWidget()
         self.workspaces.addWidget(self.splitter)
         self.workspaces.addWidget(self.stages)
         self.workspaces.addWidget(self.maps)
+        self.workspaces.addWidget(self.scripts)
         root.addWidget(self.workspaces, 1)
         self.setCentralWidget(central)
         self.game_label = QLabel("")
@@ -147,7 +155,10 @@ class MainWindow(QMainWindow):
         self.mode_maps = QToolButton()
         self.mode_maps.setText("Maps")
         self.mode_maps.setToolTip("Map editor (experimental): create maps and edit their terrain (Ctrl+3)")
-        for button, mode in ((self.mode_tables, "tables"), (self.mode_stages, "stages"), (self.mode_maps, "maps")):
+        self.mode_scripts = QToolButton()
+        self.mode_scripts.setText("Scripts")
+        self.mode_scripts.setToolTip("Script editor: read and replace the game's Lua scripts (Ctrl+4)")
+        for button, mode in ((self.mode_tables, "tables"), (self.mode_stages, "stages"), (self.mode_maps, "maps"), (self.mode_scripts, "scripts")):
             button.setCheckable(True)
             button.clicked.connect(lambda _c=False, m=mode: self.set_mode(m))
             layout.addWidget(button)
@@ -155,7 +166,7 @@ class MainWindow(QMainWindow):
         self.search = QLineEdit()
         self.search.setObjectName("SearchBox")
         self.search.setPlaceholderText("Go to any record…  (Ctrl+P)")
-        self.search.setMinimumWidth(320)
+        self.search.setMinimumWidth(240)
         self.search.returnPressed.connect(lambda: self.goto(self.search.text()))
         layout.addStretch(1)
         layout.addWidget(self.search)
@@ -291,15 +302,16 @@ class MainWindow(QMainWindow):
         def sc(keys, fn):
             QShortcut(QKeySequence(keys), self, activated=fn)
 
-        sc("Ctrl+S", lambda: self.save_everything() if self.mode in ("stages", "maps") else self.editor.save())
+        sc("Ctrl+S", self._save_shown)
         sc("Ctrl+1", lambda: self.set_mode("tables"))
         sc("Ctrl+2", lambda: self.set_mode("stages"))
         sc("Ctrl+3", lambda: self.set_mode("maps"))
+        sc("Ctrl+4", lambda: self.set_mode("scripts"))
         sc("Ctrl+Shift+S", self.save_everything)
         sc("Ctrl+Z", self._undo)
         sc("Ctrl+Y", self._redo)
         sc("Ctrl+Shift+Z", self._redo)
-        sc("Ctrl+F", lambda: (self.filter.setFocus(), self.filter.selectAll()))
+        sc("Ctrl+F", self._focus_filter)
         sc("Ctrl+P", self.goto_dialog)
         sc("Ctrl+K", self.goto_dialog)
         sc("Ctrl+N", self.new_record)
@@ -307,6 +319,21 @@ class MainWindow(QMainWindow):
         sc("Alt+Left", lambda: self._history_step(-1))
         sc("Alt+Right", lambda: self._history_step(1))
         sc("F5", self.reload)
+
+    def _save_shown(self) -> None:
+        if self.mode == "scripts":
+            self.scripts.save_current()
+        elif self.mode == "tables":
+            self.editor.save()
+        else:
+            self.save_everything()
+
+    def _focus_filter(self) -> None:
+        if self.mode == "scripts":
+            self.scripts.focus_find()
+        else:
+            self.filter.setFocus()
+            self.filter.selectAll()
 
     # -- startup / mod -------------------------------------------------------------------
     def _startup(self) -> None:
@@ -472,10 +499,11 @@ class MainWindow(QMainWindow):
 
     def reload(self) -> None:
         if self.session.ready and self._confirm_discard():
-            table, rid = self.current_table, self.editor.rid
+            table, rid, mode = self.current_table, self.editor.rid, self.mode
             self.session.reload_from_disk()
             if table and rid is not None:
                 self.open_record(table, rid)
+            self.set_mode(mode)
 
     def _loaded(self) -> None:
         mod = self.session.mod
@@ -493,7 +521,7 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(message, 15000)
         table = self.settings.last_table if self.settings.last_table in self.session.schema.table_structs else "evility"
         self.select_table(table)
-        if self.settings.extra.get("mode") in ("stages", "maps"):
+        if self.settings.extra.get("mode") in ("stages", "maps", "scripts"):
             self.set_mode(self.settings.extra["mode"])
 
     # -- tables -------------------------------------------------------------------------
@@ -643,12 +671,13 @@ class MainWindow(QMainWindow):
     @property
     def mode(self) -> str:
         current = self.workspaces.currentWidget()
-        return "stages" if current is self.stages else ("maps" if current is self.maps else "tables")
+        return {self.stages: "stages", self.maps: "maps", self.scripts: "scripts"}.get(current, "tables")
 
     def set_mode(self, mode: str) -> None:
         self.mode_tables.setChecked(mode == "tables")
         self.mode_stages.setChecked(mode == "stages")
         self.mode_maps.setChecked(mode == "maps")
+        self.mode_scripts.setChecked(mode == "scripts")
         if mode == self.mode:
             return
         self.editor.commit_pending()
@@ -659,6 +688,9 @@ class MainWindow(QMainWindow):
         elif mode == "maps":
             self.workspaces.setCurrentWidget(self.maps)
             self.maps.activate()
+        elif mode == "scripts":
+            self.workspaces.setCurrentWidget(self.scripts)
+            self.scripts.activate()
         else:
             self.workspaces.setCurrentWidget(self.splitter)
         self.settings.extra["mode"] = mode
@@ -667,7 +699,14 @@ class MainWindow(QMainWindow):
         self.set_mode("stages")
         self.stages.open_stage(stage_id)
 
-    def open_record(self, table: str, rid: int) -> None:
+    def open_script(self, name: str) -> None:
+        self.scripts.open_script(name)  # before showing the tab, which would open the last one first
+        self.set_mode("scripts")
+
+    def open_record(self, table: str, rid: int | str) -> None:
+        if table == SCRIPT:
+            self.open_script(rid)
+            return
         if self.mode != "tables":
             self.set_mode("tables")
         if self.session.state(table, rid) is None:
@@ -739,17 +778,26 @@ class MainWindow(QMainWindow):
         self.btn_redo.setToolTip(f"Redo {text} (Ctrl+Y)")
 
     def _undo(self) -> None:
+        if self.mode == "scripts":
+            self.scripts.undo()
+            return
         self.editor.commit_pending()
         self.stages.commit_pending()
         self.session.undo.undo()
 
     def _redo(self) -> None:
+        if self.mode == "scripts":
+            self.scripts.redo()
+            return
         self.session.undo.redo()
 
     def new_record(self) -> None:
         self._new(None)
 
     def clone_record(self) -> None:
+        if self.mode == "scripts":
+            self.scripts.copy_current()
+            return
         self._new(self.editor.rid if self.editor.table == self.current_table else None)
 
     def change_id(self) -> None:
@@ -775,6 +823,9 @@ class MainWindow(QMainWindow):
         if self.mode == "stages":
             self.stages.new_stage()
             return
+        if self.mode == "scripts":
+            self.scripts.new_script()
+            return
         if not self.session.ready or not self.current_table:
             return
         self.editor.commit_pending()
@@ -791,9 +842,10 @@ class MainWindow(QMainWindow):
         self.editor.commit_pending()
         self.stages.commit_pending()
         dirty = self.session.dirty_records()
-        map_files = self.maps.dirty_count()
-        if not dirty and not map_files:
+        if not dirty and not self._dirty_files():
             self.statusBar().showMessage("Nothing to save", 4000)
+            return
+        if not self.scripts.confirm_save():
             return
         report = self.session.save(dirty) if dirty else None
         if report is not None and not report.ok:
@@ -804,9 +856,13 @@ class MainWindow(QMainWindow):
             self.stages.map_files_changed()
         if errors:
             QMessageBox.warning(self, "Map files not saved", "\n".join(errors[:20]))
+        scripts, errors = self.scripts.save_files()
+        if errors:
+            QMessageBox.warning(self, "Scripts not saved", "\n".join(errors[:20]))
         saved = len(report.saved) if report else 0
         removed = len(report.removed) if report else 0
         maps = f", {len(written)} map file(s)" if written else ""
+        maps += f", {len(scripts)} script(s)" if scripts else ""
         self.statusBar().showMessage(f"Saved {saved} record file(s){maps}, removed {removed} — backups in {self.session.mod.backup_root}", 10000)
         self._update_dirty()
 
@@ -821,9 +877,13 @@ class MainWindow(QMainWindow):
         if self.session.ready:
             self.goto("")
 
+    def _dirty_files(self) -> int:
+        """Unsaved maps and scripts (kept outside the record tables)."""
+        return sum(getattr(self, name).dirty_count() for name in ("maps", "scripts") if hasattr(self, name))
+
     def _update_dirty(self) -> None:
         count = len(self.session.dirty_records()) if self.session.ready else 0
-        count += self.maps.dirty_count() if hasattr(self, "maps") else 0
+        count += self._dirty_files()
         self.save_all.setEnabled(count > 0)
         self.save_all.setText(f"Save all ({count})" if count else "Save all")
         self.setWindowModified(count > 0)
@@ -838,38 +898,42 @@ class MainWindow(QMainWindow):
         self.settings.language = self.lang.currentData()
         self.settings.save()
         if self.session.ready:
-            table, rid = self.current_table, self.editor.rid
+            table, rid, mode = self.current_table, self.editor.rid, self.mode
             self.session._label_cache.clear()
             self.refs.clear()
             self.editor._reset()
             self.model.set_table(table)
             if table and rid is not None:
                 self.open_record(table, rid)
+            self.scripts.language_changed()
+            self.set_mode(mode)
 
     def _toggle_theme(self) -> None:
         self.settings.theme = "light" if self.settings.theme == "dark" else "dark"
         apply_theme(QApplication.instance(), self.settings.theme)
         self.settings.save()
         if self.session.ready and self.current_table:
-            table, rid = self.current_table, self.editor.rid
+            table, rid, mode = self.current_table, self.editor.rid, self.mode
             self.editor._reset()
             if rid is not None:
                 self.open_record(table, rid)
+            self.scripts.theme_changed()
+            self.set_mode(mode)
 
     def _confirm_discard(self) -> bool:
-        if not self.session.ready or not (self.session.dirty_records() or self.maps.dirty_count()):
+        if not self.session.ready or not (self.session.dirty_records() or self._dirty_files()):
             return True
-        count = len(self.session.dirty_records()) + self.maps.dirty_count()
+        count = len(self.session.dirty_records()) + self._dirty_files()
         box = QMessageBox(self)
         box.setWindowTitle("Unsaved changes")
-        box.setText(f"{count} record(s) have unsaved changes.")
+        box.setText(f"{count} record(s) or file(s) have unsaved changes.")
         save = box.addButton("Save all", QMessageBox.AcceptRole)
         discard = box.addButton("Discard", QMessageBox.DestructiveRole)
         box.addButton("Cancel", QMessageBox.RejectRole)
         box.exec()
         if box.clickedButton() is save:
             self.save_everything()
-            return not self.session.dirty_records() and not self.maps.dirty_count()
+            return not self.session.dirty_records() and not self._dirty_files()
         return box.clickedButton() is discard
 
     def closeEvent(self, event) -> None:

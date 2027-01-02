@@ -396,6 +396,10 @@ class ModStore:
         shutil.copy2(path, dest)
         return dest
 
+    def backup(self, path: Path) -> Path | None:
+        """Keep a copy of a file of this mod before it is replaced or removed."""
+        return self._backup(path)
+
     def default_filename(self, table: str, record: dict, kind: str) -> str:
         id_field = self.schema.id_field(table)
         enum_field = self.schema.enum_field(table)

@@ -165,6 +165,31 @@ custom maps on Item World stages yet. Not editable yet: placed models (props),
 free-form box / plane shapes, atlas tiles of multi-cell textures (the editor
 keeps the template's tiling), new textures.
 
+## Script editor (Scripts tab, Ctrl+4)
+
+The game runs its skills, stages, cutscenes and AI with Lua scripts, stored compiled (`.lub`) in
+`data.dat`. This tab shows all of them as readable Lua, without extracting anything by hand. The first
+visit takes a few seconds; after that they open at once until the game is updated.
+
+- **Find a script** by its name or by the skill, stage or cutscene that uses it. Tick **+ text inside**
+  to search the code of every script, e.g. for `ScreenFade`.
+- **Edit in this mod** copies the script into `<mod>/files/data/script/<name>.lua`, where the modloader
+  uses it in place of the game's. Nothing has to be compiled. **Copy as new…** starts a script under
+  another name; enter that name in the script field of a skill or stage to use it.
+- While you type, syntax errors are marked, and functions that neither the game nor the mod knows are
+  pointed out as possible typos. This cannot tell whether a script does what you want: test it in the game.
+- **Open in text editor** opens the saved file in another program; changes made there show up here.
+- **Compare with game** lists what you changed. If a game update changes the original of a script you
+  edited, the tab and **Check mod** say so.
+- **Export all…** writes every game script to a folder, for searching or reading elsewhere.
+- The → button next to a script field in the Tables tab opens that script.
+
+The converted scripts keep the developers' names but not their comments. They are made on your computer
+from your own copy of the game; please do not share the game's scripts as a whole.
+
+The conversion needs Java, which the launcher installs into the editor's own folder (about 30 MB, no
+system-wide install). On Windows on ARM, install Java yourself.
+
 ## Mods made before the Complete update
 
 The December 2026 update ("Complete") changed the database:
@@ -264,9 +289,11 @@ knowledge/         human knowledge, editable YAML — no code changes needed
   talk_names.json    names of speakers, portraits, sounds and backgrounds; what starts each talk
   quests.yaml        what the numbers of every quest objective / reward type mean
   notes.yaml         your per-record notes (created on first note)
+data/lua/          unluac, which turns compiled scripts back into Lua
 data/schema.json   generated from tools_src/makaikit/databases-d7-complete
 tools/d7db-tool.exe  dumps data.dat tables / validates rows (Rust, makaikit)
 cache/vanilla/     table dump, refreshed automatically when data.dat changes
+cache/scripts/     the game's scripts as Lua, refreshed the same way
 backups/           copies of every mod file the editor replaced or removed
 ```
 
@@ -333,7 +360,7 @@ This software comes without any warranty, including the implied warranties of me
 
 ## Third-party components
 
-The Rust helper uses Makai Kit. The included Makai Kit crates declare GPL-3.0-or-later. The Complete layouts and serialization changes are included with the helper source under `tools_src/`. See [the GPL text](tools_src/COPYING). Release ZIPs include uv from Astral and its license files in `tools/`. The launcher installs Python dependencies separately. This is an unofficial fan tool.
+The Rust helper uses Makai Kit. The included Makai Kit crates declare GPL-3.0-or-later. The Complete layouts and serialization changes are included with the helper source under `tools_src/`. See [the GPL text](tools_src/COPYING). Release ZIPs include uv from Astral and its license files in `tools/`. `data/lua/` contains [unluac](https://sourceforge.net/projects/unluac/) 1.2.3.569 (MIT, see `data/lua/unluac-LICENSE.txt`) and a small batch driver for it (`tools_src/unluac/`). The launcher installs Python dependencies separately, among them Lupa (Lua 5.3) and jdk4py (a Java runtime). This is an unofficial fan tool.
 
 ## Not done yet / ideas
 

@@ -2,7 +2,7 @@
 # against the objective text of the 196 vanilla quests.
 #
 # conditions: questType -> what the player has to do. Every questCondition entry holds five
-# numbers; `args` describes them in order. All entries of a quest must be met.
+# numbers; `args` describes them in order. Some checks use only the first entry. See per-type help.
 # rewards: rewardType -> what the rewardCondition entries hold (all entries are given).
 #
 # Keys of a type:  name, help, args, summary ({0} = first number ...), warn, confidence
@@ -28,239 +28,265 @@ shared:
 conditions:
   0: {name: None, help: "Not a quest.", args: []}
   1:
-    name: Defeat enemies
-    help: "Counts defeated enemies while the quest is accepted."
+    name: "Defeat enemies by feature and level"
+    help: "Use charafeature IDs, not job IDs. −1 allows any. [63,1,100,0,0] is the vanilla level 100+ Dragon hunt. Features 81 and 82 have special Item Boss handling."
     args:
       - {name: Who, ref: charafeature, any: Anyone, default: -1, help: "Characters with this feature, e.g. a class such as Tribal Dragon."}
       - {name: How many, default: 10}
       - {name: Minimum level, any: Any level, default: -1, show: " at level {} or higher"}
     summary: "Defeat {1} × {0}{2}"
   2:
-    name: Destroy Geo Symbols
+    name: "Destroy Geo Symbols by color"
+    help: "−1 any, 0 red, 1 green, 2 blue, 3 yellow, 4 purple, 5 aqua. Counts destroyed symbols, not panels."
     args:
       - {name: Color, any: Any color, default: -1, choices: {0: Red, 1: Green, 2: Blue, 3: Yellow, 4: Purple, 5: Aqua}}
       - {name: How many, default: 5}
     summary: "Destroy {1} × Geo Symbol ({0})"
   3:
-    name: Have a specific item (keep it)
-    help: "The items must be in the bag; the quest does not take them. No vanilla quest uses this type."
+    name: "Own a specific item without handing it in"
+    help: "Exact ID or −1. Scans inventory without the delivery eligibility checks. No vanilla example."
     args: [{<<: *item, help: "Exactly this item ID."}, *count, *rarity, *itemlevel]
     summary: "Have {1} × {0}{2}{3}"
   4:
-    name: Have a kind of item (keep it)
-    help: "The items must be in the bag; the quest does not take them. No vanilla quest uses this type."
+    name: "Own items of a given type"
+    help: "Use item type or −1. Items stay in inventory. No vanilla example."
     args: [*itemtype, *count, *rarity, *itemlevel]
     summary: "Have {1} × {0}{2}{3}"
   5:
-    name: Turn in a specific item
-    help: "The player hands the items over. Equipped and locked items do not count. Use one entry only: the game checks the first."
+    name: "Turn in a specific item"
+    help: "A nonnegative ID below 10000 compares the last four digits, so variants count. Higher IDs match exactly. Example gives one Angel Cake."
     args: [*item, *count, *rarity, *itemlevel]
     summary: "Turn in {1} × {0}{2}{3}"
     single: true
   6:
-    name: Turn in a kind of item
-    help: "The player hands the items over. Use one entry only: the game checks the first."
+    name: "Turn in items of a given type"
+    help: "Example requires a Secret Scroll. −1 accepts any item type."
     args: [*itemtype, *count, *rarity, *itemlevel]
     summary: "Turn in {1} × {0}{2}{3}"
     single: true
   7:
-    name: Turn in a kind of item with enough DEF
-    help: "The player hands the items over. Use one entry only: the game checks the first."
+    name: "Turn in items meeting a DEF threshold"
+    help: "Each qualifying item must meet the DEF minimum. Example asks for armor."
     args: [{<<: *itemtype, default: 10}, *count, *rarity, *itemlevel, {name: Minimum DEF, default: 100}]
     summary: "Turn in {1} × {0} with {4}+ DEF{2}{3}"
     single: true
   8:
-    name: Turn in a kind of item with enough HIT
-    help: "The player hands the items over. Use one entry only: the game checks the first."
+    name: "Turn in items meeting a HIT threshold"
+    help: "Each qualifying item must meet the HIT minimum. Example asks for a gun."
     args: [{<<: *itemtype, default: 5}, *count, *rarity, *itemlevel, {name: Minimum HIT, default: 100}]
     summary: "Turn in {1} × {0} with {4}+ HIT{2}{3}"
     single: true
   9:
-    name: Turn in a kind of item with enough INT
-    help: "The player hands the items over. Use one entry only: the game checks the first."
+    name: "Turn in items meeting an INT threshold"
+    help: "Each qualifying item must meet the INT minimum. Example asks for glasses."
     args: [{<<: *itemtype, default: 14}, *count, *rarity, *itemlevel, {name: Minimum INT, default: 100}]
     summary: "Turn in {1} × {0} with {4}+ INT{2}{3}"
     single: true
   10:
-    name: Turn in items with a feature (sweets)
-    help: "The player hands the items over. Use one entry only: the game checks the first."
+    name: "Turn in items with an item feature"
+    help: "Use itemfeature IDs. Feature 11 is sweets. Choose an actual feature here."
     args: [{name: Item feature, ref: itemfeature, default: 11}, *count, *rarity, *itemlevel]
     summary: "Turn in {1} × item with feature {0}{2}{3}"
     single: true
   11:
-    name: Turn in any items
-    help: "Like the other turn-in types, without a limit on the kind of item. No vanilla quest uses this type."
+    name: "Turn in any eligible items"
+    help: "No type filter. Can require rarity or level. No vanilla example."
     args: [{unused: true, default: -1}, *count, *rarity, *itemlevel]
     summary: "Turn in {1} × any item{2}{3}"
     single: true
   12:
-    name: Have a class at a rank
-    help: "Someone in the party must be this class at this rank or higher. The male and female versions of a class count as the same one: vanilla lists both, and either is enough."
+    name: "Have a party member of a given class rank"
+    help: "Checks the current character template’s class rank, not subclass mastery stars. Job pairs 1/2, 3/4 through 19/20 count either partner. Separate groups all need to qualify. Use one threshold per pair."
     args:
       - {name: Class, ref: job, default: 1}
       - {name: Minimum rank, default: 2}
-    summary: "Have {0} at rank ★{1} or higher"
+    summary: "Have {0} at class rank {1} or higher"
   13:
-    name: Clear a stage
-    help: "Counts clears while the quest is accepted."
+    name: "Win battles on a specified stage"
+    help: "−1 any. Target IDs below 2010101 match by integer division by 100, ignoring the last two digits. Larger IDs match exactly. This counts wins, with no auto-repeat requirement."
     args:
       - {name: Stage, ref: stage, any: Any stage, default: -1, help: "For normal story stages (IDs up to 2010100) every version of the stage counts: the last two digits are ignored."}
       - *times
     summary: "Clear {0} × {1}"
   14:
-    name: Reach a stat
-    help: "Someone in the party must reach this value."
+    name: "Reach a final party stat with equipment"
+    help: "Uses final stats including gear and passive bonuses. HP and SP use maxima. Vanilla checks only the first row. Custom IDs support multiple requirements on one character in Overlord Edition V62+. V63 adds optional party-wide checks. Thresholds cannot be split."
     args:
       - {name: Stat, default: 2, choices: {0: HP, 1: SP, 2: ATK, 3: DEF, 4: INT, 5: RES, 6: HIT, 7: SPD}}
       - {name: Minimum value, default: 1000}
-    summary: "Have a character with {1}+ {0}"
+    summary: "Have a party member with {1}+ final {0} including equipment"
   15:
-    name: Have a game flag set
-    help: "Used for events that have no type of their own, e.g. winning a tournament or finding someone in town."
+    name: "Match game flags to required states"
+    help: "Use 1 for ON and 0 for OFF. Every listed flag must match. The example uses the vanilla Big Eye flag. This checks state rather than setting it."
     args:
       - {name: Game flag, ref: gameflag, default: 0}
       - {name: Must be, default: 1, choices: {0: "Off", 1: "On"}}
     summary: "Flag {0} is {1}"
   16:
-    name: Reach a Weapon Mastery level
-    help: "Someone in the party must reach this level."
+    name: "Reach a weapon or armor mastery level"
+    help: "Use mastery indices, not item types. Sword is 1 and Staff is 6. Vanilla checks only the first row. Custom IDs support multiple requirements on one character in Overlord Edition V62+. V63 adds optional party-wide checks. Thresholds cannot be split."
     args:
       - {name: Weapon, default: 0, choices: {0: Fist, 1: Sword, 2: Spear, 3: Bow, 4: Gun, 5: Axe, 6: Staff, 7: Monster Weapon (ATK), 8: Monster Weapon (INT), 9: Armor}}
       - {name: Minimum level, default: 10}
     summary: "Have a character with {0} mastery level {1}+"
   17:
-    name: Reach a damage record
-    help: "Compares with the highest damage recorded in the save. No vanilla quest uses this type."
+    name: "Reach a saved damage record"
+    help: "Checks the saved best eligible damage result by a player unit against a non-player unit. An existing record can qualify. Separate hits do not sum here. No vanilla example."
     args: [{name: Minimum damage, default: 10000}]
-    summary: "Deal {0}+ damage at once"
-    confidence: data
+    summary: "Reach a damage record of {0}+"
   18:
-    name: Item collection rate
+    name: "Item collection rate (unfinished)"
+    help: "The check rejects positive targets. Do not use for unlocks."
     args: [{name: Rate, default: 0}]
     summary: "Item collection rate {0}"
     warn: "This type is unfinished in the game: a quest that asks for more than 0 can never be completed."
   19:
-    name: Specials collection rate
+    name: "Specials collection rate (unfinished)"
+    help: "The check rejects positive targets. Do not use for unlocks."
     args: [{name: Rate, default: 0}]
     summary: "Specials collection rate {0}"
     warn: "This type is unfinished in the game: a quest that asks for more than 0 can never be completed."
   20:
-    name: Raise a special's proficiency
+    name: "Reach a special’s proficiency level"
+    help: "Character and act are exact database IDs, each independently allowing −1. Both filters must match the same learned special."
     args:
       - {name: Character, ref: character, any: Anyone, default: -1}
       - {name: Special, ref: act, any: Any special, default: -1}
       - {name: Minimum level, default: 10}
     summary: "Raise {1} to proficiency {2} ({0})"
   21:
-    name: Enhance a special's power
+    name: "Enhance a special’s power at the Skill Shop"
+    help: "Same filters as 20. Checks the power enhancement level, not proficiency or area expansion."
     args:
       - {name: Character, ref: character, any: Anyone, default: -1}
       - {name: Special, ref: act, any: Any special, default: -1}
       - {name: Minimum power boost, default: 3}
     summary: "Enhance the power of {1} by {2} ({0})"
   22:
-    name: Have HL (keep it)
+    name: "Hold HL without spending it"
+    help: "Checks current funds. Reporting keeps the money."
     args: [{name: HL, default: 100000}]
     summary: "Have {0} HL"
   23:
-    name: Pay HL
-    help: "The HL is taken when the quest is reported."
+    name: "Pay HL when reporting"
+    help: "Checks your funds and deducts the first amount on completion. Use one condition."
     args: [{name: HL, default: 5000}]
     summary: "Pay {0} HL"
     single: true
   24:
-    name: Have Mana in the Juice Bar (keep it)
+    name: "Hold Mana in the Juice Bar"
+    help: "Checks the shared Juice Bar stock. Personal Mana does not qualify. No payment."
     args: [{name: Mana, default: 1000}]
     summary: "Have {0} Mana in the Juice Bar"
   25:
-    name: Pay Mana from the Juice Bar
-    help: "The Mana is taken when the quest is reported."
+    name: "Pay Mana from the Juice Bar"
+    help: "Deducts the first amount from shared stock when reported. Use one condition."
     args: [{name: Mana, default: 1000}]
     summary: "Pay {0} Mana from the Juice Bar"
     single: true
   26:
-    name: Change a character's color
+    name: "Confirm character color changes"
+    help: "Counts color-selection events. No character filter. Does not check which color is currently equipped."
     args: [*skip, *times]
     summary: "Change a character's color × {1}"
   27:
-    name: Create (scout) a character
+    name: "Recruit characters by job and maximum rank"
+    help: "Use −1 for any job or rank. Positive rank is an inclusive upper limit starting at 1. Recruiting a higher rank can fail this objective."
     args:
       - {name: Class, ref: job, any: Any class, default: -1}
       - {name: Highest rank that counts, any: Any rank, default: -1, show: " (rank {} or lower)"}
       - {name: How many, default: 1}
     summary: "Create {2} × {0}{1}"
   28:
-    name: Finish Item World Research
+    name: "Collect completed Item World Research results"
+    help: "Counts research result applications. Dispatching a team or clearing floors manually is a different action."
     args: [*skip, *times]
-    summary: "Finish Item World Research × {1}"
+    summary: "Collect Item World Research results × {1}"
   29:
-    name: Drink at the Juice Bar
+    name: "Use the Juice Bar for drinks"
+    help: "One point per qualifying drink transaction, independent of quantity. Vanilla puts 1 in the second slot too, but the threshold is the first."
     args: [*times, {unused: true, default: 1}]
     summary: "Drink at the Juice Bar × {0}"
   30:
-    name: Reincarnate a character
-    help: "Game bug: a reincarnation counts twice when it matches the character below (or when that is Anyone), and other characters still count once. For three reincarnations of anyone, enter 6."
+    name: "Earn character reincarnation points"
+    help: "Every reincarnation gives one point plus another on a match. −1 matches everyone, so 6 points means 3 reincarnations. A specific ID cannot exclude other characters."
     args:
       - {name: Character, ref: character, any: Anyone, default: -1}
       - {name: Points needed, default: 1}
-    summary: "Reincarnate {0} ({1} points)"
+    summary: "Earn {1} reincarnation points (double for {0})"
   31:
-    name: Edit Demonic Intelligence
-    help: "Counts each time edits are applied. No vanilla quest uses this type."
+    name: "Apply Demonic Intelligence edits"
+    help: "Counts applying edits to a plan. No auto-battle win is required. No vanilla example."
     args: [*skip, *times]
-    summary: "Edit Demonic Intelligence × {1}"
+    summary: "Apply Demonic Intelligence edits × {1}"
   32:
-    name: Own Innocents
-    help: "Counts Innocents owned, also those at the farm. No vanilla quest uses this type."
+    name: "Own Innocents in storage or at the farm"
+    help: "Counts entries in the two lists, not stacked strength. −1 any. Do not rely on Innocents still attached to items."
     args: [{name: Innocent, ref: innocent, any: Any Innocent, default: -1}, *count]
     summary: "Own {1} × {0}"
-    confidence: data
   33:
-    name: Steal
+    name: "Steal equipment in battle (test first)"
+    help: "The combat equipment-removal path raises bit 33 and the quest counts notifications. Several thefts in one action may share one notification. No vanilla example."
     args: [*skip, *times]
-    summary: "Steal × {1}"
-    warn: "No vanilla quest uses this type, and no place in the game that would count it was found. It probably never completes."
-    confidence: name
+    summary: "Steal equipment in battle × {1}"
+    warn: "Test a successful equipment theft before tying a class to this unused type."
   34:
-    name: Clear floors in one Item World visit
-    help: "The best single visit counts."
+    name: "Reach an Item World floor total in one visit"
+    help: "Keeps the best floor result, not a running sum. Use −1 for unrestricted play. Values 1 and 2 require that internal play mode. Their player-facing labels are unverified."
     args:
       - {unused: true, default: -1}
-      - {name: Game mode, any: Any, default: -1, choices: {1: "Mode 1 (?)", 2: "Mode 2 (?)"}, show: " in {}", help: "1 and 2 limit it to one game mode (probably Carnage and above). Vanilla never does."}
+      - {name: Game mode, any: Any, default: -1, choices: {1: "Mode 1 (?)", 2: "Mode 2 (?)"}, show: " in {}", help: "1 and 2 filter by internal play mode. Use Any unless tested."}
       - {unused: true, default: -1}
       - {name: Floors, default: 10}
     summary: "Clear {3} Item World floors in one visit{1}"
   35:
-    name: Clear a stage in battle mode 3
-    help: "Counts clears of battles in the game's internal mode 3 (probably the Item World's Mystery Rooms). No vanilla quest uses this type."
+    name: "Win Item World Mystery Room battles"
+    help: "Counts stage clears in Item World room-battle mode 3. −1 matches any room battle. Otherwise the stage ID must match exactly. Entering a peaceful room does not count."
     args: [{name: Stage, ref: stage, any: Any stage, default: -1}, *times]
-    summary: "Clear {0} in battle mode 3 × {1}"
-    confidence: name
+    summary: "Win Mystery Room battles × {1} ({0})"
   36:
-    name: Have extracts in the Juice Bar
-    help: "Vanilla's text says the extracts are turned in, but the game does not take them."
+    name: "Stock a specific extract in the Juice Bar"
+    help: "Checks stored extract amount for that stat. Quest 202 says turn in, but the normal completion code shows no extract deduction. Test before promising consumption."
     args: [*extract, {name: Amount, default: 10}]
     summary: "Have {1} {0} extracts"
   37:
-    name: Have a squad unlocked
-    help: "No vanilla quest uses this type."
+    name: "Have a specific squad unlocked"
+    help: "Reads the squad’s unlock flag. Supply a valid group ID. Does not require members or a particular squad level."
     args: [{name: Squad, ref: group, default: 1}]
     summary: "Have {0} unlocked"
   38:
-    name: Reach a character level
-    help: "Someone in the party must reach this level."
+    name: "Reach a character level by feature"
+    help: "Checks the highest level among eligible active roster members. −1 any, otherwise a charafeature ID."
     args:
       - {name: Who, ref: charafeature, any: Anyone, default: -1}
       - {name: Minimum level, default: 100}
     summary: "Have {0} at level {1} or higher"
   39:
-    name: Get attacked by enemies
+    name: "Receive enemy attacks on allied units"
+    help: "Counts hostile-to-player target resolution events. No positive damage threshold in this check. One area attack can affect multiple targets."
     args: [*times]
-    summary: "Get attacked × {0}"
-  40: {name: Pull the Evil-Gacha, args: [*times], summary: "Pull the Evil-Gacha × {0}"}
-  41: {name: Compound Wickedhancements, args: [*times], summary: "Compound Wickedhancements × {0}"}
-  42: {name: Reincarnate an item, args: [*times], summary: "Reincarnate an item × {0}"}
-  43: {name: Join a Ranked Battle, args: [*times], summary: "Join a Ranked Battle × {0}"}
+    summary: "Receive enemy attacks × {0}"
+  40:
+    name: "Pull the Hospital Evil-Gacha"
+    help: "Counts gacha execution events. Test bulk pulls before assuming one point per prize."
+    args: [*times]
+    summary: "Pull the Evil-Gacha × {0}"
+  41:
+    name: "Compound Wickedhancements at the Hospital"
+    help: "Counts Hospital compounding events. This is separate from using the Juice Bar."
+    args: [*times]
+    summary: "Compound Wickedhancements × {0}"
+  42:
+    name: "Reincarnate items"
+    help: "Counts item reincarnation events. Character reincarnation uses type 30."
+    args: [*times]
+    summary: "Reincarnate an item × {0}"
+  43:
+    name: "Start Ranked Battles"
+    help: "The event fires on confirming battle start. Overlord Edition blocks Ranked Battle. Avoid this objective for class unlocks."
+    args: [*times]
+    summary: "Start Ranked Battles × {0}"
+    warn: "Overlord Edition disables Ranked Battle. Choose another objective for unlocks."
 
 rewards:
   0: {name: Nothing, args: []}

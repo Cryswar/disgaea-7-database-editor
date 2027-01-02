@@ -13,6 +13,9 @@ data/icons/check-light.svg
 data/icons/chevron-dark.svg
 data/icons/chevron-light.svg
 data/schema.json
+data/lua/ScriptBatch.class
+data/lua/unluac-LICENSE.txt
+data/lua/unluac.jar
 editor/__init__.py
 editor/__main__.py
 editor/effect_guide.py
@@ -27,6 +30,7 @@ editor/modstore.py
 editor/quest_guide.py
 editor/reid.py
 editor/schema.py
+editor/scripts.py
 editor/session.py
 editor/stages.py
 editor/talk_guide.py
@@ -34,6 +38,7 @@ editor/textfmt.py
 editor/textures.py
 editor/ui/__init__.py
 editor/ui/actmap.py
+editor/ui/code_edit.py
 editor/ui/dialogs.py
 editor/ui/editor_panel.py
 editor/ui/effects.py
@@ -45,6 +50,7 @@ editor/ui/map_dialogs.py
 editor/ui/map_workspace.py
 editor/ui/quests.py
 editor/ui/record_list.py
+editor/ui/scripts_workspace.py
 editor/ui/stage_3d.py
 editor/ui/stage_dialogs.py
 editor/ui/stage_gl.py
@@ -157,4 +163,5 @@ tools_src/makaikit/fafullfs/Cargo.toml
 tools_src/makaikit/fafullfs/src/lib.rs
 tools_src/make_dist.py
 tools_src/smoke.py
+tools_src/unluac/ScriptBatch.java
 uv.lock

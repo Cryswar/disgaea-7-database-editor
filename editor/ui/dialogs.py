@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from .. import reid
 from ..schema import path_text
+from ..scripts import SCRIPT
 from ..session import EVILITY_ID_LIMIT
 from .widgets import NumberEdit
 
@@ -339,11 +340,13 @@ class CheckModDialog(QDialog):
         self.tree.setColumnWidth(1, 120)
         self.tree.setColumnWidth(2, 260)
         for severity, table, rid, message in problems:
-            if rid is not None and session.state(table, rid) is not None:
+            if table == SCRIPT:
+                label = str(rid)
+            elif rid is not None and session.state(table, rid) is not None:
                 label = session.ref_text(table, rid)
             else:
                 label = "" if rid is None else str(rid)
-            item = QTreeWidgetItem([{"error": "error", "info": "note"}.get(severity, "warning"), table, label, message])
+            item = QTreeWidgetItem([{"error": "error", "info": "note"}.get(severity, "warning"), table.lstrip("#"), label, message])
             item.setToolTip(3, message)
             item.setData(0, Qt.UserRole, (table, rid))
             self.tree.addTopLevelItem(item)

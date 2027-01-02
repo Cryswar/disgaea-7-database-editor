@@ -4,3 +4,5 @@ PyYAML>=6.0
 numpy>=1.26
 Pillow>=10.0
 lz4>=4.0  # optional: faster texture decoding (a slower built-in fallback is used without it)
+lupa>=2.6  # Lua syntax check
+jdk4py>=21; sys_platform != 'win32' or platform_machine == 'AMD64'  # Java, for reading the game's scripts

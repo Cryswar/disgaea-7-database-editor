@@ -39,6 +39,27 @@ REWARD = Side("rewards", "rewardType", "rewardCondition", "reward")
 SIDES = (OBJECTIVE, REWARD)
 
 
+# The fourth number on every condition opts a custom quest into V63 party mode.
+# Keep the stock IDs in sync with Overlord Edition questconditions::custom_id.
+PARTY_MODE = 3
+
+
+def custom_party_objective(record: dict) -> bool:
+    rid = record.get("ID", 0)
+    return (record.get("questType") in (14, 16) and rid > 0
+            and not (100 <= rid <= 111 or 200 <= rid <= 210 or 1000 <= rid <= 1057
+                     or 2000 <= rid <= 2098 or rid in TOWN_QUESTS))
+
+
+def party_modes(record: dict) -> set:
+    return {numbers[PARTY_MODE] if len(numbers := row.get(NUMBERS, [])) > PARTY_MODE else None
+            for row in record.get("questCondition") or []}
+
+
+def party_wide(record: dict) -> bool:
+    return custom_party_objective(record) and party_modes(record) == {1}
+
+
 class QuestGuide:
     def __init__(self, session):
         self.session = session
@@ -83,6 +104,12 @@ class QuestGuide:
     def new_entry(self, side: Side, kind: int, size: int = 5) -> dict:
         numbers = [spec.get("default", 0) for spec in self.args(side, kind)][:size]
         return {NUMBERS: numbers + [0] * (size - len(numbers))}
+
+    def new_condition(self, record: dict) -> dict:
+        entry = self.new_entry(OBJECTIVE, record["questType"])
+        if party_wide(record):
+            entry[NUMBERS][PARTY_MODE] = 1
+        return entry
 
     def with_type(self, side: Side, record: dict, kind: int) -> dict:
         """The quest after picking another type. The old numbers mean something else under
@@ -147,7 +174,12 @@ class QuestGuide:
     def quest_text(self, record: dict, side: Side) -> str:
         """The whole objective or reward of a quest on one line."""
         kind = record.get(side.type_field, 0)
-        return "; ".join(self.summary(side, kind, e.get(NUMBERS, [])) for e in record.get(side.list_field) or [])
+        entries = record.get(side.list_field) or []
+        text = "; ".join(self.summary(side, kind, e.get(NUMBERS, [])) for e in entries)
+        if side is OBJECTIVE and len(entries) > 1 and custom_party_objective(record):
+            scope = "Across the party" if party_wide(record) else "On one character"
+            return f"{scope} — {text}"
+        return text
 
     def objective_text(self, record: dict) -> str:
         """What the player is told to do."""
@@ -266,6 +298,11 @@ class QuestGuide:
                     what = "nothing is chosen" if value <= 0 else f"{value} does not exist"
                     out.append(f"{side.noun.capitalize()} #{index + 1}, {spec['name']}: {what}.")
         if side is OBJECTIVE:
+            if kind in (14, 16) and len(entries) > 1:
+                if not custom_party_objective(record):
+                    out.append("Vanilla quest IDs only check the first requirement.")
+                elif party_modes(record) not in ({0}, {1}):
+                    out.append("Inconsistent or unsupported fourth values. V63 requires one character unless all rows use 1.")
             if info.get("single") and len(entries) > 1:
                 out.append("The game only checks the first entry of this type.")
         elif kind == 17 and record.get("questType") not in HAND_IN:
